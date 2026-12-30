@@ -242,7 +242,7 @@ def make_fig1() -> None:
     axins.set_xticks(sub_x)
     axins.set_xticklabels(["M–B\n2005", "Marchesi", "Avon", "Bright\nBurrow", "Tier A+\n19+12", "Tier B\n24 $D_6$"], fontsize=6.7)
     axins.tick_params(axis="y", labelsize=7.2)
-    axins.set_title("Zoom: 2005–Dec 2026 Record Region [$\\mathbf{-0.4555, -0.4505}$]", fontsize=7.8, fontweight="bold", color=C_NAVY, pad=4)
+    axins.set_title("Zoom: 2005–Dec 2026 Cluster-Bound Region [$\\mathbf{-0.4555, -0.4505}$]", fontsize=7.8, fontweight="bold", color=C_NAVY, pad=4)
     for sp in axins.spines.values():
         sp.set_edgecolor(C_NAVY)
         sp.set_linewidth(1.0)
@@ -537,7 +537,7 @@ def make_fig3() -> None:
     # Top title banner
     ax.text(
         0.5, 0.985,
-        "Three-Tier Machine-Verified & Bit-Exact Certification Pipeline (Release v1.0.0)",
+        "Three-Tier Machine-Verified & Bit-Exact Certification Pipeline (Release v1.0.1)",
         ha="center", va="top", fontsize=11.2, fontweight="bold", color="#0f172a",
     )
 
@@ -590,7 +590,7 @@ def make_fig3() -> None:
         "• $S\\,A_{\\mathrm{int}} - L_{\\mathrm{int}}L_{\\mathrm{int}}^\\top = E$ (0 float ops)\n"
         "• Strict $\\delta = 0$, 35–47 bits headroom\n"
         "• Kagome 19+12 ($d\\leq 23{,}224$ + 36 blks):\n"
-        "  $\\mathbf{-847/1875 = -0.451733\\,J}$ (#1 bit-exact)\n"
+        "  $\\mathbf{-847/1875 = -0.451733\\,J}$ ($+11/75000$ vs. BB)\n"
         "• Square 18 $D_2$ ($d\\leq 12{,}300$, 4 blks):\n"
         "  $\\mathbf{-1277/2500 = -0.510800\\,J_1}$\n"
         "• TCB: Lean ($Cx=b$) + int128 + Py int",
@@ -618,7 +618,7 @@ def make_fig3() -> None:
     # ---- Row 3 (Bottom): Independent CPU Audit & Sign-Off ----
     _box(
         ax, 0.018, 0.018, 0.964, 0.175,
-        "Stage 3: Independent CPU-Only Adversarial Audit & Sign-Off (Release v1.0.0: UNCONDITIONAL GO)",
+        "Stage 3: Independent CPU-Only Adversarial Audit & Sign-Off (Release v1.0.1, Audit 137b9dc: UNCONDITIONAL GO)",
         "• Fresh isolated lake build MaxwellLean (18,551 jobs, 0 errors) & #print axioms on 39 top-level theorems (100 total; 0 sorryAx / 0 ofReduceBool)\n"
         "• Independent exact-Fraction periodic-torus tiling verification ($L = 6, 8, 12$: 0 counterterm defect) & full $2^{12}$ exact diagonalization of 12-site partner\n"
         "• CPU re-assembly of all 8 Tier A+ A_int blocks + SHA-256 bit-exact match of all 8 L_int.npy (21 GB) + 563,992 pure-Python Fraction entries + exact int row checks",

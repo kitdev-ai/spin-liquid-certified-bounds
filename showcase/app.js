@@ -41,7 +41,7 @@
   });
 
   /* =========================================================================
-   * 2. GROUND-TRUTH DATA (100% matching Release v1.0.0 & SIGNOFF_AUDIT_137B9DC)
+   * 2. GROUND-TRUTH DATA (100% matching Release v1.0.1 & SIGNOFF_AUDIT_137B9DC)
    * ========================================================================= */
   const KAGOME_DMRG = -0.43865;
   const SQUARE_DMRG = -0.4968;
@@ -124,33 +124,35 @@
     },
     {
       id: "brightburrow2026",
-      shortLabel: "Bright Burrow (Dec 2026)",
-      year: "Dec 2026",
-      title: "Bright Burrow Labs (Prior #1 Record)",
+      shortLabel: "Bright Burrow (PR #290556)",
+      year: "Dec 14, 2026",
+      title: "Bright Burrow Labs (lefttosolve PR #290556)",
       fraction: "-11297 / 25000 J",
       decimal: -0.45188,
       decimalStr: "-0.451880 J",
-      cluster: "Left to Solve leaderboard record",
-      method: "Prior bit-exact benchmark",
+      cluster: "19-site cluster (lefttosolve2/open-math-agents PR #290556)",
+      method: "Bit-exact cluster benchmark",
       tier: "lit",
-      tierLabel: "Prior #1 Record",
+      tierLabel: "Open Benchmark PR",
       inZoom: true,
-      note: "Standing December 2026 world record on Left to Solve at exact fraction -11297/25000 = -0.451880 J."
+      inOpenPRs: true,
+      note: "Bit-exact cluster lower bound submitted Dec 14, 2026 on lefttosolve2/open-math-agents (PR #290556) at exact fraction -11297/25000 = -0.451880 J."
     },
     {
       id: "ours_kagome19_12",
       shortLabel: "Ours · Tier A+ (19+12)",
       year: "Dec 2026",
-      title: "Ours: Coupled 19-Site D2 + 12-Site D6 (Bit-Exact #1)",
+      title: "Ours: Coupled 19-Site D2 + 12-Site D6 (Lean 4 + Bit-Exact)",
       fraction: "-847 / 1875 J",
       decimal: -847 / 1875,
       decimalStr: "-0.451733333... J",
       cluster: "19-site D2 (92,378 states) + 12-site D6 (36 blocks)",
       method: "Zero-float __int128 Cholesky (strict δ=0) + Lean 4 C*x=b",
       tier: "tieraplus",
-      tierLabel: "Ours · Tier A+ #1",
+      tierLabel: "Ours · Tier A+ Bit-Exact",
       inZoom: true,
-      note: "Beats Bright Burrow Labs by exact +11/75000 = +0.000146667 J with ZERO floating-point or Krylov trust. All 4 D2 blocks + 36 Rumer blocks independently re-verified on CPU."
+      inOpenPRs: true,
+      note: "Beats published Misguich–Bernu (-0.454976 J) and Bright Burrow PR #290556 (-11297/25000) by exact +11/75000 J with ZERO floating-point or Krylov trust and the first Lean 4.36.0 formalized framework. Contemporaneous open lefttosolve PRs (#236033–#382474) push KHAF tighter via multi-swap/commutator/entropy methods."
     },
     {
       id: "ours_kagome24",
@@ -165,7 +167,76 @@
       tier: "tierb",
       tierLabel: "Ours · Tier B",
       inZoom: true,
-      note: "Beats Bright Burrow Labs by +73/100000 = +0.000730 J. Global min λ_min/3 = -0.451138116155 J across all 6 D6 irreps + 3 seeds; safety cushion +1.188e-5 J (> 1.5e9 x residual)."
+      inOpenPRs: true,
+      note: "Beats Bright Burrow PR #290556 by +73/100000 = +0.000730 J. Global min λ_min/3 = -0.451138116155 J across all 6 D6 irreps + 3 seeds; safety cushion +1.188e-5 J (> 1.5e9 x residual)."
+    },
+    {
+      id: "lts_pr236033",
+      shortLabel: "PR #236033 (dicksonsam)",
+      year: "Dec 13, 2026",
+      title: "Open PR #236033 (dicksonsam · lefttosolve)",
+      fraction: "-1801 / 4000 J",
+      decimal: -1801 / 4000,
+      decimalStr: "-0.450250 J",
+      cluster: "18-site cluster, 13,213 multi-swap words",
+      method: "Contemporaneous open (unmerged) PR; checked in PR comments",
+      tier: "openpr",
+      tierLabel: "Open PR (Unmerged)",
+      inZoom: false,
+      inOpenPRs: true,
+      onlyOpenPRs: true,
+      note: "Contemporaneous open (unmerged) community PR #236033 on lefttosolve2/open-math-agents (dicksonsam, Dec 13, 2026) using 13,213 multi-swap operator words on an 18-site cluster; independently checked in PR comments."
+    },
+    {
+      id: "lts_pr241386",
+      shortLabel: "PR #241386 (hrishikeshio)",
+      year: "Dec 9–18, 2026",
+      title: "Open PR #241386 (hrishikeshio · lefttosolve)",
+      fraction: "-18009 / 40000 J",
+      decimal: -18009 / 40000,
+      decimalStr: "-0.450225 J",
+      cluster: "18-site cluster, 5,030 1- to 4-swap D3 orbits",
+      method: "Contemporaneous open (unmerged) PR",
+      tier: "openpr",
+      tierLabel: "Open PR (Unmerged)",
+      inZoom: false,
+      inOpenPRs: true,
+      onlyOpenPRs: true,
+      note: "Contemporaneous open (unmerged) community PR #241386 on lefttosolve2/open-math-agents (hrishikeshio, Dec 9–18, 2026) using 5,030 1- to 4-swap D3 orbits on 18 sites, plus an exact integer upper bound of -81/200 = -0.405 J."
+    },
+    {
+      id: "lts_pr300432",
+      shortLabel: "PR #300432 (treybeathard)",
+      year: "Dec 15–23, 2026",
+      title: "Open PR #300432 (treybeathard-jpg · lefttosolve)",
+      fraction: "-1796130471 / 4000000000 J",
+      decimal: -1796130471 / 4000000000,
+      decimalStr: "-0.449033 J",
+      cluster: "18+16+16 clusters, 11,965 multi-swap orbits + 522 commutators",
+      method: "Contemporaneous open (unmerged) PR; checked in PR comments",
+      tier: "openpr",
+      tierLabel: "Open PR (Unmerged)",
+      inZoom: false,
+      inOpenPRs: true,
+      onlyOpenPRs: true,
+      note: "Contemporaneous open (unmerged) community PR #300432 on lefttosolve2/open-math-agents (treybeathard-jpg, Dec 15–23, 2026) combining 18+16+16 clusters, 11,965 multi-swap orbits, and 522 ground-state commutator constraints [H, O_k] = 0; independently checked in PR comments."
+    },
+    {
+      id: "lts_pr382474",
+      shortLabel: "PR #382474 (retiredrats)",
+      year: "Dec 27, 2026",
+      title: "Open PR #382474 (retiredrats · lefttosolve)",
+      fraction: "-0.446080 J",
+      decimal: -0.44608,
+      decimalStr: "-0.446080 J",
+      cluster: "Entropy / RDM relaxation (building on #359114)",
+      method: "Contemporaneous open (unmerged) PR; awaiting replay & review",
+      tier: "openpr",
+      tierLabel: "Open PR (Review Pending)",
+      inZoom: false,
+      inOpenPRs: true,
+      onlyOpenPRs: true,
+      note: "Contemporaneous open (unmerged) community PR #382474 on lefttosolve2/open-math-agents (retiredrats, Dec 27, 2026, building on #359114) using entropy/RDM bounds; currently awaiting container replay and mathematical review."
     }
   ];
 
@@ -249,7 +320,7 @@
       id: "ours_sq18",
       shortLabel: "Ours · Tier A+ (18-Site)",
       year: "Dec 2026",
-      title: "Ours: 18-Site Diamond (Bit-Exact N → ∞ Record)",
+      title: "Ours: 18-Site Diamond (Bit-Exact N → ∞)",
       fraction: "-1277 / 2500 J1",
       decimal: -1277 / 2500,
       decimalStr: "-0.510800 J1 (N → ∞)",
@@ -338,7 +409,7 @@
     },
     kagome19_12: {
       tierClass: "tier-aplus",
-      tierText: "Tier A+ · Bit-Exact #1 World Record",
+      tierText: "Tier A+ · Bit-Exact Zero-Float",
       title: "Coupled Kagome 19-Site D2 Double-Star + 12-Site D6 Star",
       boundExact: "-847 / 1875 J",
       boundDec: "-0.451733333... J (μ19 = -6769/5000, μ12 = -7/5000)",
@@ -348,7 +419,7 @@
       szDim: "92,378 (S^z=1/2) + 924 (S^z=0)",
       blocks: "4 orthogonal D2 blocks (23,224 / 23,098 / 23,028 / 23,028) + 36 D6 Rumer blocks",
       zeroSum: "567 × 312 sparse C*x = b (250 free vars, 0 defect, Lean [propext])",
-      summary: "Coupling the 19-site Double-Star (2 hexagons + 2/4/6-body counterterms) with a 12-site Star partner unlocks 250 zero-sum degrees of freedom and beats Bright Burrow Labs (-11297/25000) by exact +11/75000 J with ZERO floating-point or Krylov trust."
+      summary: "Coupling the 19-site Double-Star (2 hexagons + 2/4/6-body counterterms) with a 12-site Star partner unlocks 250 zero-sum degrees of freedom, beating published Misguich–Bernu (-0.454976 J) and Bright Burrow PR #290556 (-11297/25000) by exact +11/75000 J with ZERO floating-point or Krylov trust and the first Lean 4.36.0 formalized framework."
     },
     kagome24: {
       tierClass: "tier-b",
@@ -362,11 +433,11 @@
       szDim: "dim(S^z = 0) = 2,704,156",
       blocks: "All 6 D6 irreps (A1, A2, B1, B2, E1, E2) + 3 independent seeds",
       zeroSum: "69 × 27 C*x = b (18 free vars, 0 defect, Lean 0 axioms)",
-      summary: "Global minimum λ_min/3 = -0.451138116155 J (S = 0 in A1) verified to max_irrep_res0 = 7.729e-15 with conservative cushion +1.188e-5 J (> 1.54e9 x worst residual). Beats Bright Burrow by +73/100000 = +0.000730 J."
+      summary: "Global minimum λ_min/3 = -0.451138116155 J (S = 0 in A1) verified to max_irrep_res0 = 7.729e-15 with conservative cushion +1.188e-5 J (> 1.54e9 x worst residual). Beats Bright Burrow PR #290556 by +73/100000 = +0.000730 J."
     },
     square18: {
       tierClass: "tier-aplus",
-      tierText: "Tier A+ · Bit-Exact N → ∞ Record",
+      tierText: "Tier A+ · Bit-Exact N → ∞",
       title: "Square J1–J2 18-Site D2 Diamond (J2/J1 = 0.5)",
       boundExact: "-1277 / 2500 J1",
       boundDec: "-0.510800000 J1 (exact Q e0 = -0.5107387045 J1)",
@@ -405,6 +476,7 @@
     if (tier === "tiera") return cssVar("--cobalt");
     if (tier === "tieraplus") return cssVar("--emerald");
     if (tier === "tierb") return cssVar("--indigo");
+    if (tier === "openpr") return cssVar("--ink-faint");
     return cssVar("--amber");
   }
 
@@ -412,6 +484,7 @@
     if (tier === "tiera") return "tier-a";
     if (tier === "tieraplus") return "tier-aplus";
     if (tier === "tierb") return "tier-b";
+    if (tier === "openpr") return "tier-openpr";
     return "tier-lit";
   }
 
@@ -451,19 +524,21 @@
     svg.innerHTML = "";
     const items = kagomeMode === "zoom"
       ? KAGOME_MILESTONES.filter((m) => m.inZoom)
-      : KAGOME_MILESTONES;
+      : kagomeMode === "openprs"
+        ? KAGOME_MILESTONES.filter((m) => m.inOpenPRs)
+        : KAGOME_MILESTONES.filter((m) => !m.onlyOpenPRs);
 
     if (!items.some((m) => m.id === selectedKagomeId)) {
       selectedKagomeId = "ours_kagome19_12";
     }
 
     const W = 760, H = 360;
-    const pad = { top: 36, right: 34, bottom: 76, left: 102 };
+    const pad = { top: 36, right: 34, bottom: 82, left: 102 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
 
-    const yMin = kagomeMode === "zoom" ? -0.4562 : -0.506;
-    const yMax = kagomeMode === "zoom" ? -0.4372 : -0.434;
+    const yMin = kagomeMode === "zoom" ? -0.4562 : kagomeMode === "openprs" ? -0.4530 : -0.506;
+    const yMax = kagomeMode === "zoom" ? -0.4372 : kagomeMode === "openprs" ? -0.4372 : -0.434;
     const mapY = (val) => pad.top + ((yMax - val) / (yMax - yMin)) * plotH;
     const mapX = (i) => pad.left + (items.length === 1 ? plotW / 2 : (i / (items.length - 1)) * plotW);
 
@@ -476,7 +551,9 @@
     // Y grid ticks
     const ticks = kagomeMode === "zoom"
       ? [-0.455, -0.452, -0.450, -0.445, -0.440, -0.43865]
-      : [-0.50, -0.48, -0.46, -0.45, -0.44];
+      : kagomeMode === "openprs"
+        ? [-0.452, -0.450, -0.448, -0.446, -0.442, -0.43865]
+        : [-0.50, -0.48, -0.46, -0.45, -0.44];
 
     ticks.forEach((t) => {
       const y = mapY(t);
@@ -500,7 +577,8 @@
 
     // DMRG ceiling line & shaded unsolved gap
     const yDmrg = mapY(KAGOME_DMRG);
-    const yBest = mapY(-9023 / 20000);
+    const topShownVal = kagomeMode === "openprs" ? -0.44608 : -9023 / 20000;
+    const yBest = mapY(topShownVal);
     el("rect", {
       x: pad.left, y: yDmrg, width: plotW, height: Math.max(0, yBest - yDmrg),
       fill: rose, opacity: 0.06
@@ -521,7 +599,9 @@
       x: pad.left + 10, y: (yDmrg + yBest) / 2 + 4,
       fill: rose, "font-size": 10.5, "font-weight": 600, opacity: 0.85
     }, svg);
-    gapText.textContent = "Open spin-liquid energy window (0.01250 J from Tier B to DMRG)";
+    gapText.textContent = kagomeMode === "openprs"
+      ? "Open spin-liquid window (0.00743 J from open PR #382474 to DMRG)"
+      : "Open spin-liquid window (0.01250 J from our Tier B to DMRG)";
 
     // Step polyline connecting milestones
     let pathD = "";
@@ -573,9 +653,9 @@
         fill: col, stroke: surface, "stroke-width": 2.2
       }, g);
 
-      // Value callout for our records or selected
+      // Value callout for our bounds or selected
       if (isSelected || m.tier === "tieraplus" || m.tier === "tierb") {
-        const yOff = (m.id === "ours_kagome19_12" && kagomeMode === "zoom") ? 22 : -13;
+        const yOff = ((m.id === "ours_kagome19_12" && (kagomeMode === "zoom" || kagomeMode === "openprs")) || (m.id === "lts_pr241386" && kagomeMode === "openprs")) ? 22 : -13;
         const valText = el("text", {
           x: i === items.length - 1 ? x - 4 : x,
           y: y + yOff,
@@ -763,23 +843,25 @@
     });
   }
 
-  document.getElementById("kagomeModeFull").addEventListener("click", (e) => {
-    kagomeMode = "full";
-    e.currentTarget.classList.add("active");
-    e.currentTarget.setAttribute("aria-selected", "true");
-    document.getElementById("kagomeModeZoom").classList.remove("active");
-    document.getElementById("kagomeModeZoom").setAttribute("aria-selected", "false");
+  function setKagomeMode(mode) {
+    kagomeMode = mode;
+    [
+      ["kagomeModeFull", "full"],
+      ["kagomeModeZoom", "zoom"],
+      ["kagomeModeOpenPRs", "openprs"]
+    ].forEach(([id, key]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const active = key === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
     renderKagomeTimeline();
-  });
+  }
 
-  document.getElementById("kagomeModeZoom").addEventListener("click", (e) => {
-    kagomeMode = "zoom";
-    e.currentTarget.classList.add("active");
-    e.currentTarget.setAttribute("aria-selected", "true");
-    document.getElementById("kagomeModeFull").classList.remove("active");
-    document.getElementById("kagomeModeFull").setAttribute("aria-selected", "false");
-    renderKagomeTimeline();
-  });
+  document.getElementById("kagomeModeFull").addEventListener("click", () => setKagomeMode("full"));
+  document.getElementById("kagomeModeZoom").addEventListener("click", () => setKagomeMode("zoom"));
+  document.getElementById("kagomeModeOpenPRs").addEventListener("click", () => setKagomeMode("openprs"));
 
   document.getElementById("squareModeFrontier").addEventListener("click", (e) => {
     squareMode = "frontier";
@@ -1108,7 +1190,7 @@
         <div class="tcb-box">
           <h4>Verified With Zero Floats + Lean 4 Kernel</h4>
           <ul>
-            <li><strong>Lean 4 Kernel:</strong> Cleared-integer <code>C*x = b</code> (<code>567&times;312</code> for Kagome 19+12; <code>122&times;185</code> for Square 18; <code>[propext]</code> only), exact <em>D</em><sub>2</sub> dimension completeness (<code>0</code> axioms), record inequalities, and periodic Bravais tiling theorems.</li>
+            <li><strong>Lean 4 Kernel:</strong> Cleared-integer <code>C*x = b</code> (<code>567&times;312</code> for Kagome 19+12; <code>122&times;185</code> for Square 18; <code>[propext]</code> only), exact <em>D</em><sub>2</sub> dimension completeness (<code>0</code> axioms), bound-margin inequalities, and periodic Bravais tiling theorems.</li>
             <li><strong>Zero-Float <code>__int128</code> Cholesky:</strong> Exact <code>int64</code> matrix assembly + PTX 128-bit integer Cholesky&ndash;Gershgorin check across all 8 blocks (35&ndash;47 bits signed headroom) + 36/36 zero-float Rumer blocks for the coupled Kagome 12-site partner (min margin <code>8,390,400</code>).</li>
             <li><strong>Independent CPU Audit:</strong> All 8 <code>A_int</code>/<code>L_int</code> SHA-256 digests, <code>563,992</code> full-column entries in pure-Python <code>Fraction</code>, and exact arbitrary-precision Python <code>int</code> margins matched bit-for-bit.</li>
           </ul>

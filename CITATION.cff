@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these Lean 4 formalizations, verifiers, or certified bounds, please cite this release."
 title: "Certified Thermodynamic-Limit Ground-State Energy Lower Bounds for 2D Kagome and Square J1-J2 Quantum Spin Liquids via Lean 4 and Bit-Exact Integer Cholesky"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - name: "Mohit (kitdev-ai)"

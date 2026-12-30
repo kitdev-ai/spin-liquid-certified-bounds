@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bit-Exact &amp; Lean 4 World Records for 2D Quantum Spin Liquids</title>
-  <meta name="description" content="Breaking a December 2026 world record on the 2D Kagome Heisenberg antiferromagnet and certifying infinite-lattice Square J1-J2 lower bounds with zero-float __int128 Cholesky and Lean 4.36.0 proofs." />
+  <title>Lean 4 &amp; Bit-Exact Certified Lower Bounds for 2D Quantum Spin Liquids</title>
+  <meta name="description" content="First Lean 4.36.0 formally verified bit-exact __int128 Cholesky framework for infinite-lattice 2D Kagome KHAF and Square J1-J2 ground-state energy lower bounds." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c7c66'/%3E%3Cpolygon points='32,10 43,28 54,28 43,40 48,54 32,45 16,54 21,40 10,28 21,28' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -22,14 +22,14 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#timeline">Records</a>
+        <a href="#timeline">Bounds</a>
         <a href="#clusters">Clusters</a>
         <a href="#verification">Verification &amp; TCB</a>
         <a href="#audit">Audit</a>
         <a href="#libraries">Libraries</a>
       </nav>
       <div class="header-actions">
-        <span class="status-pill" title="Independent CPU-only publication-gate audit verdict on release v1.0.0">
+        <span class="status-pill" title="Independent CPU-only publication-gate audit verdict on commit 137b9dc (release v1.0.1)">
           <span class="status-dot"></span>UNCONDITIONAL GO
         </span>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
@@ -50,15 +50,15 @@
     <section class="hero">
       <div class="container">
         <div class="hero-eyebrow">
-          <span class="tag tag-emerald">Tier A+ Bit-Exact #1 Record</span>
-          <span class="tag tag-neutral">Release <code>v1.0.0</code> · Lean 4.36.0</span>
+          <span class="tag tag-emerald">First Lean 4 + Bit-Exact __int128 Framework</span>
+          <span class="tag tag-neutral">Release <code>v1.0.1</code> · Lean 4.36.0</span>
           <span class="tag tag-neutral">Thermodynamic Limit N → ∞</span>
         </div>
         <h1 class="hero-title">
-          Breaking a December 2026 World Record on an Unsolved 2D Quantum Spin Liquid — With Bit-Exact Zero-Float &amp; Lean 4 Proofs
+          Machine-Verified Lean 4 &amp; Bit-Exact Zero-Float Lower Bounds for 2D Quantum Spin Liquids
         </h1>
         <p class="hero-lead">
-          The exact ground-state energy of the 2D spin-&frac12; Kagome Heisenberg antiferromagnet (KHAF) and the frustrated Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> model at <em>J</em><sub>2</sub>/<em>J</em><sub>1</sub> = 0.5 remain open problems in quantum many-body physics. By pairing exact rational multi-body zero-sum decompositions with 128-bit zero-float integer Cholesky&ndash;Gershgorin certification and a 0-<code>sorry</code> Lean 4.36.0 formalization, we establish new rigorous infinite-lattice lower bounds with zero floating-point trust.
+          The exact ground-state energy of the 2D spin-&frac12; Kagome Heisenberg antiferromagnet (KHAF) and the frustrated Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> model at <em>J</em><sub>2</sub>/<em>J</em><sub>1</sub> = 0.5 remain open problems in quantum many-body physics. By pairing exact rational multi-body zero-sum decompositions with 128-bit zero-float integer Cholesky&ndash;Gershgorin certification and the first 0-<code>sorry</code> Lean 4.36.0 thermodynamic-limit formalization, we beat published Misguich&ndash;Bernu (<code>&minus;0.454976 J</code>) and Bright Burrow Labs (<code>&minus;0.451880 J</code>, <code>lefttosolve</code> PR #290556) on Kagome, establish rigorous infinite-lattice Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> bounds, and transparently benchmark against contemporaneous open Dec 2026 community PRs.
         </p>
 
         <div class="hero-actions" aria-label="Primary project links">
@@ -79,13 +79,13 @@
         <div class="stat-grid" role="list" aria-label="Headline certified bounds">
           <article class="stat-card stat-tier-aplus" role="listitem">
             <div class="stat-head">
-              <span class="tier-badge tier-aplus">Tier A+ · Bit-Exact #1</span>
+              <span class="tier-badge tier-aplus">Tier A+ · Bit-Exact Zero-Float</span>
               <span class="stat-model">2D Kagome KHAF</span>
             </div>
             <div class="stat-fraction">&minus;847 / 1875 <em>J</em></div>
             <div class="stat-decimal">&minus;0.451733333&hellip; <em>J</em></div>
             <p class="stat-detail">
-              Beats Bright Burrow Labs (<code>&minus;11297/25000</code>) by <strong>+11/75000 <em>J</em></strong> (<code>+0.000146667 J</code>). Coupled 19-site <em>D</em><sub>2</sub> + 12-site <em>D</em><sub>6</sub>; strict <code>&delta; = 0</code>, zero floats.
+              Beats Misguich&ndash;Bernu (<code>&minus;0.454976</code>) &amp; Bright Burrow PR #290556 (<code>&minus;11297/25000</code>) by <strong>+11/75000 <em>J</em></strong>. Coupled 19-site <em>D</em><sub>2</sub> + 12-site <em>D</em><sub>6</sub>; strict <code>&delta; = 0</code>, zero floats.
             </p>
           </article>
 
@@ -134,7 +134,7 @@
         <div class="section-head">
           <div>
             <span class="section-kicker">Section 01 · Rigorous Lower-Bound Progression</span>
-            <h2>75-Year Kagome Record Timeline &amp; Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> Energy Ladder</h2>
+            <h2>75-Year Kagome Bound Timeline &amp; Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> Energy Ladder</h2>
             <p class="section-desc">
               Every point below is a mathematical lower bound on the infinite-lattice ground-state energy per site (single-counted edges, <strong>S</strong><sub><em>i</em></sub> = &frac12;<strong>&sigma;</strong><sub><em>i</em></sub>). Click or hover any milestone to inspect exact rational fractions, verification methods, and remaining margin to variational DMRG.
             </p>
@@ -146,26 +146,81 @@
           <div class="panel-toolbar">
             <div>
               <h3 class="panel-title">2D Kagome Heisenberg Antiferromagnet (KHAF, <em>N</em> &rarr; &infin;)</h3>
-              <p class="panel-subtitle">From Anderson's 1951 triangle bound (<code>&minus;0.500000 J</code>) to December 2026 bit-exact records approaching DMRG (<code>&minus;0.43865 J</code>)</p>
+              <p class="panel-subtitle">From Anderson's 1951 triangle bound (<code>&minus;0.500000 J</code>) through our Lean 4 + bit-exact bounds to contemporaneous open Dec 2026 <code>lefttosolve</code> PRs</p>
             </div>
             <div class="segmented-control" role="tablist" aria-label="Kagome timeline view">
-              <button class="seg-btn active" id="kagomeModeFull" data-mode="full" role="tab" aria-selected="true" type="button">Full History (1951&ndash;2026)</button>
-              <button class="seg-btn" id="kagomeModeZoom" data-mode="zoom" role="tab" aria-selected="false" type="button">Dec 2026 Record Race Zoom</button>
+              <button class="seg-btn active" id="kagomeModeFull" data-mode="full" role="tab" aria-selected="true" type="button">Cluster History (1951&ndash;2026)</button>
+              <button class="seg-btn" id="kagomeModeZoom" data-mode="zoom" role="tab" aria-selected="false" type="button">Dec 2026 Cluster Zoom</button>
+              <button class="seg-btn" id="kagomeModeOpenPRs" data-mode="openprs" role="tab" aria-selected="false" type="button">With Open lefttosolve PRs</button>
             </div>
           </div>
 
           <div class="chart-layout">
             <div class="svg-stage">
-              <svg id="kagomeTimelineSvg" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive Kagome lower-bound record timeline"></svg>
+              <svg id="kagomeTimelineSvg" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive Kagome lower-bound timeline"></svg>
               <div class="chart-legend">
-                <span><i class="legend-dot dot-lit"></i>Literature / Historical</span>
+                <span><i class="legend-dot dot-lit"></i>Published / Cluster Benchmark</span>
                 <span><i class="legend-dot dot-tiera"></i>Ours · Tier A (Pure Lean 4)</span>
                 <span><i class="legend-dot dot-tieraplus"></i>Ours · Tier A+ (Bit-Exact Zero-Float)</span>
                 <span><i class="legend-dot dot-tierb"></i>Ours · Tier B (&lt; 8&times;10<sup>&minus;15</sup> Lanczos)</span>
+                <span><i class="legend-dot dot-openpr"></i>Open (Unmerged) Dec 2026 PRs</span>
                 <span><i class="legend-line line-dmrg"></i>Variational DMRG (&minus;0.43865 J)</span>
               </div>
             </div>
             <aside class="inspector-card" id="kagomeInspector" aria-live="polite"></aside>
+          </div>
+
+          <div class="open-pr-callout">
+            <div class="open-pr-head">
+              <h4>Transparent Context: Contemporaneous Open (Unmerged) Dec 2026 <code>lefttosolve2/open-math-agents</code> PRs</h4>
+              <a href="https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy" target="_blank" rel="noopener">lefttosolve.com Kagome Benchmark &rarr;</a>
+            </div>
+            <p class="open-pr-desc">
+              Our Kagome Tier A+ (<code>&minus;847/1875 = &minus;0.451733 J</code>) and Tier B (<code>&minus;9023/20000 = &minus;0.451150 J</code>) bounds beat published Misguich&ndash;Bernu (<code>&minus;0.454976 J</code>) and Bright Burrow Labs (<code>&minus;11297/25000 = &minus;0.451880 J</code>, PR #290556) with the first Lean 4.36.0 formalized bit-exact Cholesky framework, alongside infinite-lattice Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> bounds. Contemporaneous open (unmerged) community PRs push Kagome lower bounds further via thousands of multi-swap orbits, ground-state commutators <code>[H, O<sub>k</sub>] = 0</code>, and entropy/RDM methods:
+            </p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Open PR &amp; Author</th>
+                    <th>Date (Dec 2026)</th>
+                    <th>Exact / Reported Bound</th>
+                    <th class="num">Decimal</th>
+                    <th>Method &amp; Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>PR #236033</strong> · <code>dicksonsam</code></td>
+                    <td>Dec 13, 2026</td>
+                    <td class="mono">&minus;1801 / 4000 <em>J</em></td>
+                    <td class="num">&minus;0.450250 <em>J</em></td>
+                    <td>18-site, 13,213 multi-swap words · Open (unmerged); independently checked in PR comments</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PR #241386</strong> · <code>hrishikeshio</code></td>
+                    <td>Dec 9&ndash;18, 2026</td>
+                    <td class="mono">&minus;18009 / 40000 <em>J</em></td>
+                    <td class="num">&minus;0.450225 <em>J</em></td>
+                    <td>18-site, 5,030 1- to 4-swap <em>D</em><sub>3</sub> orbits (+ exact upper bound <code>&minus;81/200 = &minus;0.405 J</code>) · Open (unmerged)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PR #300432</strong> · <code>treybeathard-jpg</code></td>
+                    <td>Dec 15&ndash;23, 2026</td>
+                    <td class="mono">&minus;1796130471 / 4000000000 <em>J</em></td>
+                    <td class="num">&minus;0.449033 <em>J</em></td>
+                    <td>18+16+16 clusters, 11,965 multi-swap orbits + 522 <code>[H, O<sub>k</sub>] = 0</code> commutators · Open (unmerged); independently checked in PR comments</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PR #382474</strong> · <code>retiredrats</code> (on #359114)</td>
+                    <td>Dec 27, 2026</td>
+                    <td class="mono">&minus;0.446080 <em>J</em></td>
+                    <td class="num">&minus;0.446080 <em>J</em></td>
+                    <td>Entropy / RDM bound · Open (unmerged); awaiting container replay &amp; math review</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -336,7 +391,7 @@
             </div>
             <h3>Complete Lean 4.36.0 Axiom Footprint</h3>
             <p class="muted">
-              Verified on a fresh isolated build of release <code>v1.0.0</code> across all 9 modules under <code>MaxwellLean/SpinLiquid/</code> (39 top-level theorems + 61 individual Tier A Rumer block PSD theorems = 100 declarations total).
+              Verified on a fresh isolated build of commit <code>137b9dc</code> (release <code>v1.0.1</code>) across all 9 modules under <code>MaxwellLean/SpinLiquid/</code> (39 top-level theorems + 61 individual Tier A Rumer block PSD theorems = 100 declarations total).
             </p>
             <div class="axiom-buckets">
               <div class="axiom-bucket">
@@ -468,7 +523,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>MaxwellLean.SpinLiquid</strong> · Release <code>v1.0.0</code> ·
+        <strong>MaxwellLean.SpinLiquid</strong> · Release <code>v1.0.1</code> ·
         <span class="footer-links">
           <a href="https://github.com/kitdev-ai/spin-liquid-certified-bounds" target="_blank" rel="noopener">GitHub</a>
           <a href="spin_liquid_certified_bounds.pdf" target="_blank" rel="noopener">Paper (PDF)</a>

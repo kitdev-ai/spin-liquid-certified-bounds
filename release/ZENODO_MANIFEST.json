@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release_tag": "v1.0.0",
+  "release_tag": "v1.0.1",
   "repository_url": "https://github.com/kitdev-ai/spin-liquid-certified-bounds",
   "archive_title": "Bit-Exact Zero-Float Integer Cholesky Certificates for 2D Kagome KHAF (-847/1875 J) and 2D Square J1-J2 (-1277/2500 J1)",
   "pre_release_audit_provenance": "137b9dc042ff805a7530c320ee2c4d09bb9526d7",

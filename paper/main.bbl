@@ -1,4 +1,4 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -103,7 +103,14 @@ Ronak Patel.
 \bibitem[{Bright Burrow Labs}(2026)]{BrightBurrow2026}
 {Bright Burrow Labs}.
 \newblock Certified thermodynamic lower bound $-11297/25000 J$ for the 2D spin-$1/2$ kagome {H}eisenberg antiferromagnet.
-\newblock Left to Solve benchmark submission, December 2026.
+\newblock \texttt{lefttosolve2/open-math-agents} PR \#290556 (December 14, 2026), December 2026.
+\newblock URL \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
+
+\bibitem[{Left to Solve Community Contributors}(2026)]{LeftToSolveOpenPRs2026}
+{Left to Solve Community Contributors}.
+\newblock Contemporaneous open (unmerged) {D}ecember 2026 kagome lower-bound pull requests: PR \#236033 (dicksonsam, $-1801/4000\,J$), PR \#241386 (hrishikeshio, $-18009/40000\,J$), PR \#300432 (treybeathard-jpg, $-1796130471/4000000000\,J$), and PR \#382474 (retiredrats, $-0.446080\,J$).
+\newblock \texttt{lefttosolve2/open-math-agents} benchmark repository (December 9--27, 2026), December 2026.
+\newblock URL \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
 
 \bibitem[Helmberg and Rendl(2000)]{HelmbergRendl2000}
 Christoph Helmberg and Franz Rendl.

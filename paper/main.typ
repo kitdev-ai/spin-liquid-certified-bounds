@@ -5,13 +5,13 @@
 #let paper_author = "Mohit (kitdev-ai)"
 #let paper_affil = "Independent Research / Maxwell-Lean Formalization Project"
 #let paper_date = "December 30, 2026"
-#let paper_release = "v1.0.0"
+#let paper_release = "v1.0.1"
 #let paper_repo = "https://github.com/kitdev-ai/spin-liquid-certified-bounds"
 #let paper_showcase = "https://spinliquid.pages.dev/"
 
 #set page(
   paper: "us-letter",
-  margin: (top: 0.70in, bottom: 0.72in, left: 0.65in, right: 0.65in),
+  margin: (top: 0.64in, bottom: 0.66in, left: 0.62in, right: 0.62in),
   columns: 2,
   header: context {
     if counter(page).get().first() > 1 [
@@ -32,9 +32,9 @@
   ],
 )
 
-#set columns(gutter: 14pt)
-#set text(font: "New Computer Modern", size: 9.15pt, lang: "en")
-#set par(justify: true, leading: 0.56em, first-line-indent: 1em, spacing: 0.56em)
+#set columns(gutter: 13pt)
+#set text(font: "New Computer Modern", size: 8.92pt, lang: "en")
+#set par(justify: true, leading: 0.52em, first-line-indent: 1em, spacing: 0.52em)
 #set math.equation(numbering: "(1)")
 #set heading(numbering: "1.1")
 
@@ -126,7 +126,7 @@
   )[
     #set text(size: 8.45pt)
     #set par(justify: true, leading: 0.50em, first-line-indent: 0pt)
-    *Abstract.* Rigorous thermodynamic-limit ($N -> oo$) ground-state energy lower bounds for frustrated two-dimensional quantum spin-$1/2$ magnets complement variational upper bounds (DMRG, tensor networks, neural quantum states) in regimes where the quantum Monte Carlo sign problem precludes unbiased sampling. We present a three-tier certification framework combining exact rational zero-sum multi-cluster operator gauges, orthogonal diagonal-Gram $S^z times D_m$ block reduction, bit-exact zero-float `__int128` Cholesky--Gershgorin certification, and machine-checked formalization in Lean~4.36.0 (zero `sorry`, zero `native_decide`, zero custom axioms; Python-checked lattice-to-matrix bridge explicitly scoped in the TCB). For the 2D spin-$1/2$ Kagome Heisenberg antiferromagnet (KHAF, $H = J sum_(chevron.l i,j chevron.r) boldS_i dot.op boldS_j$, single-counted edges), we establish: (i)~a Lean~4 kernel-checked block-PSD bound of $e_0 >= -929/2000 J = -0.464500 J$ on the 12-site $D_6$ Star (Tier~A); (ii)~a bit-exact zero-float `__int128` Cholesky world record of $e_0 >= -847/1875 J = -0.451733... J$ on the coupled 19-site $D_2$ Double-Star plus 12-site $D_6$ Star ($d <= 23,224$, strict $delta = 0$, zero Krylov trust), improving on Bright Burrow Labs' $-11297/25000 J$ by an exact $+11/75000 J$ (Tier~A+); and (iii)~an all-irrep full-$S^z$ Lanczos bound of $e_0 >= -9023/20000 J = -0.451150 J$ on the 24-site $D_6$ Extended Star ($max "res"_0 = 7.729 times 10^(-15)$, improving by $+0.000730 J$, Tier~B). For the maximally frustrated 2D square $J_1$--$J_2$ Heisenberg antiferromagnet at $J_2/J_1 = 1/2$, we establish $e_0 >= -1069/2000 J_1 = -0.534500 J_1$ in Lean~4 ($3 times 4$, Tier~A), a bit-exact $N -> oo$ bound of $e_0 >= -1277/2500 J_1 = -0.510800 J_1$ on the 18-site $D_2$ Diamond matching finite-$10 times 10$ `QMBCertify` in the thermodynamic limit (Tier~A+), and $e_0 >= -5087/10000 J_1 = -0.508700 J_1$ on the 21-site $D_4$ Octagon ($max "res"_0 = 2.964 times 10^(-15)$, improving by $+0.002100 J_1$, Tier~B), where we uncover sharp spin-sector coalescence across $S in {1/2, 3/2, 5/2}$. Every bound and all 39 top-level Lean~4 theorems (100 theorem declarations total) passed an independent CPU-only adversarial sign-off audit (`UNCONDITIONAL GO`).
+    *Abstract.* Rigorous thermodynamic-limit ($N -> oo$) ground-state energy lower bounds for frustrated two-dimensional quantum spin-$1/2$ magnets complement variational upper bounds (DMRG, tensor networks, neural quantum states) in regimes where the quantum Monte Carlo sign problem precludes unbiased sampling. We present the first Lean~4.36.0 formally verified thermodynamic-limit certificate framework combining exact rational zero-sum multi-cluster operator gauges, orthogonal diagonal-Gram $S^z times D_m$ block reduction, and bit-exact zero-float `__int128` Cholesky--Gershgorin certification (zero `sorry`, zero `native_decide`, zero custom axioms; Python-checked lattice-to-matrix bridge explicitly scoped in the TCB). For the 2D spin-$1/2$ Kagome Heisenberg antiferromagnet (KHAF, $H = J sum_(chevron.l i,j chevron.r) boldS_i dot.op boldS_j$, single-counted edges), we establish: (i)~a Lean~4 kernel-checked block-PSD bound of $e_0 >= -929/2000 J = -0.464500 J$ on the 12-site $D_6$ Star (Tier~A); (ii)~a bit-exact zero-float `__int128` Cholesky bound of $e_0 >= -847/1875 J = -0.451733... J$ on the coupled 19-site $D_2$ Double-Star plus 12-site $D_6$ Star ($d <= 23,224$, strict $delta = 0$, zero Krylov trust), beating published Misguich--Bernu ($-0.454976 J$) and Bright Burrow Labs' $-11297/25000 J$ (`lefttosolve` PR `#290556`) by $+11/75000 J$ (Tier~A+); and (iii)~an all-irrep full-$S^z$ Lanczos bound of $e_0 >= -9023/20000 J = -0.451150 J$ on the 24-site $D_6$ Extended Star ($max "res"_0 = 7.729 times 10^(-15)$, Tier~B). We transparently compare against contemporaneous open (unmerged) Dec~2026 `lefttosolve2/open-math-agents` PRs (`#236033`, `#241386`, `#300432`, `#382474`) pushing KHAF further ($-0.450250 J$ to $-0.446080 J$) via multi-swap orbits, $[H, O_k]=0$ commutators, and entropy bounds. For the maximally frustrated 2D square $J_1$--$J_2$ model at $J_2/J_1 = 1/2$, we establish $e_0 >= -1069/2000 J_1 = -0.534500 J_1$ in Lean~4 ($3 times 4$, Tier~A), a bit-exact $N -> oo$ bound of $e_0 >= -1277/2500 J_1 = -0.510800 J_1$ on the 18-site $D_2$ Diamond matching finite-$10 times 10$ `QMBCertify` in the thermodynamic limit (Tier~A+), and $e_0 >= -5087/10000 J_1 = -0.508700 J_1$ on the 21-site $D_4$ Octagon ($max "res"_0 = 2.964 times 10^(-15)$, Tier~B), uncovering sharp spin-sector coalescence across $S in {1/2, 3/2, 5/2}$. Every bound and all 39 top-level Lean~4 theorems (100 declarations total) passed an independent CPU-only sign-off audit (`UNCONDITIONAL GO`).
   ]
   #v(0.55em)
 ]
@@ -145,7 +145,7 @@ with $J = 1$ ($m_"uc" = 3$ sites per unit cell) and $J_1 = 1$, $J_2 = 1/2$ ($m_"
 
 Because geometric frustration induces a severe quantum Monte Carlo sign problem, numerical progress has been led by variational upper bounds---DMRG @YanHuseWhite2011 @Depenbrock2012 @Gong2014, projected entangled simplex states (iPESS) @Liao2017, and neural quantum states (NQS) @NomuraImada2021 @ChenHeyl2024 --- which converge around $e_0/J approx -0.43865 plus.minus 0.0002$ on Kagome and $e_0/J_1 approx -0.4968$ on Square $J_1$--$J_2$ ($J_2/J_1 = 0.5$). Yet variational methods alone cannot bound their own systematic truncation or finite-size extrapolation error.
 
-Rigorous thermodynamic-limit lower bounds close this gap from below. Beginning with Anderson's 1951 single-triangle bound ($-1/2 J$ on Kagome; $-3/4 J_1$ on Square $2 times 2$) @Anderson1951, progress relied on bare finite-cluster decompositions culminating in Misguich and Bernu's 2005 24-site open-cluster bound of $-0.454976 J$ @MisguichBernu2005, which stood unbroken on KHAF for 21 years. Modern convex-relaxation frameworks---translation-invariant reduced-density-matrix (RDM) semidefinite programs (SDPs) @BarthelHubener2012 @Kull2024 and structured noncommutative polynomial optimization (`QMBCertify`) @Wang2024QMBCertify @Wang2026SciPost --- showed that adding zero-sum local counterterms (the exact Lagrangian dual of marginal-consistency constraints) dramatically tightens local lower bounds. In December 2026, a rapid sequence of KHAF bounds shattered Misguich--Bernu: Marchesi reached $-0.453345 J$ ($n=19$) and $-0.452432 J$ ($n=21$) @Marchesi2026; Patel / Avon Labs reached $-7588503/16777216 approx -0.452310 J$ ($n=19$) @AvonLabs2026; and Bright Burrow Labs set the standing bit-exact record at $-11297/25000 = -0.451880 J$ ($n=19$) @BrightBurrow2026. Meanwhile, on Square $J_1$--$J_2$ ($J_2/J_1 = 0.5$), the tightest published SDP bounds (`QMBCertify`: $-0.51496 J_1$ on $6 times 6$ @Wang2024QMBCertify, $-0.51463 J_1$ on $8 times 8$, and $-0.5108 J_1$ on $10 times 10$ @Wang2026SciPost) were computed in floating point on finite periodic tori, which do not automatically lower-bound the thermodynamic limit $N -> oo$.
+Rigorous thermodynamic-limit lower bounds close this gap from below. Beginning with Anderson's 1951 single-triangle bound ($-1/2 J$ on Kagome; $-3/4 J_1$ on Square $2 times 2$) @Anderson1951, progress relied on bare finite-cluster decompositions culminating in Misguich and Bernu's 2005 24-site open-cluster bound of $-0.454976 J$ @MisguichBernu2005, which stood unbroken on KHAF for 21 years. Modern convex-relaxation frameworks---translation-invariant reduced-density-matrix (RDM) semidefinite programs (SDPs) @BarthelHubener2012 @Kull2024 and structured noncommutative polynomial optimization (`QMBCertify`) @Wang2024QMBCertify @Wang2026SciPost --- showed that adding zero-sum local counterterms (the exact Lagrangian dual of marginal-consistency constraints) dramatically tightens local lower bounds. In December 2026, a rapid sequence of KHAF cluster bounds surpassed Misguich--Bernu: Marchesi reached $-0.453345 J$ ($n=19$) and $-0.452432 J$ ($n=21$) @Marchesi2026; Patel / Avon Labs reached $-7588503/16777216 approx -0.452310 J$ ($n=19$) @AvonLabs2026; and Bright Burrow Labs reached $-11297/25000 = -0.451880 J$ ($n=19$, Dec 14, 2026, `lefttosolve2/open-math-agents` PR `#290556`) @BrightBurrow2026. Contemporaneous _open (unmerged)_ Dec~2026 community PRs on `lefttosolve2/open-math-agents` @LeftToSolveOpenPRs2026 push KHAF lower bounds further using thousands of multi-swap operator orbits, ground-state commutator constraints $[H, O_k] = 0$, and entropy/RDM methods: PR `#236033` (`dicksonsam`, Dec 13, $-1801/4000 = -0.450250 J$, 18-site, 13,213 multi-swap words; checked in PR comments), PR `#241386` (`hrishikeshio`, Dec 9--18, $-18009/40000 = -0.450225 J$, 18-site, 5,030 1--4-swap $D_3$ orbits + exact upper bound $-81/200 J$), PR `#300432` (`treybeathard-jpg`, Dec 15--23, $-1796130471/4000000000 = -0.449033 J$, 18+16+16 clusters, 11,965 multi-swap orbits + 522 $[H, O_k]=0$ commutators; checked in PR comments), and PR `#382474` (`retiredrats`, Dec 27, building on `#359114`, $-0.446080 J$, entropy/RDM; awaiting container replay & math review). Meanwhile, on Square $J_1$--$J_2$ ($J_2/J_1 = 0.5$), the tightest published SDP bounds (`QMBCertify`: $-0.51496 J_1$ on $6 times 6$ @Wang2024QMBCertify, $-0.51463 J_1$ on $8 times 8$, and $-0.5108 J_1$ on $10 times 10$ @Wang2026SciPost) were computed in floating point on finite periodic tori, which do not automatically lower-bound $N -> oo$.
 
 #place(
   top + center,
@@ -154,15 +154,15 @@ Rigorous thermodynamic-limit lower bounds close this gap from below. Beginning w
 )[
   #figure(
     image("figures/fig1_kagome_timeline.svg", width: 97%),
-    caption: [75-year thermodynamic-limit ($N -> oo$) lower-bound progression for the 2D spin-$1/2$ Kagome Heisenberg antiferromagnet ($H = J sum_(chevron.l i,j chevron.r) boldS_i dot.op boldS_j$). Inset zooms into the 2005--December 2026 record window $[-0.4555, -0.4505]$, showing our Tier~A+ bit-exact `__int128` Cholesky bound ($-847/1875 = -0.451733 J$, beating Bright Burrow Labs by $+11/75000 J$ with zero Krylov trust) and Tier~B 24-site $D_6$ bound ($-9023/20000 = -0.451150 J$, $+0.000730 J$ above Bright Burrow).],
+    caption: [75-year thermodynamic-limit ($N -> oo$) cluster lower-bound progression for the 2D spin-$1/2$ Kagome Heisenberg antiferromagnet ($H = J sum_(chevron.l i,j chevron.r) boldS_i dot.op boldS_j$). Inset zooms into the 2005--December 2026 cluster-bound window $[-0.4555, -0.4505]$, showing our Tier~A+ bit-exact `__int128` Cholesky bound ($-847/1875 = -0.451733 J$, beating Misguich--Bernu and Bright Burrow PR `#290556` by $+11/75000 J$ with zero Krylov trust) and Tier~B 24-site $D_6$ bound ($-9023/20000 = -0.451150 J$). Contemporaneous open Dec~2026 `lefttosolve` PRs (`#236033`--`#382474`, $-0.450250$ to $-0.446080 J$) using multi-swap, commutator, and entropy methods are summarized in @sec:intro and @tab:master.],
   ) <fig:kagome_timeline>
   #v(0.35em)
 ]
 
-In this work we advance both the quantitative bounds and the mathematical verification standard on both models:
-- *Diagonal-Gram $S^z times D_2$ Bit-Exact `__int128` Cholesky (Tier~A+):* Projecting the complete $S^z = M_0$ subspace onto abelian $D_2$ characters produces a strictly diagonal integer Gram matrix ($G_(a b) = |O_a| delta_(a b) succ.eq I$), completely eliminating non-orthogonal Rumer Gram ill-conditioning and enabling strict $delta = 0$ zero-float `__int128` Cholesky certification up to $d = 23,224$. This establishes new bit-exact $N -> oo$ records on both KHAF ($-847/1875 J$) and Square $J_1$--$J_2$ ($-1277/2500 J_1$).
-- *Machine-Verified Lean~4.36.0 Architecture (Tier~A, A+, B):* We formalize the spin algebra, periodic Bravais tiling theorem, exact rational $C hat(x) = b$ zero-sum cancellation, and Cholesky--Gershgorin positivity theorems across 9 modules (39 top-level audited theorems / 100 total theorem declarations, zero `sorry`, zero `native_decide`, zero custom axioms) in `MaxwellLean/SpinLiquid/`, with a transparent Trusted Computing Base (TCB) explicitly scoping the Python-checked lattice-to-matrix bridge alongside kernel-checked proofs (Tier~A), external bit-exact `__int128` (Tier~A+), and $< 8 times 10^(-15)$ all-irrep Lanczos (Tier~B) certificates.
-- *24-site Kagome & 21-site Square Spectral Records + Spin-Sector Coalescence:* Using matrix-free CUDA `sm_120` Helmberg--Rendl spectral bundle optimization @HelmbergRendl2000 and exhaustive all-irrep Lanczos, we reach $-9023/20000 J$ on Kagome 24-site $D_6$ and $-5087/10000 J_1$ on Square 21-site $D_4$, uncovering sharp multi-spin coalescence across $S in {1/2, 3/2, 5/2}$ that proves why $S = S_min$-only certification is unsound under multi-body counterterms.
+In this work we advance the formal verification standard and infinite-lattice bounds across both models:
+- *Diagonal-Gram $S^z times D_2$ Bit-Exact `__int128` Cholesky (Tier~A+):* Projecting the complete $S^z = M_0$ subspace onto abelian $D_2$ characters produces a strictly diagonal integer Gram matrix ($G_(a b) = |O_a| delta_(a b) succ.eq I$), completely eliminating non-orthogonal Rumer Gram ill-conditioning and enabling strict $delta = 0$ zero-float `__int128` Cholesky certification up to $d = 23,224$. This establishes bit-exact $N -> oo$ certificates on both KHAF ($-847/1875 J$, beating Misguich--Bernu and Bright Burrow PR `#290556`) and Square $J_1$--$J_2$ ($-1277/2500 J_1$, matching finite $10 times 10$ `QMBCertify` in $N -> oo$).
+- *First Machine-Verified Lean~4.36.0 Architecture (Tier~A, A+, B):* We formalize the spin algebra, periodic Bravais tiling theorem, exact rational $C hat(x) = b$ zero-sum cancellation, and Cholesky--Gershgorin positivity theorems across 9 modules (39 top-level audited theorems / 100 total theorem declarations, zero `sorry`, zero `native_decide`, zero custom axioms) in `MaxwellLean/SpinLiquid/`, with a transparent Trusted Computing Base (TCB) explicitly scoping the Python-checked lattice-to-matrix bridge alongside kernel-checked proofs (Tier~A), external bit-exact `__int128` (Tier~A+), and $< 8 times 10^(-15)$ all-irrep Lanczos (Tier~B) certificates.
+- *24-site Kagome & 21-site Square Spectral Bounds + Spin-Sector Coalescence:* Using matrix-free CUDA `sm_120` Helmberg--Rendl spectral bundle optimization @HelmbergRendl2000 and exhaustive all-irrep Lanczos, we reach $-9023/20000 J$ on Kagome 24-site $D_6$ and $-5087/10000 J_1$ on Square 21-site $D_4$, uncovering sharp multi-spin coalescence across $S in {1/2, 3/2, 5/2}$ that proves why $S = S_min$-only certification is unsound under multi-body counterterms.
 
 // =============================================================================
 // Section 2: Multi-Cluster Zero-Sum Operator Gauge & Exact Rational Tiling
@@ -257,7 +257,7 @@ To obtain a strictly positive margin on every row without Rumer-Gram rescaling, 
 )[
   #figure(
     image("figures/fig3_verification_pipeline.svg", width: 99%),
-    caption: [Three-tier verification architecture connecting exact $Qset$-nullspace tiling in Lean~4.36.0, zero-float diagonal-Gram $S^z times D_m$ reduction, Tier~A kernel-checked Rumer certificates, Tier~A+ bit-exact `__int128` Cholesky certificates, Tier~B $< 8 times 10^(-15)$ all-irrep Lanczos bounds, and independent CPU-only adversarial sign-off (Release `v1.0.0`).],
+    caption: [Three-tier verification architecture connecting exact $Qset$-nullspace tiling in Lean~4.36.0, zero-float diagonal-Gram $S^z times D_m$ reduction, Tier~A kernel-checked Rumer certificates, Tier~A+ bit-exact `__int128` Cholesky certificates, Tier~B $< 8 times 10^(-15)$ all-irrep Lanczos bounds, and independent CPU-only adversarial sign-off (Release `v1.0.1`, audit `137b9dc`).],
   ) <fig:pipeline>
   #v(0.35em)
 ]
@@ -287,7 +287,7 @@ A mechanical scan confirms _zero_ code occurrences of `sorry`, `axiom`, `native_
     placement: none,
     kind: table,
     supplement: [Table],
-    caption: [Transparent Trusted Computing Base (TCB) and verified scope across all three certification tiers in release `v1.0.0`. Across all tiers, the bridge from physical lattice spin operators to `CInt`/`bInt` (`hDecomp`/`hZeroSum`) and to Tier~A Rumer matrices (`hLoc`) is checked externally in Python.],
+    caption: [Transparent Trusted Computing Base (TCB) and verified scope across all three certification tiers in release `v1.0.1`. Across all tiers, the bridge from physical lattice spin operators to `CInt`/`bInt` (`hDecomp`/`hZeroSum`) and to Tier~A Rumer matrices (`hLoc`) is checked externally in Python.],
   )[
     #set text(size: 7.75pt)
     #set par(leading: 0.44em, first-line-indent: 0pt, justify: false)
@@ -312,7 +312,7 @@ A mechanical scan confirms _zero_ code occurrences of `sorry`, `axiom`, `native_
       [Python `CInt`/`bInt` & CPU `A_int` assembly + `int128_cholesky_check.cu`; audited via SHA-256 + 563,992 Py `Fraction` + Py `int` rows],
       [$emptyset$ (dims); `[propext]` ($C x = b$); std 3 (tiling)],
       [*Tier~B*],
-      [Tiling Thm.~1, `CInt*xInt=bInt` ($69 times 27$, $122 times 128$), record-margin lemmas],
+      [Tiling Thm.~1, `CInt*xInt=bInt` ($69 times 27$, $122 times 128$), bound-margin lemmas],
       [Full-$S^z$ CUDA Thick-Restart Lanczos across all $D_6$/$D_4$ irreps + 3 seeds ($"res"_0 <= 7.73 times 10^(-15)$)],
       [Python `CInt`/`bInt` bridge + Krylov convergence assumption (mitigated by partition-of-unity $<= 2.18 times 10^(-16)$, 3 seeds, $> 10^9 times$ buffer)],
       [$emptyset$ ($C x = b$); std 3 (tiling)],
@@ -337,39 +337,40 @@ A mechanical scan confirms _zero_ code occurrences of `sorry`, `axiom`, `native_
     placement: none,
     kind: table,
     supplement: [Table],
-    caption: [Master summary of certified thermodynamic-limit ($N -> oo$) ground-state energy lower bounds across Tiers~A, A+, and B (spin-$1/2$, single-counted edges, release `v1.0.0`).],
+    caption: [Master summary of certified thermodynamic-limit ($N -> oo$) ground-state energy lower bounds across Tiers~A, A+, and B (spin-$1/2$, single-counted edges, release `v1.0.1`), together with contemporaneous open (unmerged) Dec~2026 `lefttosolve2/open-math-agents` KHAF community PRs.],
   )[
-    #set text(size: 7.8pt)
-    #set par(leading: 0.44em, first-line-indent: 0pt, justify: false)
+    #set text(size: 7.7pt)
+    #set par(leading: 0.43em, first-line-indent: 0pt, justify: false)
     #table(
-      columns: (0.62fr, 1.05fr, 1.48fr, 1.15fr, 0.90fr, 2.25fr),
-      inset: (x: 4.5pt, y: 3.8pt),
+      columns: (0.66fr, 1.04fr, 1.48fr, 1.15fr, 0.90fr, 2.24fr),
+      inset: (x: 4.5pt, y: 3.5pt),
       stroke: (x, y) => (
-        top: if y == 0 { 1.0pt + rgb("#0f172a") } else if y == 1 or y == 3 or y == 5 { 0.6pt + rgb("#475569") } else { 0.25pt + rgb("#e2e8f0") },
-        bottom: if y == 6 { 1.0pt + rgb("#0f172a") } else { none },
+        top: if y == 0 { 1.0pt + rgb("#0f172a") } else if y == 1 or y == 3 or y == 5 or y == 7 { 0.6pt + rgb("#475569") } else { 0.25pt + rgb("#e2e8f0") },
+        bottom: if y == 7 { 1.0pt + rgb("#0f172a") } else { none },
       ),
-      fill: (_, y) => if y == 0 { rgb("#f1f5f9") } else if y == 3 or y == 4 { rgb("#fef2f2") } else if y == 5 or y == 6 { rgb("#fffbeb") } else { none },
+      fill: (_, y) => if y == 0 { rgb("#f1f5f9") } else if y == 3 or y == 4 { rgb("#fef2f2") } else if y == 5 or y == 6 { rgb("#fffbeb") } else if y == 7 { rgb("#f8fafc") } else { none },
       align: (left, left, left, center, right, left),
-      [*Tier*], [*Model ($N -> oo$)*], [*Cluster / Symmetry*], [*Exact Rational*], [*Decimal*], [*Improvement / Key Verification Metric*],
+      [*Tier*], [*Model ($N -> oo$)*], [*Cluster / Symmetry*], [*Exact Rational*], [*Decimal*], [*Comparison / Key Verification Metric*],
       [*Tier~A*], [Kagome KHAF], [12-site Star ($D_6$, 36 blks)], [$-929/2000 J$], [$-0.464500 J$], [$+0.007258 J$ vs. 12-site 1-param; pure Lean kernel],
       [*Tier~A*], [Square $J_1$--$J_2$], [$3 times 4$ ($D_2$, 25 blks)], [$-1069/2000 J_1$], [$-0.534500 J_1$], [$+0.014088 J_1$ vs. $3 times 3$ 1-param; pure Lean kernel],
-      [*Tier~A+*], [*Kagome KHAF*], [*19 ($D_2$) + 12 ($D_6$)*], [$bold(-847/1875 J)$], [$bold(-0.451733... J)$], [*$+11/75000 J$ vs. Bright Burrow; $delta = 0$ `__int128`*],
+      [*Tier~A+*], [*Kagome KHAF*], [*19 ($D_2$) + 12 ($D_6$)*], [$bold(-847/1875 J)$], [$bold(-0.451733... J)$], [*$+11/75000 J$ vs. Bright Burrow PR `#290556`; $delta = 0$ `__int128`*],
       [*Tier~A+*], [*Square $J_1$--$J_2$*], [*18-site Diamond ($D_2$)*], [$bold(-1277/2500 J_1)$], [$bold(-0.510800 J_1)$], [*Matches finite $10 times 10$ QMBCertify in $N -> oo$; $delta = 0$*],
-      [*Tier~B*], [*Kagome KHAF*], [*24-site Ext. Star ($D_6$)*], [$bold(-9023/20000 J)$], [$bold(-0.451150 J)$], [*$+0.000730 J$ vs. Bright Burrow; $"res"_0 <= 7.73 times 10^(-15)$*],
+      [*Tier~B*], [*Kagome KHAF*], [*24-site Ext. Star ($D_6$)*], [$bold(-9023/20000 J)$], [$bold(-0.451150 J)$], [*$+0.000730 J$ vs. Bright Burrow PR `#290556`; $"res"_0 <= 7.73 times 10^(-15)$*],
       [*Tier~B*], [*Square $J_1$--$J_2$*], [*21-site Octagon ($D_4$)*], [$bold(-5087/10000 J_1)$], [$bold(-0.508700 J_1)$], [*$+0.002100 J_1$ vs. finite $10 times 10$; $"res"_0 <= 2.96 times 10^(-15)$*],
+      table.cell(colspan: 6, align: left)[_Contemporaneous open (unmerged) Dec~2026 `lefttosolve2/open-math-agents` KHAF PRs_ @LeftToSolveOpenPRs2026: `#236033` (`dicksonsam`, $-1801/4000 = -0.450250 J$, 13,213 multi-swap words; checked in PR comments); `#241386` (`hrishikeshio`, $-18009/40000 = -0.450225 J$, 5,030 1--4-swap $D_3$ orbits); `#300432` (`treybeathard-jpg`, $-1796130471/4000000000 = -0.449033 J$, 18+16+16 clusters + 11,965 multi-swap orbits + 522 $[H, O_k]=0$ commutators; checked in PR comments); `#382474` (`retiredrats`, $-0.446080 J$, entropy/RDM; awaiting container replay & math review).],
     )
   ] <tab:master>
   #v(0.3em)
 ]
 
-== Tier~A+ Bit-Exact `__int128` World Records <subsec:tiera_plus>
+== Tier~A+ Bit-Exact `__int128` Certificates <subsec:tiera_plus>
 
 *Kagome KHAF (Coupled 19-site $D_2$ + 12-site $D_6$).*
 Coupling the three orientations of the 19-site $D_2$ Double-Star (weight $1/3$ each) with the 12-site $D_6$ Star (weight $1$) yields a $567 times 312$ zero-sum system ($250$ free variables; parameter slices $[0, 268)$ on $H_(19)$ and $[268, 312)$ on $H_(12)$) with snapped rational thresholds $hat(mu)_(19) = -6769/5000 = -1.3538$ (exact snapped eigenvalue $-1.3537474380$) and $hat(mu)_(12) = -7/5000 = -0.0014$ (exact eigenvalue $-0.0012874871$). Dividing by $m_"uc" = 3$ gives
 $
   e_"LB" = (-6769/5000 - 7/5000) / 3 = -847 / 1875 J = -0.451733333... J,
 $ <eq:kag19_bound>
-beating Bright Burrow Labs' $-11297/25000 = -0.451880 J$ @BrightBurrow2026 by an exact $+11/75000 = +0.000146667 J$ with zero Krylov trust. All four $D_2$ blocks of $H_(19)$ ($sum d = 92,378$, total certification time $467.44 "s"$ on RTX PRO 6000 Blackwell) pass strict $delta = 0$ `__int128` Cholesky--Gershgorin verification (@tab:int128_blocks), while all 36 $S U(2) times D_6$ Rumer blocks of $H_(12)$ pass zero-float Cholesky ($delta = 0$, $min "margin" = 8,390,400$).
+beating published Misguich--Bernu ($-0.454976 J$) and Bright Burrow Labs' $-11297/25000 = -0.451880 J$ (`lefttosolve` PR `#290556`) @BrightBurrow2026 by an exact $+11/75000 = +0.000146667 J$ with zero Krylov trust and the first Lean~4.36.0 formalized tiling proof. All four $D_2$ blocks of $H_(19)$ ($sum d = 92,378$, total certification time $467.44 "s"$ on RTX PRO 6000 Blackwell) pass strict $delta = 0$ `__int128` Cholesky--Gershgorin verification (@tab:int128_blocks), while all 36 $S U(2) times D_6$ Rumer blocks of $H_(12)$ pass zero-float Cholesky ($delta = 0$, $min "margin" = 8,390,400$). (Contemporaneous open `lefttosolve2/open-math-agents` PRs `#236033`, `#241386`, `#300432`, and `#382474` push KHAF tighter via thousands of multi-swap words, $[H, O_k]=0$ commutators, and entropy bounds; see @tab:master.)
 
 *Square $J_1$--$J_2$ (18-site $D_2$ Diamond & $4 times 4$ Ceiling).*
 A key structural insight from our Wave~1 experiments is that _any_ local zero-sum / RDM relaxation supported on a $4 times 4$ patch is rigorously bounded above by the periodic $4 times 4$ torus ground-state energy per site, $E_0("PBC " 4 times 4) \/ 16 = -0.528620209462 J_1$ (our $4 times 4$ bundle reached $-0.529043 J_1$, within $0.000423 J_1$ of this ceiling). This ceiling holds even when distance-3 counterterms ($Delta x = 3 equiv -1 mod 4$) are included, because each canonical $Zset^2$ counterterm orbit cancels independently ($b_(cal(C)) = 0$) and every $4 times 4$ translate bijects onto $Zset_4^2$ with zero self-overlap. Breaking past $-0.52862 J_1$ therefore cannot be achieved by any relaxation supported on a $4 times 4$ patch. Moving to the 18-site $D_2$ Diamond (fundamental domain of the $(3,3) \/ (-3,3)$ tilted torus, two orientations of weight $1/2$, $122 times 185$ zero-sum system with $159$ free variables), exact snapping yields $-0.5107387045 J_1$, certified bit-exactly at
@@ -414,7 +415,7 @@ across all four $D_2$ blocks ($sum d = 48,620$, $621.64 "s"$, @tab:int128_blocks
   #v(0.3em)
 ]
 
-== Tier~B All-Irrep Lanczos Records & Spin-Sector Coalescence <subsec:tierb>
+== Tier~B All-Irrep Lanczos Bounds & Spin-Sector Coalescence <subsec:tierb>
 
 For larger symmetric clusters, we optimize the exact zero-sum nullspace via GPU matrix-free Helmberg--Rendl proximal spectral bundle @HelmbergRendl2000 and verify the snapped rational operator with full-$S^z$ CUDA Thick-Restart Lanczos ($m_max = 120$, $"restarts" = 120$, $"tol" = 10^(-13)$) across 3 independent random seeds (`101, 202, 303`) and explicit character projection onto _every_ point-group irreducible representation (@tab:tierb_irreps).
 
@@ -459,7 +460,7 @@ Deleting the four corners of a $5 times 5$ patch yields a $D_4$-symmetric 21-sit
 
 == Independent CPU-Only Sign-Off Audit <subsec:audit>
 
-Release `v1.0.0` (derived from pre-release audit `137b9dc`, documented in `release/SIGNOFF_AUDIT_137B9DC.md`) underwent an independent CPU-only adversarial audit with zero GPU usage, returning *UNCONDITIONAL GO*:
+Release `v1.0.1` (derived from pre-release audit `137b9dc`, documented in `release/SIGNOFF_AUDIT_137B9DC.md`) underwent an independent CPU-only adversarial audit with zero GPU usage, returning *UNCONDITIONAL GO*:
 - *Lean~4 Isolation & Axioms:* Clean isolated `lake build MaxwellLean` (18,551 jobs, 0 errors); `#print axioms` confirmed zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms across all 39 top-level theorems (100 theorem declarations total).
 - *Independent Exact-`Fraction` Torus Tiling:* Explicit enumeration of all translates and orientations on periodic tori $L in {6, 8, 12}$ confirmed injectivity, exact bare couplings, and identically zero counterterm defect across up to $81,504$ distinct 2/4/6-body terms on Kagome and $17,568$ terms on Square.
 - *Complete Tier~A+ CPU Cross-Check:* All 8 saved `L_int.npy` factors (21~GB total) and CPU-reassembled `A_int` blocks matched every SHA-256 digest in `bitexact_cholesky_report.json` bit-for-bit; 4 full columns per block ($369,512$ entries on Kagome-19 and $194,480$ on Square-18; $563,992$ total) matched an independent pure-Python `Fraction` computational-basis evaluator with 0 discrepancies; every minimum-margin row plus fresh adversarial random rows matched exact arbitrary-precision Python `int` Gershgorin margins bit-for-bit; and the 12-site Kagome partner passed independent full $2^(12)$ exact diagonalization across all 13 $S^z$ sectors plus 36/36 zero-float Rumer Cholesky.
@@ -469,18 +470,18 @@ Release `v1.0.0` (derived from pre-release audit `137b9dc`, documented in `relea
 // =============================================================================
 = Reproducibility, Zenodo Archive & Outlook <sec:outlook>
 
-All Lean~4 proofs, rational certificate coefficients, JSON reports, and verification scripts are published at release `v1.0.0` in #link(paper_repo)[`https://github.com/kitdev-ai/spin-liquid-certified-bounds`] with an interactive showcase at #link(paper_showcase)[`https://spinliquid.pages.dev/`]. Any reader can verify the formal proofs, baseline reproduction (`Gate 0`), exact $C hat(x) = b$ zero-sum checks, periodic torus tilings, and 12-site Rumer certificates offline on a standard CPU via:
+All Lean~4 proofs, rational certificate coefficients, JSON reports, and verification scripts are published at release `v1.0.1` in #link(paper_repo)[`https://github.com/kitdev-ai/spin-liquid-certified-bounds`] with an interactive showcase at #link(paper_showcase)[`https://spinliquid.pages.dev/`]. Any reader can verify the formal proofs, baseline reproduction (`Gate 0`), exact $C hat(x) = b$ zero-sum checks, periodic torus tilings, and 12-site Rumer certificates offline on a standard CPU via:
 ```sh
 bash release/verify_all.sh
 python3 -m spin_liquid_gpu.validate_gate0
 ```
 In particular, `validate_gate0` reproduces every classical reference baseline to machine precision ($<= 4.3 times 10^(-14)$ against brute-force $S^z$ exact diagonalization): Square $2 times 2$ ($-0.750000$), Kagome 3-site ($-0.500000$), Square $3 times 3$ uniform ($-0.613530$) and 1-parameter ($-0.548588$), and Kagome 12-site 1-parameter ($-0.471758$). For long-term archival reproducibility, the 8 SHA-256-locked `L_int.npy` matrices (21.8~GB uncompressed / 3.57~GB `zstd -3`) are indexed in `release/SHA256SUMS.txt` and `release/ZENODO_MANIFEST.json` (Zenodo archival upload pending), enabling any referee to re-verify every SHA-256 digest and arbitrary pure-Python `int` Cholesky--Gershgorin rows directly on a CPU (or 100% of rows via the included `__int128` CUDA kernel) without repeating the factorization.
 
-Two immediate frontiers follow naturally from this architecture. First, promoting the Tier~B Kagome 24-site $D_6$ bound ($-9023/20000 J$) and Square 21-site $D_4$ bound ($-5087/10000 J_1$) to Tier~A+ bit-exact certification requires exact integer certification of blocks with $d tilde.op 1.7 times 10^4$ ($S = 0$) to $4.5 times 10^4$ ($S = 1$) on Kagome-24 (or $D_4$-projected $S^z = 1/2$ blocks of $d approx 4.4 times 10^4$ on Square-21) combined with Casimir-shifted Gershgorin bounds for high-$S$ sectors---comfortably within reach of multi-modulus Chinese Remainder Theorem or chunked `__int128` verification on 96~GB GPUs. Second, coupling larger 21- and 24-site clusters with richer 6-body and overlap-complete counterterms offers a clear pathway to close a substantial fraction of the remaining $0.0125 J$ (Kagome) and $0.0119 J_1$ (Square $J_1$--$J_2$) gap to the thermodynamic ground state while retaining machine-checked zero-defect rigor.
+Two immediate frontiers follow naturally from this architecture. First, promoting the Tier~B Kagome 24-site $D_6$ bound ($-9023/20000 J$) and Square 21-site $D_4$ bound ($-5087/10000 J_1$) to Tier~A+ bit-exact certification requires exact integer certification of blocks with $d tilde.op 1.7 times 10^4$ ($S = 0$) to $4.5 times 10^4$ ($S = 1$) on Kagome-24 (or $D_4$-projected $S^z = 1/2$ blocks of $d approx 4.4 times 10^4$ on Square-21) combined with Casimir-shifted Gershgorin bounds for high-$S$ sectors---within reach of multi-modulus Chinese Remainder Theorem or chunked `__int128` verification on 96~GB GPUs. Second, integrating our Lean~4 + bit-exact `__int128` Cholesky pipeline with high-order multi-swap orbits and ground-state commutator constraints $[H, O_k] = 0$---as explored in contemporaneous open `lefttosolve` PRs @LeftToSolveOpenPRs2026 --- offers a direct path to close a substantial fraction of the remaining gap on both Kagome and Square $J_1$--$J_2$ with machine-checked rigor.
 
 #[
 #set par(justify: false)
-*Formalization Note on Multi-Orientation Shapes.* In release `v1.0.0`, `Kagome19BitExactCert.lean` and `Square18BitExactCert.lean` provide both the compact lumped Bravais tiling wrappers (`K = 2`, $w = [1, 1]$ and `K = 1`, $w = [1]$) and the explicit physical-orientation theorems `kagome19_12_bitexact_thermodynamic_lower_bound_orient4` (`Fin 4`, $w = [1/3, 1/3, 1/3, 1]$) and `square18_bitexact_thermodynamic_lower_bound_orient2` (`Fin 2`, $w = [1/2, 1/2]$), mirroring the physical multi-orientation torus tilings verified independently in exact `Fraction` arithmetic at $L in {6, 8, 12}$.
+*Formalization Note on Multi-Orientation Shapes.* In release `v1.0.1`, `Kagome19BitExactCert.lean` and `Square18BitExactCert.lean` provide both the compact lumped Bravais tiling wrappers (`K = 2`, $w = [1, 1]$ and `K = 1`, $w = [1]$) and the explicit physical-orientation theorems `kagome19_12_bitexact_thermodynamic_lower_bound_orient4` (`Fin 4`, $w = [1/3, 1/3, 1/3, 1]$) and `square18_bitexact_thermodynamic_lower_bound_orient2` (`Fin 2`, $w = [1/2, 1/2]$), mirroring the physical multi-orientation torus tilings verified independently in exact `Fraction` arithmetic at $L in {6, 8, 12}$.
 ]
 
 // =============================================================================
@@ -495,6 +496,6 @@ Two immediate frontiers follow naturally from this architecture. First, promotin
   ]
   v(0.30em, weak: true)
 }
-#set text(size: 8.1pt)
-#set par(leading: 0.46em, first-line-indent: 0pt)
+#set text(size: 7.75pt)
+#set par(leading: 0.42em, first-line-indent: 0pt)
 #bibliography("references.bib", style: "ieee", title: "References")
