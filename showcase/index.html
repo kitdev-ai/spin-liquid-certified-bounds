@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bit-Exact &amp; Lean 4 World Records for 2D Quantum Spin Liquids</title>
+  <meta name="description" content="Breaking a December 2026 world record on the 2D Kagome Heisenberg antiferromagnet and certifying infinite-lattice Square J1-J2 lower bounds with zero-float __int128 Cholesky and Lean 4.36.0 proofs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c7c66'/%3E%3Cpolygon points='32,10 43,28 54,28 43,40 48,54 32,45 16,54 21,40 10,28 21,28' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Spin Liquid Certification Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+          <polygon points="18,3 24.5,14 33,14 26,22 28.5,33 18,27 7.5,33 10,22 3,14 11.5,14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          <polygon points="18,9.5 24,19.5 12,19.5" fill="currentColor" opacity="0.22" />
+          <circle cx="18" cy="18" r="2.6" fill="currentColor" />
+        </svg>
+        <span class="brand-text">
+          <strong>SpinLiquid</strong><span class="brand-sub">· Lean 4 + Bit-Exact Certs</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#timeline">Records</a>
+        <a href="#clusters">Clusters</a>
+        <a href="#verification">Verification &amp; TCB</a>
+        <a href="#audit">Audit</a>
+        <a href="#libraries">Libraries</a>
+      </nav>
+      <div class="header-actions">
+        <span class="status-pill" title="Independent CPU-only publication-gate audit verdict on commit 137b9dc">
+          <span class="status-dot"></span>UNCONDITIONAL GO
+        </span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="tag tag-emerald">Tier A+ Bit-Exact #1 Record</span>
+          <span class="tag tag-neutral">Commit <code>137b9dc</code> · Lean 4.36.0</span>
+          <span class="tag tag-neutral">Thermodynamic Limit N → ∞</span>
+        </div>
+        <h1 class="hero-title">
+          Breaking a December 2026 World Record on an Unsolved 2D Quantum Spin Liquid — With Bit-Exact Zero-Float &amp; Lean 4 Proofs
+        </h1>
+        <p class="hero-lead">
+          The exact ground-state energy of the 2D spin-&frac12; Kagome Heisenberg antiferromagnet (KHAF) and the frustrated Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> model at <em>J</em><sub>2</sub>/<em>J</em><sub>1</sub> = 0.5 remain open problems in quantum many-body physics. By pairing exact rational multi-body zero-sum decompositions with 128-bit zero-float integer Cholesky&ndash;Gershgorin certification and a 0-<code>sorry</code> Lean 4.36.0 formalization, we establish new rigorous infinite-lattice lower bounds with zero floating-point trust.
+        </p>
+
+        <div class="hero-actions" aria-label="Primary project links">
+          <a class="cta-btn cta-btn-primary" href="spin_liquid_certified_bounds.pdf" target="_blank" rel="noopener">
+            Download 7-Page Paper (PDF)
+          </a>
+          <a class="cta-btn cta-btn-secondary" href="https://github.com/kitdev-ai/spin-liquid-certified-bounds" target="_blank" rel="noopener">
+            GitHub Repository (Lean 4 + Verifiers)
+          </a>
+          <a class="cta-btn cta-btn-secondary" href="https://github.com/kitdev-ai/spin-liquid-certified-bounds/blob/main/release/SIGNOFF_AUDIT_137B9DC.md" target="_blank" rel="noopener">
+            Independent Audit Report
+          </a>
+          <a class="cta-btn cta-btn-secondary" href="https://github.com/kitdev-ai/spin-liquid-certified-bounds/blob/main/release/ZENODO_MANIFEST.json" target="_blank" rel="noopener">
+            SHA-256 Certificate Manifest
+          </a>
+        </div>
+
+        <div class="stat-grid" role="list" aria-label="Headline certified bounds">
+          <article class="stat-card stat-tier-aplus" role="listitem">
+            <div class="stat-head">
+              <span class="tier-badge tier-aplus">Tier A+ · Bit-Exact #1</span>
+              <span class="stat-model">2D Kagome KHAF</span>
+            </div>
+            <div class="stat-fraction">&minus;847 / 1875 <em>J</em></div>
+            <div class="stat-decimal">&minus;0.451733333&hellip; <em>J</em></div>
+            <p class="stat-detail">
+              Beats Bright Burrow Labs (<code>&minus;11297/25000</code>) by <strong>+11/75000 <em>J</em></strong> (<code>+0.000146667 J</code>). Coupled 19-site <em>D</em><sub>2</sub> + 12-site <em>D</em><sub>6</sub>; strict <code>&delta; = 0</code>, zero floats.
+            </p>
+          </article>
+
+          <article class="stat-card stat-tier-aplus" role="listitem">
+            <div class="stat-head">
+              <span class="tier-badge tier-aplus">Tier A+ · Bit-Exact N → ∞</span>
+              <span class="stat-model">Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> (0.5)</span>
+            </div>
+            <div class="stat-fraction">&minus;1277 / 2500 <em>J</em><sub>1</sub></div>
+            <div class="stat-decimal">&minus;0.510800 <em>J</em><sub>1</sub></div>
+            <p class="stat-detail">
+              Matches finite 10&times;10 <code>QMBCertify</code> (<code>&minus;0.5108</code>) rigorously in <strong><em>N</em> &rarr; &infin;</strong> on an 18-site Diamond (48,620 states, 4&times; <em>D</em><sub>2</sub> blocks, zero floats).
+            </p>
+          </article>
+
+          <article class="stat-card stat-tier-b" role="listitem">
+            <div class="stat-head">
+              <span class="tier-badge tier-b">Tier B · &lt; 8&times;10<sup>&minus;15</sup></span>
+              <span class="stat-model">Kagome 24-Site <em>D</em><sub>6</sub></span>
+            </div>
+            <div class="stat-fraction">&minus;9023 / 20000 <em>J</em></div>
+            <div class="stat-decimal">&minus;0.451150 <em>J</em></div>
+            <p class="stat-detail">
+              All 6 <em>D</em><sub>6</sub> irreps + 3 seeds on full <em>S<sup>z</sup></em>=0 (<code>7.73&times;10<sup>&minus;15</sup></code> max res; <code>+1.188&times;10<sup>&minus;5</sup> J</code> cushion). Square 21-site <em>D</em><sub>4</sub>: <strong>&minus;5087/10000 = &minus;0.508700 <em>J</em><sub>1</sub></strong>.
+            </p>
+          </article>
+
+          <article class="stat-card stat-tier-a" role="listitem">
+            <div class="stat-head">
+              <span class="tier-badge tier-a">Lean 4.36.0 Kernel</span>
+              <span class="stat-model">MaxwellLean.SpinLiquid</span>
+            </div>
+            <div class="stat-fraction">18,551 Jobs</div>
+            <div class="stat-decimal">34 Theorems Audited</div>
+            <p class="stat-detail">
+              <strong>0 <code>sorry</code></strong> · <strong>0 custom axioms</strong> · <strong>0 <code>native_decide</code></strong>. Tier A 12-site Kagome (<code>&minus;929/2000</code>) &amp; 3&times;4 Square (<code>&minus;1069/2000</code>) certified inside pure Lean 4.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE RECORD TIMELINE & ENERGY LADDER -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 01 · Rigorous Lower-Bound Progression</span>
+            <h2>75-Year Kagome Record Timeline &amp; Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> Energy Ladder</h2>
+            <p class="section-desc">
+              Every point below is a mathematical lower bound on the infinite-lattice ground-state energy per site (single-counted edges, <strong>S</strong><sub><em>i</em></sub> = &frac12;<strong>&sigma;</strong><sub><em>i</em></sub>). Click or hover any milestone to inspect exact rational fractions, verification methods, and remaining margin to variational DMRG.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kagome Timeline Panel -->
+        <div class="panel">
+          <div class="panel-toolbar">
+            <div>
+              <h3 class="panel-title">2D Kagome Heisenberg Antiferromagnet (KHAF, <em>N</em> &rarr; &infin;)</h3>
+              <p class="panel-subtitle">From Anderson's 1951 triangle bound (<code>&minus;0.500000 J</code>) to December 2026 bit-exact records approaching DMRG (<code>&minus;0.43865 J</code>)</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Kagome timeline view">
+              <button class="seg-btn active" id="kagomeModeFull" data-mode="full" role="tab" aria-selected="true" type="button">Full History (1951&ndash;2026)</button>
+              <button class="seg-btn" id="kagomeModeZoom" data-mode="zoom" role="tab" aria-selected="false" type="button">Dec 2026 Record Race Zoom</button>
+            </div>
+          </div>
+
+          <div class="chart-layout">
+            <div class="svg-stage">
+              <svg id="kagomeTimelineSvg" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Interactive Kagome lower-bound record timeline"></svg>
+              <div class="chart-legend">
+                <span><i class="legend-dot dot-lit"></i>Literature / Historical</span>
+                <span><i class="legend-dot dot-tiera"></i>Ours · Tier A (Pure Lean 4)</span>
+                <span><i class="legend-dot dot-tieraplus"></i>Ours · Tier A+ (Bit-Exact Zero-Float)</span>
+                <span><i class="legend-dot dot-tierb"></i>Ours · Tier B (&lt; 8&times;10<sup>&minus;15</sup> Lanczos)</span>
+                <span><i class="legend-line line-dmrg"></i>Variational DMRG (&minus;0.43865 J)</span>
+              </div>
+            </div>
+            <aside class="inspector-card" id="kagomeInspector" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <!-- Square J1-J2 Ladder Panel -->
+        <div class="panel panel-spaced">
+          <div class="panel-toolbar">
+            <div>
+              <h3 class="panel-title">2D Square <em>J</em><sub>1</sub>&ndash;<em>J</em><sub>2</sub> Model at <em>J</em><sub>2</sub>/<em>J</em><sub>1</sub> = 0.5 (<em>N</em> &rarr; &infin;)</h3>
+              <p class="panel-subtitle">Breaking past the structural 4&times;4 periodic-torus ceiling (<code>&minus;0.528620 J<sub>1</sub></code>) to match and surpass finite 10&times;10 <code>QMBCertify</code> in the thermodynamic limit</p>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Square J1-J2 ladder view">
+              <button class="seg-btn active" id="squareModeFrontier" data-mode="frontier" role="tab" aria-selected="true" type="button">Frontier Zoom (&minus;0.55 to &minus;0.495)</button>
+              <button class="seg-btn" id="squareModeFull" data-mode="full" role="tab" aria-selected="false" type="button">Full Ladder (&minus;0.75 to &minus;0.495)</button>
+            </div>
+          </div>
+
+          <div class="chart-layout">
+            <div class="svg-stage">
+              <svg id="squareLadderSvg" class="chart-svg" viewBox="0 0 760 350" role="img" aria-label="Interactive Square J1-J2 lower-bound energy ladder"></svg>
+              <div class="chart-legend">
+                <span><i class="legend-dot dot-lit"></i>Literature / Finite-Size Benchmark</span>
+                <span><i class="legend-dot dot-tiera"></i>Ours · Tier A (Pure Lean 4)</span>
+                <span><i class="legend-dot dot-tieraplus"></i>Ours · Tier A+ (Bit-Exact N &rarr; &infin;)</span>
+                <span><i class="legend-dot dot-tierb"></i>Ours · Tier B (&lt; 3&times;10<sup>&minus;15</sup> Lanczos)</span>
+                <span><i class="legend-line line-dmrg"></i>Variational DMRG (&minus;0.4968 J<sub>1</sub>)</span>
+              </div>
+            </div>
+            <aside class="inspector-card" id="squareInspector" aria-live="polite"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CLUSTER GEOMETRY EXPLORER -->
+    <section id="clusters" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 02 · Exact Lattice Geometries &amp; Counterterm Motifs</span>
+            <h2>Interactive Cluster Geometry Explorer</h2>
+            <p class="section-desc">
+              Every vertex coordinate, nearest-neighbor bond, and point-group symmetry below is rendered directly from <code>spin_liquid_gpu/lattices.py</code>. Select a cluster to inspect its Hilbert-space sector, symmetry decomposition, certified bound, and multi-body zero-sum counterterm motifs.
+            </p>
+          </div>
+        </div>
+
+        <div class="cluster-tabs" role="tablist" aria-label="Certified cluster geometries">
+          <button class="cluster-tab" data-cluster="kagome12" role="tab" aria-selected="false" type="button">
+            <span class="tab-tier dot-tiera"></span><span>Kagome 12-Site <em>D</em><sub>6</sub> Star</span>
+          </button>
+          <button class="cluster-tab active" data-cluster="kagome19_12" role="tab" aria-selected="true" type="button">
+            <span class="tab-tier dot-tieraplus"></span><span>Coupled Kagome 19-Site <em>D</em><sub>2</sub> + 12-Site <em>D</em><sub>6</sub></span>
+          </button>
+          <button class="cluster-tab" data-cluster="kagome24" role="tab" aria-selected="false" type="button">
+            <span class="tab-tier dot-tierb"></span><span>Kagome 24-Site <em>D</em><sub>6</sub> Extended Star</span>
+          </button>
+          <button class="cluster-tab" data-cluster="square18" role="tab" aria-selected="false" type="button">
+            <span class="tab-tier dot-tieraplus"></span><span>Square 18-Site Diamond</span>
+          </button>
+          <button class="cluster-tab" data-cluster="square21" role="tab" aria-selected="false" type="button">
+            <span class="tab-tier dot-tierb"></span><span>Square 21-Site <em>D</em><sub>4</sub> Octagon</span>
+          </button>
+        </div>
+
+        <div class="panel cluster-panel">
+          <div class="cluster-grid">
+            <div class="cluster-canvas-col">
+              <div class="motif-bar" aria-label="Motif overlay controls">
+                <span class="motif-label">Overlay Motifs:</span>
+                <button class="motif-chip active" data-motif="2body" type="button">2-Body NN / NNN</button>
+                <button class="motif-chip active" data-motif="4body" type="button">4-Body Dimer / Plaquette</button>
+                <button class="motif-chip active" data-motif="6body" type="button">6-Body Ring Exchange</button>
+                <button class="motif-chip" data-motif="indices" type="button">Site Indices</button>
+              </div>
+              <div class="cluster-svg-wrap">
+                <svg id="clusterExplorerSvg" class="cluster-svg" viewBox="0 0 680 420" role="img" aria-label="Interactive spin cluster geometry diagram"></svg>
+              </div>
+              <div class="cluster-caption" id="clusterHoverCaption">
+                Hover any lattice site to highlight its nearest-neighbor bonds and exact sublattice coordinates.
+              </div>
+            </div>
+
+            <div class="cluster-info-col" id="clusterInfoPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3-TIER VERIFICATION & TRANSPARENT TCB EXPLORER -->
+    <section id="verification" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 03 · Soundness Hierarchy &amp; Reproducibility</span>
+            <h2>3-Tier Verification &amp; Transparent TCB Explorer</h2>
+            <p class="section-desc">
+              We explicitly separate what is checked inside the Lean 4.36.0 kernel, what is certified by zero-float 128-bit integer arithmetic with pure-Python <code>int</code> cross-checks, and what relies on machine-precision multi-seed all-irrep Lanczos.
+            </p>
+          </div>
+        </div>
+
+        <div class="tier-tabs" role="tablist" aria-label="Verification tiers">
+          <button class="tier-tab" data-tier="tierA" role="tab" aria-selected="false" type="button">
+            <span class="tier-badge tier-a">Tier A</span>
+            <span class="tier-tab-title">Pure Lean 4 Kernel</span>
+            <span class="tier-tab-sub">12-site Kagome &amp; 3&times;4 Square · strict &delta; = 0</span>
+          </button>
+          <button class="tier-tab active" data-tier="tierAPlus" role="tab" aria-selected="true" type="button">
+            <span class="tier-badge tier-aplus">Tier A+</span>
+            <span class="tier-tab-title">Bit-Exact Zero-Float __int128 Cholesky</span>
+            <span class="tier-tab-sub">Kagome &minus;847/1875 &amp; Square &minus;1277/2500 · strict &delta; = 0</span>
+          </button>
+          <button class="tier-tab" data-tier="tierB" role="tab" aria-selected="false" type="button">
+            <span class="tier-badge tier-b">Tier B</span>
+            <span class="tier-tab-title">&lt; 8&times;10<sup>&minus;15</sup> All-Irrep Lanczos</span>
+            <span class="tier-tab-sub">Kagome 24-site &minus;9023/20000 &amp; Square 21-site &minus;5087/10000</span>
+          </button>
+        </div>
+
+        <div class="panel tier-detail-panel" id="tierDetailPanel"></div>
+
+        <!-- One-Click Copy Reproduction Commands -->
+        <div class="repro-grid">
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <div>
+                <h4>1. Build &amp; Verify All 9 Lean 4.36.0 Modules</h4>
+                <p>Rebuilds all 18,551 Lean jobs and checks <code>0 sorry</code>, <code>0 custom axioms</code>, <code>0 native_decide</code>.</p>
+              </div>
+              <button class="copy-btn" data-copy="lake build MaxwellLean" type="button">Copy</button>
+            </div>
+            <pre class="cmd-code"><code>lake build MaxwellLean</code></pre>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <div>
+                <h4>2. Re-Run Tier A+ Bit-Exact Zero-Float Cholesky Audit</h4>
+                <p>Verifies Gate-0 3&times;4 self-test + all 8 orthogonal <em>D</em><sub>2</sub> blocks (strict <code>&delta; = 0</code> + pure-Python <code>int</code> row cross-checks).</p>
+              </div>
+              <button class="copy-btn" data-copy="python3 -m spin_liquid_gpu.run_bitexact_world_records" type="button">Copy</button>
+            </div>
+            <pre class="cmd-code"><code>python3 -m spin_liquid_gpu.run_bitexact_world_records</code></pre>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <div>
+                <h4>3. Inspect Standalone Zero-Float Verifier &amp; Tier B All-Irrep Lanczos</h4>
+                <p>Verifies <code>A_int</code>/<code>L_int</code> SHA-256 digests and all-irrep <code>&lt; 8e-15</code> residuals across 3 seeds.</p>
+              </div>
+              <button class="copy-btn" data-copy="python3 -m spin_liquid_gpu.verify_tier_b_lanczos &amp;&amp; python3 -c &quot;import spin_liquid_gpu.verify_bitexact_cholesky as v; print(v.D2_CHARS)&quot;" type="button">Copy</button>
+            </div>
+            <pre class="cmd-code"><code>python3 -m spin_liquid_gpu.verify_tier_b_lanczos &amp;&amp; python3 -c "import spin_liquid_gpu.verify_bitexact_cholesky as v; print(v.D2_CHARS)"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT & AXIOM BADGE SECTION -->
+    <section id="audit" class="section section-alt">
+      <div class="container">
+        <div class="audit-grid">
+          <div class="panel audit-card">
+            <div class="audit-badge-row">
+              <span class="tier-badge tier-a">#print axioms · 34 Theorems Audited</span>
+              <span class="audit-check">0 sorryAx · 0 Lean.ofReduceBool · 0 custom</span>
+            </div>
+            <h3>Complete Lean 4.36.0 Axiom Footprint</h3>
+            <p class="muted">
+              Verified on a fresh isolated build of commit <code>137b9dc042ff805a7530c320ee2c4d09bb9526d7</code> across all 9 modules under <code>MaxwellLean/SpinLiquid/</code>.
+            </p>
+            <div class="axiom-buckets">
+              <div class="axiom-bucket">
+                <div class="bucket-head">
+                  <strong>8 Theorems · Literally Zero Axioms (<code>&empty;</code>)</strong>
+                </div>
+                <div class="theorem-pills">
+                  <code>kagome12_zeroSum_exact</code>
+                  <code>kagome12_sector_dim_complete</code>
+                  <code>square3x4_zeroSum_exact</code>
+                  <code>square3x4_sector_dim_complete</code>
+                  <code>kagome19_d2_dim_complete</code>
+                  <code>square18_d2_dim_complete</code>
+                  <code>kagome24_zeroSum_exact</code>
+                  <code>square21_zeroSum_exact</code>
+                </div>
+              </div>
+              <div class="axiom-bucket">
+                <div class="bucket-head">
+                  <strong>2 Theorems · <code>[propext]</code> Only</strong>
+                  <span class="bucket-note">Sparse cleared-integer <code>List.getD</code> / <code>List.foldl</code> via <code>decide</code></span>
+                </div>
+                <div class="theorem-pills">
+                  <code>kagome19_12_zeroSum_exact</code>
+                  <code>square18_zeroSum_exact</code>
+                </div>
+              </div>
+              <div class="axiom-bucket">
+                <div class="bucket-head">
+                  <strong>24 Theorems · Standard <code>[propext, Classical.choice, Quot.sound]</code> Only</strong>
+                </div>
+                <div class="theorem-pills">
+                  <code>posSemidef_of_intCholeskyGershgorin</code>
+                  <code>posSemidef_of_checkIntCholeskyRows</code>
+                  <code>embedOp_posSemidef</code>
+                  <code>quadForm_nonneg_of_rumerBlock</code>
+                  <code>periodic_bravais_tiling_lower_bound</code>
+                  <code>kagome12_all_blocks_posSemidef</code>
+                  <code>square3x4_all_blocks_posSemidef</code>
+                  <code>kagome19_12_bitexact_thermodynamic_lower_bound</code>
+                  <code>square18_bitexact_thermodynamic_lower_bound</code>
+                  <code>kagome24_world_record_thermodynamic_lower_bound</code>
+                  <code>square21_world_record_thermodynamic_lower_bound</code>
+                  <span class="pill-more">+ 13 supporting PSD &amp; record-inequality lemmas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel audit-card audit-signoff">
+            <div class="audit-badge-row">
+              <span class="tier-badge tier-aplus">Independent Sign-Off Audit</span>
+              <span class="verdict-stamp">UNCONDITIONAL GO</span>
+            </div>
+            <h3>CPU-Only Adversarial Verification Summary</h3>
+            <p class="muted">
+              Independent audit (<code>SIGNOFF_AUDIT_137B9DC.md</code>) executed strictly read-only on CPU with zero GPU usage across all mathematical, cryptographic, and formal gates:
+            </p>
+            <ul class="audit-list">
+              <li>
+                <strong>Fresh Isolated Build:</strong> <code>lake build MaxwellLean</code> completed <strong>18,551 jobs</strong> with 0 errors and 0 forbidden tokens (<code>sorry</code>, <code>axiom</code>, <code>native_decide</code>, <code>admit</code>, <code>unsafe</code>).
+              </li>
+              <li>
+                <strong>Exact-<code>Fraction</code> Periodic-Torus Tiling (<em>L</em> = 6, 8, 12):</strong> All <code>81,504</code> distinct 2/4/6-body terms on Kagome (19+12) and <code>17,568</code> terms on Square-18 sum to bare Heisenberg bonds with <strong>0 counterterm defect</strong>.
+              </li>
+              <li>
+                <strong>Coupled 12-Site Partner Full ED:</strong> Independent full 2<sup>12</sup> = 4,096 ED across all 13 <em>S<sup>z</sup></em> sectors confirmed <code>&lambda;<sub>min</sub> = &minus;0.001287487137 &gt; &minus;7/5000</code> plus 36/36 zero-float Rumer blocks (<code>min_margin = 8,390,400</code>).
+              </li>
+              <li>
+                <strong>All 8 Tier A+ <code>__int128</code> Blocks Re-Verified on CPU:</strong> All 8 <code>A_int</code> &amp; <code>L_int</code> SHA-256 hashes matched bit-for-bit; <code>563,992</code> full-column entries checked in pure-Python <code>Fraction</code> (0 discrepancies); every min-margin row &amp; fresh adversarial random row matched in exact Python <code>int</code>.
+              </li>
+              <li>
+                <strong>Tier B Irrep Completeness:</strong> Exact character orthogonality for <em>D</em><sub>6</sub> (6 irreps) &amp; <em>D</em><sub>4</sub> (5 irreps); partition-of-unity error &le; <code>3.09&times;10<sup>&minus;16</sup></code>; conservative cushions &gt; <code>1.5&times;10<sup>9</sup>&times;</code> worst irrep residual.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUS COMPANION LIBRARIES FOOTER SECTION -->
+    <section id="libraries" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Companion Formalized Physics Libraries</span>
+            <h2>Part of a Verified Lean 4 Physics Ecosystem</h2>
+            <p class="section-desc">
+              These spin-liquid certificates live alongside our broader suite of zero-<code>sorry</code> Lean 4 physics formalizations covering classical electromagnetism, aperiodic geometry, and quantum contextuality.
+            </p>
+          </div>
+        </div>
+
+        <div class="companion-grid">
+          <article class="companion-card">
+            <div class="companion-top">
+              <span class="tier-badge tier-a">Lean 4 · 306 Declarations</span>
+              <h3>PenroseLean</h3>
+            </div>
+            <p>
+              306 verified declarations formalizing Penrose aperiodic tilings, Robinson triangle inflation/deflation dynamics, golden-ratio matching rules, and non-periodicity in Lean 4 with zero <code>sorry</code>.
+            </p>
+          </article>
+
+          <article class="companion-card">
+            <div class="companion-top">
+              <span class="tier-badge tier-aplus">Lean 4 · Quantum Foundations</span>
+              <h3>KS31</h3>
+            </div>
+            <p>
+              Formalized Conway&ndash;Kochen 31-vector Kochen&ndash;Specker theorem, our <strong>1-Seed Complex-to-Real Collapse Theorem</strong>, and a machine-verified <strong><em>d</em> = 12 <em>I</em><sub>3322</sub></strong> Bell inequality certificate.
+            </p>
+          </article>
+
+          <article class="companion-card">
+            <div class="companion-top">
+              <span class="tier-badge tier-b">Lean 4 + Physlib</span>
+              <h3>MaxwellLean</h3>
+            </div>
+            <p>
+              All 20 equations of J. C. Maxwell's 1865 <em>Dynamical Theory of the Electromagnetic Field</em>, cross-checked against <code>leanprover-community/physlib</code>, including the 1865/1873 sign dichotomy and scalar no-go theorem.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MaxwellLean.SpinLiquid</strong> · Verified at commit <code>137b9dc</code> ·
+        <span class="footer-links">
+          <a href="https://github.com/kitdev-ai/spin-liquid-certified-bounds" target="_blank" rel="noopener">GitHub</a>
+          <a href="spin_liquid_certified_bounds.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+          <a href="https://github.com/kitdev-ai/spin-liquid-certified-bounds/blob/main/release/SIGNOFF_AUDIT_137B9DC.md" target="_blank" rel="noopener">Audit</a>
+        </span>
+      </div>
+      <div class="footer-meta">
+        <span>Normalization: <em>H</em> = &sum;<sub>&langle;<em>i</em>,<em>j</em>&rangle;</sub> <strong>S</strong><sub><em>i</em></sub> &middot; <strong>S</strong><sub><em>j</em></sub>, <strong>S</strong><sub><em>i</em></sub> = &frac12;<strong>&sigma;</strong><sub><em>i</em></sub></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

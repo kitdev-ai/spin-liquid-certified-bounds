@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Bit-Exact Zero-Float Integer Cholesky Certificates and Lean 4.36.0 Formalizations for 2D Spin-1/2 Kagome and Square J1-J2 Heisenberg Antiferromagnets",
+    "upload_type": "dataset",
+    "publication_date": "2026-12-30",
+    "version": "1.0.0",
+    "creators": [
+      {
+        "name": "TODO: Last, First",
+        "affiliation": "kitdev-ai (TODO: update affiliation before upload)",
+        "orcid": "0000-0000-0000-0000"
+      }
+    ],
+    "description": "<p>Machine-checkable thermodynamic-limit (<em>N &rarr; &infin;</em>) ground-state energy lower-bound certificates for two canonical frustrated 2D spin-1/2 quantum magnets, organized in a transparent three-tier verification hierarchy:</p><ul><li><strong>Tier A (Pure Lean 4.36.0 Kernel, strict &delta; = 0):</strong> Kagome KHAF 12-site Star (<em>e<sub>0</sub> &ge; &minus;929/2000 = &minus;0.464500 J</em>, 36 Rumer blocks) and Square <em>J<sub>1</sub>&ndash;J<sub>2</sub></em> (<em>J<sub>2</sub>/J<sub>1</sub> = 1/2</em>) 3&times;4 cluster (<em>e<sub>0</sub> &ge; &minus;1069/2000 = &minus;0.534500 J<sub>1</sub></em>, 25 Rumer blocks).</li><li><strong>Tier A+ (Bit-Exact Zero-Float <code>__int128</code> Cholesky + Lean 4 <code>C&middot;x = b</code>, strict &delta; = 0, ZERO Krylov trust):</strong> Coupled Kagome 19-site <em>D<sub>2</sub></em> Double-Star + 12-site <em>D<sub>6</sub></em> Star (<strong><em>e<sub>0</sub> &ge; &minus;847/1875 = &minus;0.451733333&hellip; J</em></strong>, beating Bright Burrow Labs' &minus;11297/25000 by +11/75000 <em>J</em>) and Square <em>J<sub>1</sub>&ndash;J<sub>2</sub></em> 18-site Diamond (<strong><em>e<sub>0</sub> &ge; &minus;1277/2500 = &minus;0.510800 J<sub>1</sub></em></strong>, matching finite 10&times;10 QMBCertify in the rigorous <em>N &rarr; &infin;</em> limit).</li><li><strong>Tier B (0-Axiom Lean 4 <code>C&middot;x = b</code> + &lt;8&times;10<sup>&minus;15</sup> All-Irrep Full-<em>S<sup>z</sup></em> Lanczos):</strong> Kagome 24-site <em>D<sub>6</sub></em> Extended Star (<strong><em>e<sub>0</sub> &ge; &minus;9023/20000 = &minus;0.451150 J</em></strong>, max irrep residual 7.729&times;10<sup>&minus;15</sup>) and Square <em>J<sub>1</sub>&ndash;J<sub>2</sub></em> 21-site <em>D<sub>4</sub></em> Octagon (<strong><em>e<sub>0</sub> &ge; &minus;5087/10000 = &minus;0.508700 J<sub>1</sub></em></strong>, max irrep residual 2.964&times;10<sup>&minus;15</sup>).</li></ul><p>This Zenodo archive contains the 8 exact lower-triangular integer Cholesky certificate factors (<code>L_int.npy</code>, 21.80 GB uncompressed / 3.57 GB <code>zstd -3</code> compressed) for the Tier A+ orthogonal diagonal-Gram <em>S<sup>z</sup> &times; D<sub>2</sub></em> blocks, together with <code>SHA256SUMS.txt</code>, <code>ZENODO_MANIFEST.json</code>, and <code>bitexact_cholesky_report.json</code>. Every block satisfies <em>S&middot;A<sub>int</sub> &minus; L<sub>int</sub>L<sub>int</sub><sup>T</sup> = E</em> with strict diagonal dominance <em>E<sub>ii</sub> &ge; &sum;<sub>j&ne;i</sub> |E<sub>ij</sub>|</em> (&delta; = 0) and &ge;35 bits of signed 128-bit integer headroom. Offline CPU-only verification is provided via <code>python3 -m spin_liquid_gpu.verify_bitexact_cholesky --verify-archive &lt;dir&gt; --all</code>.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "notes": "Code in the companion GitHub repository is licensed under Apache-2.0; datasets, certificate archives, reports, and manuscripts are licensed under CC-BY-4.0. Normalization: H = sum_{<i,j>} S_i . S_j (plus J_2 sum_{<<i,j>>} S_i . S_j with J_2/J_1 = 1/2 for Square J1-J2), S_i = sigma_i / 2, single-counted edges.",
+    "keywords": [
+      "quantum spin liquid",
+      "kagome Heisenberg antiferromagnet",
+      "square J1-J2 model",
+      "certified lower bounds",
+      "Lean 4",
+      "formal verification",
+      "bit-exact integer Cholesky",
+      "Anderson bound",
+      "zero-sum counterterms",
+      "condensed matter physics"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/kitdev-ai/spin-liquid-certified-bounds",
+        "relation": "isSupplementTo",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://spinliquid.pages.dev",
+        "relation": "isDocumentedBy",
+        "resource_type": "other"
+      }
+    ],
+    "subjects": [
+      {
+        "term": "Strongly Correlated Electrons (cond-mat.str-el)",
+        "identifier": "https://arxiv.org/list/cond-mat.str-el/recent"
+      },
+      {
+        "term": "Logic in Computer Science (cs.LO)",
+        "identifier": "https://arxiv.org/list/cs.LO/recent"
+      }
+    ]
+  }
+}

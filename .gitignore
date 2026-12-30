@@ -1,0 +1,11 @@
+/.lake
+.elan/
+.lake/
+__pycache__/
+*.pyc
+*.so
+zenodo_upload/
+*.npy
+*.tar.zst
+*.zst
+
