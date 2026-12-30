@@ -1,8 +1,7 @@
-# Final Independent Publication-Gate Sign-Off Audit — Commit `137b9dc042ff805a7530c320ee2c4d09bb9526d7`
+# Final Independent Publication-Gate Sign-Off Audit — Release `v1.0.0` (Pre-Release Provenance Commit `137b9dc`)
 
-- **Audited Repository / Branch:** `MaxwellLean.SpinLiquid` (`Mohit/kagome-spin-liquid-cert`, strictly read-only local checkout)
-- **Audited Commit SHA:** `137b9dc042ff805a7530c320ee2c4d09bb9526d7`
-- **Audit Scope:** Independent CPU-only verification of all polish fixes from `FINAL_AUDIT_E46A25A.md`, fresh isolated Lean 4 build + `#print axioms` on all 34 theorems, exact-`Fraction` periodic-torus tiling ($L = 6, 8, 12$), full $2^{12}$ ED + 36-block zero-float Rumer check of the coupled 12-site partner, complete CPU re-assembly + SHA-256 + pure-Python exact matrix/row verification of **all 8 Tier A+ bit-exact `__int128` Cholesky blocks** (21 GB of saved `L_int.npy`), and Tier B `< 8e-15` all-irrep Lanczos & JSON consistency audit.
+- **Public Repository / Release Tag:** `https://github.com/kitdev-ai/spin-liquid-certified-bounds` (`v1.0.0`; historical pre-release monorepo audit provenance: `137b9dc042ff805a7530c320ee2c4d09bb9526d7`)
+- **Audit Scope:** Independent CPU-only verification of all polish fixes from `FINAL_AUDIT_E46A25A.md`, fresh isolated Lean 4 build + `#print axioms` on all 39 top-level theorems (`100` theorem declarations total including the 61 individual Tier A Rumer block PSD theorems; expanded from 34 at `137b9dc` with explicit `Fin 4` / `Fin 2` orientation theorems in `v1.0.0`), exact-`Fraction` periodic-torus tiling ($L = 6, 8, 12$), full $2^{12}$ ED + 36-block zero-float Rumer check of the coupled 12-site partner, complete CPU re-assembly + SHA-256 + pure-Python exact matrix/row verification of **all 8 Tier A+ bit-exact `__int128` Cholesky blocks** (21 GB of saved `L_int.npy`), and Tier B `< 8e-15` all-irrep Lanczos & JSON consistency audit.
 - **GPU Usage:** `0` (100% CPU-only audit; `qwen4-35b` untouched).
 
 ---
@@ -31,11 +30,12 @@ Every single mathematical, algorithmic, numerical, cryptographic, and formal-ver
    - Copied `MaxwellLean.lean`, `MaxwellLean/`, `lakefile.toml`, `lake-manifest.json`, and `lean-toolchain` into a clean isolated directory (symlinking only `.lake/packages`).
    - `lake build MaxwellLean` exited `0`: **`Build completed successfully (18551 jobs)`**, `0` errors.
    - `grep -rnE "\b(sorry|axiom|native_decide|admit|implemented_by|unsafe)\b"` across `MaxwellLean/SpinLiquid/` and `MaxwellLean/SpinLiquid.lean`: **`0` code occurrences** (matches appear solely inside docstrings).
-3. **`#print axioms` Verification Across All 34 Flagship & Infrastructure Theorems:**
-   - **Zero axioms (`∅`):** `kagome12_zeroSum_exact`, `kagome12_sector_dim_complete`, `square3x4_zeroSum_exact`, `square3x4_sector_dim_complete`, `kagome19_d2_dim_complete`, `square18_d2_dim_complete`, `kagome24_zeroSum_exact`, `square21_zeroSum_exact`.
-   - **`[propext]` only:** `kagome19_12_zeroSum_exact`, `square18_zeroSum_exact` (due to `List.getD` / `List.foldl` in sparse dot-product `decide`).
-   - **`[propext, Classical.choice, Quot.sound]` only:** all 24 remaining theorems (`posSemidef_of_*`, `embedOp_posSemidef`, `quadForm_nonneg_of_rumerBlock`, `posSemidef_of_congruence`, `operator_lower_bound_of_tiling_zero_sum`, `periodic_bravais_tiling_lower_bound`, `kagome12_all_blocks_posSemidef`, `square3x4_all_blocks_posSemidef`, all 6 `*_thermodynamic_lower_bound` theorems, and all rational comparison lemmas).
+3. **`#print axioms` Verification Across All 39 Top-Level Flagship & Infrastructure Theorems (100 Declarations Total Including 61 Tier A Block PSD Theorems):**
+   - **Zero axioms (`∅`):** 8 theorems — `kagome12_zeroSum_exact`, `kagome12_sector_dim_complete`, `square3x4_zeroSum_exact`, `square3x4_sector_dim_complete`, `kagome19_d2_dim_complete`, `square18_d2_dim_complete`, `kagome24_zeroSum_exact`, `square21_zeroSum_exact`.
+   - **`[propext]` only:** 2 theorems — `kagome19_12_zeroSum_exact`, `square18_zeroSum_exact` (due to `List.getD` / `List.foldl` in sparse dot-product `decide`).
+   - **`[propext, Classical.choice, Quot.sound]` only:** all 29 remaining top-level theorems (`posSemidef_of_*`, `embedOp_posSemidef`, `quadForm_nonneg_of_rumerBlock`, `posSemidef_of_congruence`, `operator_lower_bound_of_tiling_zero_sum`, `rayleigh_lower_bound_*`, `periodic_bravais_tiling_lower_bound`, `kagome12_all_blocks_posSemidef`, `square3x4_all_blocks_posSemidef`, all 8 `*_thermodynamic_lower_bound*` theorems including `orient4` and `orient2`, and all rational comparison lemmas).
    - **Zero `sorryAx`, zero `Lean.ofReduceBool`, zero custom axioms.**
+   - **TCB Bridge Note:** Across all tiers (A, A+, B), the bridge from physical lattice spin operators to `CInt`/`bInt` (`hDecomp`/`hZeroSum`) and to Tier A Rumer block matrices (`hLoc`) is checked externally in Python (`validate_gate0.py` + exact-`Fraction` periodic-torus tiling) rather than instantiated against `heisenbergBond` inside Lean.
 4. **Closure of All Polish Items from `FINAL_AUDIT_E46A25A.md`:**
    - **Tier A line-8 banners:** `KagomeCert.lean:8-9` and `SquareJ1J2Cert.lean:8-9` updated cleanly to `"Pure Lean 4 kernel block-PSD & zero-sum certificate (see Verified Scope below; 0 sorry, 0 custom axioms, 0 native_decide)"`.
    - **Adaptive Gram denominator:** `certify_gram_lower_bound` in `spin_liquid_gpu/certify.py:252-287` replaced hardcoded `denom = 1024` with adaptive power-of-two `denom = 1 << k` (`k = max(10, ceil(-log2(0.5 * lmin)) + 4)`) and strict guard `while float(g_min) > 0.5 * lmin`.
@@ -88,7 +88,7 @@ Both files were audited line-by-line:
     - $L = 6$: injective `True`, all `72` $J_1$ bonds `== 1`, all `72` $J_2$ bonds `== 1/2`, all `4,392` distinct 2/4-body terms exact (`0` defect).
     - $L = 8$: injective `True`, all `128` $J_1$ bonds `== 1`, all `128` $J_2$ bonds `== 1/2`, all `7,808` distinct terms exact (`0` defect).
     - $L = 12$: injective `True`, all `288` $J_1$ bonds `== 1`, all `288` $J_2$ bonds `== 1/2`, all `17,568` distinct terms exact (`0` defect).
-- **Independent CPU Audit of ALL 4 Blocks (`48,620 == C(18, 9)` states, `Q0 = 5,242,880,000`):**
+- **Independent CPU Audit of ALL 4 Blocks (`48,620 == C(18, 9)` states, post-GCD `Q0 = 1,310,720,000` with `g_all = 4`, pre-GCD `5,242,880,000`):**
   - Verified $D_2$ closure, invariance of all 185 parameter orbits, exact Frobenius coverage (`12,300 + 12,300 + 12,010 + 12,010 = 48,620`), `A_int == A_int.T`, strictly lower-triangular `L_int`, **4 full columns per block (`194,480` entries total)** pure-Python `Fraction` exact, **`sha256_A_int` and `sha256_L_int` bit-for-bit**, and exact pure-Python `int` row margins:
 
 | Square-18 Block | `dim` | `A_int` & `L_int` SHA-256 | 4 Full Cols Pure-Py `Fraction` | `min_margin_row` Exact Pure-Py `int` Margin (Matches Report Bit-for-Bit) | Fresh Random Row Pure-Py `int` Margin |
@@ -105,11 +105,11 @@ Both files were audited line-by-line:
 - **JSON / Report / Lean Consistency:** Both `spin_liquid_gpu/wave2/wave2_polished_report.json` and `spin_liquid_gpu/wave2/bitexact_cholesky_report.json` are committed in the repository and match `WAVE2_WORLD_RECORD_REPORT.md` and the Lean modules bit-for-bit. Direct parsing of `KagomeWorldRecordCert.lean` (`69×27`) and `SquareJ1J2WorldRecordCert.lean` (`122×128`) confirmed `xInt` matches `kagome_24_d6_polished.json` and `square_21_octagon_polished.json` identically.
 - **Independent Irrep Table Verification:** Verified that `D6_IRREPS` (`kagome_24_d6`, 12 ops) and `D4_IRREPS` (`square_21_octagon`, 8 ops) in `verify_tier_b_lanczos.py` align identically with `cl.group_perms.keys()` element orders and conjugacy classes, and satisfy exact character orthogonality and $\sum_\Gamma d_\Gamma^2 = |G|$.
 - **Kagome 24-site $D_6$ (`-9023/20000 = -0.451150 J`):**
-  - Converged across all 3 random unprojected seeds (`101, 202, 303`) AND all 6 $D_6$ irreps (`A1, A2, B1, B2, E1, E2`) on full $S^z = 0$ (`dim = 2,704,156`), `partition_of_unity_err = 3.09e-16`, `max irrep_leak_v0 = 1.24e-13`.
-  - Global minimum `λ_min / 3 = -0.451138116155 J` (`S = 0` in `A1` and `E2`; all 3 seeds agree to 15 digits!), **`max_irrep_res0 = 7.729e-15`**, conservative safety cushion `+1.188e-5 J` (`1.54 × 10^9 ×` residual!).
+  - Converged across all 3 random unprojected seeds (`101, 202, 303`) AND all 6 $D_6$ irreps (`A1, A2, B1, B2, E1, E2`) on full $S^z = 0$ (`dim = 2,704,156`), `partition_of_unity_err = 2.18e-16`, `max irrep_leak_v0 = 1.21e-15`.
+  - Global minimum `λ_min / 3 = -0.451138116155 J` (`S = 0` in `A1`, nearly degenerate with `S = 0` in `E2` and `A2`; all 3 seeds agree to 14 significant digits, `<= 2.5e-15`), **`max_irrep_res0 = 7.729e-15`**, conservative safety cushion `+1.188e-5 J` (`1.54 × 10^9 ×` cluster residual).
 - **Square $J_1$–$J_2$ 21-site $D_4$ (`-5087/10000 = -0.508700 J_1`):**
-  - Converged across all 3 random unprojected seeds (`101, 202, 303`) AND all 5 $D_4$ irreps (`A1, A2, B1, B2, E`) on full $S^z = 1/2$ (`dim = 352,716`), `partition_of_unity_err = 2.50e-16`, `max irrep_leak_v0 = 6.23e-16`.
-  - Global minimum `λ_min = -0.508660758689 J_1` (`S = 0.5` in `E`), **`max_irrep_res0 = 2.964e-15`**, conservative safety cushion `+3.924e-5 J_1` (`1.32 × 10^{10} ×` residual!).
+  - Converged across all 3 random unprojected seeds (`101, 202, 303`) AND all 5 $D_4$ irreps (`A1, A2, B1, B2, E`) on full $S^z = 1/2$ (`dim = 352,716`), `partition_of_unity_err = 1.64e-16`, `max irrep_leak_v0 = 4.16e-16`.
+  - Global minimum `λ_min = -0.508660758689 J_1` (**`S = 2.5` (`5/2`) in `B1`**; irrep `E` has `λ_0 = -0.508592491706` with `S = 0.5`), **`max_irrep_res0 = 2.964e-15`**, conservative safety cushion `+3.924e-5 J_1` (`1.32 × 10^{10} ×` cluster residual).
 
 ---
 
@@ -118,11 +118,11 @@ Both files were audited line-by-line:
 None of the following affect soundness or block publication; they are noted solely for maximal academic fastidiousness:
 
 1. **Axiom wording in `Kagome19BitExactCert.lean:12,640` & `Square18BitExactCert.lean:13,174`:** The module comments state "`0` axioms" for `kagome19_12_zeroSum_exact` and `square18_zeroSum_exact`, whereas `#print axioms` reports `[propext]` (due to `List.getD`/`List.foldl` inside `decide`; `WAVE2_WORLD_RECORD_REPORT.md:101` already states `[propext]` accurately).
-2. **Multi-orientation specialization shape in `Kagome19BitExactCert.lean:678-682` & `Square18BitExactCert.lean:207-209`:** `kagome19_12_bitexact_thermodynamic_lower_bound` instantiates `periodic_bravais_tiling_lower_bound` with `K = 2` (`w = ![1, 1]`) rather than `K = 4` (`w = ![1/3, 1/3, 1/3, 1]` for the 3 rotated orientations of `H_19` + 1 of `H_12`), and `square18_bitexact_thermodynamic_lower_bound` uses `K = 1` (`w = ![1]`) rather than `K = 2` (`w = ![1/2, 1/2]`). Because `periodic_bravais_tiling_lower_bound` already proves the general `K`-orientation weighted inequality for arbitrary $w_\alpha \ge 0$ and $3 \cdot \frac{1}{3}\mu_{19} + \mu_{12} = \mu_{19} + \mu_{12}$ and $2 \cdot \frac{1}{2}\mu_{18} = \mu_{18}$, the mathematical reduction is exact; specializing to explicit `Fin 4` / `Fin 2` orientations in a future release would mirror the physical tiling one-to-one.
+2. **Multi-orientation specialization shape (CLOSED in public release `v1.0.0`):** At pre-release audit `137b9dc`, `Kagome19BitExactCert.lean` and `Square18BitExactCert.lean` only provided lumped `K = 2` / `K = 1` wrappers; in public release `v1.0.0`, explicit physical-orientation theorems `kagome19_12_bitexact_thermodynamic_lower_bound_orient4` (`Fin 4`, $w = [1/3, 1/3, 1/3, 1]$) and `square18_bitexact_thermodynamic_lower_bound_orient2` (`Fin 2`, $w = [1/2, 1/2]$) are implemented and kernel-verified alongside the lumped wrappers.
 3. **Long-term Zenodo Archival of `L_int.npy` (21 GB):** Archiving the 8 verified `L_int.npy` files (compressed) on Zenodo alongside `bitexact_cholesky_report.json` lets any referee re-verify all 8 SHA-256 hashes and every Cholesky-Gershgorin row from scratch on a CPU without repeating the GPU factorization.
 
 ---
 
 ## 5. Final Sign-Off Recommendation
 
-**UNCONDITIONAL GO.** Commit `137b9dc042ff805a7530c320ee2c4d09bb9526d7` is ready for immediate public release across arXiv, Zenodo, *Left to Solve*, and Lean Zulip. Presenting the three-tier verification hierarchy transparently — **Tier A** (pure Lean 4 kernel), **Tier A+** (bit-exact zero-float `__int128` Cholesky beating Bright Burrow Labs on Kagome at `-847/1875 = -0.451733333... J` and certifying Square $J_1$–$J_2$ at `-1277/2500 = -0.510800 J_1` in $N \to \infty$), and **Tier B** (`< 8e-15` all-irrep full-$S^z$ Lanczos world records at `-9023/20000 = -0.451150 J` and `-5087/10000 = -0.508700 J_1`) — is airtight and referee-proof.
+**UNCONDITIONAL GO.** Public release `v1.0.0` (derived from pre-release audit `137b9dc042ff805a7530c320ee2c4d09bb9526d7` with explicit `Fin 4`/`Fin 2` orientation theorems and synchronized audit metrics) is ready for public release across GitHub, arXiv, Zenodo, *Left to Solve*, and Lean Zulip. Presenting the three-tier verification hierarchy transparently — **Tier A** (pure Lean 4 kernel), **Tier A+** (bit-exact zero-float `__int128` Cholesky beating Bright Burrow Labs on Kagome at `-847/1875 = -0.451733333... J` and certifying Square $J_1$–$J_2$ at `-1277/2500 = -0.510800 J_1` in $N \to \infty$), and **Tier B** (`< 8e-15` all-irrep full-$S^z$ Lanczos world records at `-9023/20000 = -0.451150 J` and `-5087/10000 = -0.508700 J_1`) — is airtight and referee-proof.

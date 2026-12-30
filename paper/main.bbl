@@ -1,0 +1,126 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Yan et~al.(2011)Yan, Huse, and White]{YanHuseWhite2011}
+Simeng Yan, David~A. Huse, and Steven~R. White.
+\newblock Spin-liquid ground state of the {$S = 1/2$} kagome {H}eisenberg antiferromagnet.
+\newblock \emph{Science}, 332:\penalty0 1173--1176, 2011.
+\newblock \doi{10.1126/science.1201080}.
+\newblock arXiv:1011.6114.
+
+\bibitem[Depenbrock et~al.(2012)Depenbrock, McCulloch, and Schollw{\"o}ck]{Depenbrock2012}
+Stefan Depenbrock, Ian~P. McCulloch, and Ulrich Schollw{\"o}ck.
+\newblock Nature of the spin-liquid ground state of the {$S = 1/2$} {H}eisenberg model on the kagome lattice.
+\newblock \emph{Phys. Rev. Lett.}, 109:\penalty0 067201, 2012.
+\newblock \doi{10.1103/PhysRevLett.109.067201}.
+\newblock arXiv:1205.4858.
+
+\bibitem[Gong et~al.(2014)Gong, Zhu, Sheng, Motrunich, and Fisher]{Gong2014}
+Shou-Shu Gong, Wei Zhu, D.~N. Sheng, Olexei~I. Motrunich, and Matthew~P.~A. Fisher.
+\newblock Plaquette ordered phase and quantum phase diagram in the spin-{$1/2$} {$J_1$--$J_2$} square {H}eisenberg model.
+\newblock \emph{Phys. Rev. Lett.}, 113:\penalty0 027201, 2014.
+\newblock \doi{10.1103/PhysRevLett.113.027201}.
+\newblock arXiv:1311.5962.
+
+\bibitem[Liao et~al.(2017)Liao, Xie, Chen, Liu, Xie, Huang, Normand, and Xiang]{Liao2017}
+H.~J. Liao, Z.~Y. Xie, J.~Chen, Z.~Y. Liu, H.~D. Xie, R.~Z. Huang, B.~Normand, and T.~Xiang.
+\newblock Gapless spin-liquid ground state in the {$S = 1/2$} kagome antiferromagnet.
+\newblock \emph{Phys. Rev. Lett.}, 118:\penalty0 137202, 2017.
+\newblock \doi{10.1103/PhysRevLett.118.137202}.
+\newblock arXiv:1610.04727.
+
+\bibitem[Nomura and Imada(2021)]{NomuraImada2021}
+Yusuke Nomura and Masatoshi Imada.
+\newblock Dirac-type nodal spin liquid revealed by refined quantum many-body solver using neural-network wave function, correlation ratio, and level spectroscopy.
+\newblock \emph{Phys. Rev. X}, 11:\penalty0 031034, 2021.
+\newblock \doi{10.1103/PhysRevX.11.031034}.
+\newblock arXiv:2005.14142.
+
+\bibitem[Chen and Heyl(2024)]{ChenHeyl2024}
+Ao~Chen and Markus Heyl.
+\newblock Empowering deep neural quantum states through efficient optimization.
+\newblock \emph{Nature Physics}, 20:\penalty0 1476--1481, 2024.
+\newblock \doi{10.1038/s41567-024-02566-1}.
+\newblock arXiv:2302.01941.
+
+\bibitem[Anderson(1951)]{Anderson1951}
+P.~W. Anderson.
+\newblock Limits on the energy of the antiferromagnetic ground state.
+\newblock \emph{Phys. Rev.}, 83:\penalty0 1260, 1951.
+\newblock \doi{10.1103/PhysRev.83.1260}.
+
+\bibitem[Misguich and Bernu(2005)]{MisguichBernu2005}
+Gr{\'e}goire Misguich and Bernard Bernu.
+\newblock Specific heat of the {H}eisenberg model on the kagome lattice: High-temperature series expansion analysis.
+\newblock \emph{Phys. Rev. B}, 71:\penalty0 014417, 2005.
+\newblock \doi{10.1103/PhysRevB.71.014417}.
+\newblock arXiv:cond-mat/0407277.
+
+\bibitem[Barthel and H{\"u}bener(2012)]{BarthelHubener2012}
+Thomas Barthel and Robert H{\"u}bener.
+\newblock Solving condensed-matter ground-state problems by semidefinite relaxations.
+\newblock \emph{Phys. Rev. Lett.}, 108:\penalty0 200404, 2012.
+\newblock \doi{10.1103/PhysRevLett.108.200404}.
+\newblock arXiv:1106.4966.
+
+\bibitem[Kull et~al.(2024)Kull, Schuch, Dive, and Navascu{\'e}s]{Kull2024}
+Ilya Kull, Norbert Schuch, Ben Dive, and Miguel Navascu{\'e}s.
+\newblock Lower bounds on ground-state energies of local {H}amiltonians through the renormalization group.
+\newblock \emph{Phys. Rev. X}, 14:\penalty0 021008, 2024.
+\newblock \doi{10.1103/PhysRevX.14.021008}.
+\newblock arXiv:2212.03014.
+
+\bibitem[Wang et~al.(2024)Wang, Surace, Fr{\'e}rot, Legat, Renou, Magron, and Ac{\'i}n]{Wang2024QMBCertify}
+Jie Wang, Jacopo Surace, Ir{\'e}n{\'e}e Fr{\'e}rot, Beno{\^i}t Legat, Marc-Olivier Renou, Victor Magron, and Antonio Ac{\'i}n.
+\newblock Certifying ground-state properties of many-body systems.
+\newblock \emph{Phys. Rev. X}, 14:\penalty0 031006, 2024.
+\newblock \doi{10.1103/PhysRevX.14.031006}.
+\newblock arXiv:2310.05844.
+
+\bibitem[Wang et~al.(2026)Wang, Jansen, Fr{\'e}rot, Renou, Magron, and Ac{\'i}n]{Wang2026SciPost}
+Jie Wang, David Jansen, Ir{\'e}n{\'e}e Fr{\'e}rot, Marc-Olivier Renou, Victor Magron, and Antonio Ac{\'i}n.
+\newblock Scalable ground-state certification of quantum spin systems via structured noncommutative polynomial optimization.
+\newblock \emph{SciPost Phys.}, 21:\penalty0 074, 2026.
+\newblock \doi{10.21468/SciPostPhys.21.2.074}.
+\newblock arXiv:2604.01555.
+
+\bibitem[Marchesi(2026)]{Marchesi2026}
+Marco Marchesi.
+\newblock Certified lower bounds for the spin-$1/2$ kagome {H}eisenberg antiferromagnet via multi-body zero-sum counterterms.
+\newblock Zenodo dataset and software archive (\texttt{marcomarchesi/kagome-bounds}), December 2026.
+\newblock \doi{10.5281/zenodo.25262293}.
+
+\bibitem[Patel(2026)]{AvonLabs2026}
+Ronak Patel.
+\newblock Two-sided ground-state energy enclosure for the spin-$1/2$ kagome {H}eisenberg antiferromagnet.
+\newblock Avon Labs technical report (December 9, 2026), December 2026.
+\newblock \doi{10.5281/zenodo.25025685}.
+
+\bibitem[{Bright Burrow Labs}(2026)]{BrightBurrow2026}
+{Bright Burrow Labs}.
+\newblock Certified thermodynamic lower bound $-11297/25000 J$ for the 2D spin-$1/2$ kagome {H}eisenberg antiferromagnet.
+\newblock Left to Solve benchmark submission, December 2026.
+
+\bibitem[Helmberg and Rendl(2000)]{HelmbergRendl2000}
+Christoph Helmberg and Franz Rendl.
+\newblock A spectral bundle method for semidefinite programming.
+\newblock \emph{SIAM J. Optim.}, 10\penalty0 (3):\penalty0 673--696, 2000.
+\newblock \doi{10.1137/S1052623497328987}.
+
+\bibitem[Rump(2006)]{Rump2006}
+Siegfried~M. Rump.
+\newblock Verification of positive definiteness.
+\newblock \emph{BIT Numer. Math.}, 46:\penalty0 433--452, 2006.
+\newblock \doi{10.1007/s10543-006-0056-1}.
+
+\bibitem[de~Moura and Ullrich(2021)]{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\end{thebibliography}

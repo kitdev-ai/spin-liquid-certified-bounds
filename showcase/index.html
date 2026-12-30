@@ -29,7 +29,7 @@
         <a href="#libraries">Libraries</a>
       </nav>
       <div class="header-actions">
-        <span class="status-pill" title="Independent CPU-only publication-gate audit verdict on commit 137b9dc">
+        <span class="status-pill" title="Independent CPU-only publication-gate audit verdict on release v1.0.0">
           <span class="status-dot"></span>UNCONDITIONAL GO
         </span>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
@@ -51,7 +51,7 @@
       <div class="container">
         <div class="hero-eyebrow">
           <span class="tag tag-emerald">Tier A+ Bit-Exact #1 Record</span>
-          <span class="tag tag-neutral">Commit <code>137b9dc</code> · Lean 4.36.0</span>
+          <span class="tag tag-neutral">Release <code>v1.0.0</code> · Lean 4.36.0</span>
           <span class="tag tag-neutral">Thermodynamic Limit N → ∞</span>
         </div>
         <h1 class="hero-title">
@@ -119,9 +119,9 @@
               <span class="stat-model">MaxwellLean.SpinLiquid</span>
             </div>
             <div class="stat-fraction">18,551 Jobs</div>
-            <div class="stat-decimal">34 Theorems Audited</div>
+            <div class="stat-decimal">39 Top-Level Theorems (100 Total)</div>
             <p class="stat-detail">
-              <strong>0 <code>sorry</code></strong> · <strong>0 custom axioms</strong> · <strong>0 <code>native_decide</code></strong>. Tier A 12-site Kagome (<code>&minus;929/2000</code>) &amp; 3&times;4 Square (<code>&minus;1069/2000</code>) certified inside pure Lean 4.
+              <strong>0 <code>sorry</code></strong> · <strong>0 custom axioms</strong> · <strong>0 <code>native_decide</code></strong>. Tier A 12-site Kagome (<code>&minus;929/2000</code>) &amp; 3&times;4 Square (<code>&minus;1069/2000</code>) block PSDs certified inside Lean 4.
             </p>
           </article>
         </div>
@@ -303,23 +303,23 @@
           <div class="cmd-card">
             <div class="cmd-head">
               <div>
-                <h4>2. Re-Run Tier A+ Bit-Exact Zero-Float Cholesky Audit</h4>
-                <p>Verifies Gate-0 3&times;4 self-test + all 8 orthogonal <em>D</em><sub>2</sub> blocks (strict <code>&delta; = 0</code> + pure-Python <code>int</code> row cross-checks).</p>
+                <h4>2. One-Command CPU Offline Verification Suite</h4>
+                <p>Runs Lean 4 build + forbidden-token audit + Gate-0 exact ED + exact <code>C*x = b</code> + periodic torus tilings + 36-block 12-site Rumer check (no GPU required).</p>
               </div>
-              <button class="copy-btn" data-copy="python3 -m spin_liquid_gpu.run_bitexact_world_records" type="button">Copy</button>
+              <button class="copy-btn" data-copy="bash release/verify_all.sh" type="button">Copy</button>
             </div>
-            <pre class="cmd-code"><code>python3 -m spin_liquid_gpu.run_bitexact_world_records</code></pre>
+            <pre class="cmd-code"><code>bash release/verify_all.sh</code></pre>
           </div>
 
           <div class="cmd-card">
             <div class="cmd-head">
               <div>
-                <h4>3. Inspect Standalone Zero-Float Verifier &amp; Tier B All-Irrep Lanczos</h4>
-                <p>Verifies <code>A_int</code>/<code>L_int</code> SHA-256 digests and all-irrep <code>&lt; 8e-15</code> residuals across 3 seeds.</p>
+                <h4>3. Standalone Gate-0 Exact-ED Baseline Validation</h4>
+                <p>Reproduces all classical baselines and cross-checks symmetry-reduced Rumer spectra against brute-force <em>S<sup>z</sup></em> ED to &lt; 4.3&times;10<sup>&minus;14</sup> on CPU.</p>
               </div>
-              <button class="copy-btn" data-copy="python3 -m spin_liquid_gpu.verify_tier_b_lanczos &amp;&amp; python3 -c &quot;import spin_liquid_gpu.verify_bitexact_cholesky as v; print(v.D2_CHARS)&quot;" type="button">Copy</button>
+              <button class="copy-btn" data-copy="python3 -m spin_liquid_gpu.validate_gate0" type="button">Copy</button>
             </div>
-            <pre class="cmd-code"><code>python3 -m spin_liquid_gpu.verify_tier_b_lanczos &amp;&amp; python3 -c "import spin_liquid_gpu.verify_bitexact_cholesky as v; print(v.D2_CHARS)"</code></pre>
+            <pre class="cmd-code"><code>python3 -m spin_liquid_gpu.validate_gate0</code></pre>
           </div>
         </div>
       </div>
@@ -331,12 +331,12 @@
         <div class="audit-grid">
           <div class="panel audit-card">
             <div class="audit-badge-row">
-              <span class="tier-badge tier-a">#print axioms · 34 Theorems Audited</span>
+              <span class="tier-badge tier-a">#print axioms · 39 Top-Level Theorems (100 Total)</span>
               <span class="audit-check">0 sorryAx · 0 Lean.ofReduceBool · 0 custom</span>
             </div>
             <h3>Complete Lean 4.36.0 Axiom Footprint</h3>
             <p class="muted">
-              Verified on a fresh isolated build of commit <code>137b9dc042ff805a7530c320ee2c4d09bb9526d7</code> across all 9 modules under <code>MaxwellLean/SpinLiquid/</code>.
+              Verified on a fresh isolated build of release <code>v1.0.0</code> across all 9 modules under <code>MaxwellLean/SpinLiquid/</code> (39 top-level theorems + 61 individual Tier A Rumer block PSD theorems = 100 declarations total).
             </p>
             <div class="axiom-buckets">
               <div class="axiom-bucket">
@@ -366,7 +366,7 @@
               </div>
               <div class="axiom-bucket">
                 <div class="bucket-head">
-                  <strong>24 Theorems · Standard <code>[propext, Classical.choice, Quot.sound]</code> Only</strong>
+                  <strong>29 Top-Level Theorems · Standard <code>[propext, Classical.choice, Quot.sound]</code> Only</strong>
                 </div>
                 <div class="theorem-pills">
                   <code>posSemidef_of_intCholeskyGershgorin</code>
@@ -376,11 +376,11 @@
                   <code>periodic_bravais_tiling_lower_bound</code>
                   <code>kagome12_all_blocks_posSemidef</code>
                   <code>square3x4_all_blocks_posSemidef</code>
-                  <code>kagome19_12_bitexact_thermodynamic_lower_bound</code>
-                  <code>square18_bitexact_thermodynamic_lower_bound</code>
+                  <code>kagome19_12_bitexact_thermodynamic_lower_bound_orient4</code>
+                  <code>square18_bitexact_thermodynamic_lower_bound_orient2</code>
                   <code>kagome24_world_record_thermodynamic_lower_bound</code>
                   <code>square21_world_record_thermodynamic_lower_bound</code>
-                  <span class="pill-more">+ 13 supporting PSD &amp; record-inequality lemmas</span>
+                  <span class="pill-more">+ 18 supporting PSD, lumped tiling &amp; record-inequality theorems (+ 61 Tier A block theorems)</span>
                 </div>
               </div>
             </div>
@@ -409,7 +409,7 @@
                 <strong>All 8 Tier A+ <code>__int128</code> Blocks Re-Verified on CPU:</strong> All 8 <code>A_int</code> &amp; <code>L_int</code> SHA-256 hashes matched bit-for-bit; <code>563,992</code> full-column entries checked in pure-Python <code>Fraction</code> (0 discrepancies); every min-margin row &amp; fresh adversarial random row matched in exact Python <code>int</code>.
               </li>
               <li>
-                <strong>Tier B Irrep Completeness:</strong> Exact character orthogonality for <em>D</em><sub>6</sub> (6 irreps) &amp; <em>D</em><sub>4</sub> (5 irreps); partition-of-unity error &le; <code>3.09&times;10<sup>&minus;16</sup></code>; conservative cushions &gt; <code>1.5&times;10<sup>9</sup>&times;</code> worst irrep residual.
+                <strong>Tier B Irrep Completeness:</strong> Exact character orthogonality for <em>D</em><sub>6</sub> (6 irreps) &amp; <em>D</em><sub>4</sub> (5 irreps); partition-of-unity error &le; <code>2.18&times;10<sup>&minus;16</sup></code> (Kagome-24: <code>2.18e-16</code>; Square-21: <code>1.64e-16</code>); conservative cushions &gt; <code>1.5&times;10<sup>9</sup>&times;</code> worst cluster irrep residual.
               </li>
             </ul>
           </div>
@@ -433,31 +433,31 @@
         <div class="companion-grid">
           <article class="companion-card">
             <div class="companion-top">
-              <span class="tier-badge tier-a">Lean 4 · 306 Declarations</span>
+              <span class="tier-badge tier-a">Companion Repo · 306 Declarations</span>
               <h3>PenroseLean</h3>
             </div>
             <p>
-              306 verified declarations formalizing Penrose aperiodic tilings, Robinson triangle inflation/deflation dynamics, golden-ratio matching rules, and non-periodicity in Lean 4 with zero <code>sorry</code>.
+              Forthcoming companion Lean 4 repository (306 verified declarations) formalizing Penrose aperiodic tilings, Robinson triangle inflation/deflation dynamics, golden-ratio matching rules, and non-periodicity with zero <code>sorry</code>.
             </p>
           </article>
 
           <article class="companion-card">
             <div class="companion-top">
-              <span class="tier-badge tier-aplus">Lean 4 · Quantum Foundations</span>
+              <span class="tier-badge tier-aplus">Companion Repo · Quantum Foundations</span>
               <h3>KS31</h3>
             </div>
             <p>
-              Formalized Conway&ndash;Kochen 31-vector Kochen&ndash;Specker theorem, our <strong>1-Seed Complex-to-Real Collapse Theorem</strong>, and a machine-verified <strong><em>d</em> = 12 <em>I</em><sub>3322</sub></strong> Bell inequality certificate.
+              Forthcoming companion Lean 4 repository formalizing the Conway&ndash;Kochen 31-vector Kochen&ndash;Specker theorem, our <strong>1-Seed Complex-to-Real Collapse Theorem</strong>, and a machine-verified <strong><em>d</em> = 12 <em>I</em><sub>3322</sub></strong> Bell inequality certificate.
             </p>
           </article>
 
           <article class="companion-card">
             <div class="companion-top">
-              <span class="tier-badge tier-b">Lean 4 + Physlib</span>
+              <span class="tier-badge tier-b">Parent Ecosystem · Lean 4 + Physlib</span>
               <h3>MaxwellLean</h3>
             </div>
             <p>
-              All 20 equations of J. C. Maxwell's 1865 <em>Dynamical Theory of the Electromagnetic Field</em>, cross-checked against <code>leanprover-community/physlib</code>, including the 1865/1873 sign dichotomy and scalar no-go theorem.
+              Parent Lean 4 physics library formalizing all 20 equations of J. C. Maxwell's 1865 <em>Dynamical Theory of the Electromagnetic Field</em>, cross-checked against <code>leanprover-community/physlib</code>, including the 1865/1873 sign dichotomy and scalar no-go theorem.
             </p>
           </article>
         </div>
@@ -468,7 +468,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>MaxwellLean.SpinLiquid</strong> · Verified at commit <code>137b9dc</code> ·
+        <strong>MaxwellLean.SpinLiquid</strong> · Release <code>v1.0.0</code> ·
         <span class="footer-links">
           <a href="https://github.com/kitdev-ai/spin-liquid-certified-bounds" target="_blank" rel="noopener">GitHub</a>
           <a href="spin_liquid_certified_bounds.pdf" target="_blank" rel="noopener">Paper (PDF)</a>

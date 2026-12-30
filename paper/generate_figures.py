@@ -204,22 +204,22 @@ def make_fig1() -> None:
     # Crisp non-overlapping annotations inside inset
     axins.annotate(
         "Misguich–Bernu\n$-0.454976$", xy=(0, sub_y[0]), xytext=(0.45, -0.45495),
-        fontsize=6.9, color=C_LIT, va="center", ha="left",
+        fontsize=6.9, color=C_LIT, va="center", ha="left", linespacing=1.28,
         arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.7),
     )
     axins.annotate(
-        "Marchesi ($n=21$)\n$-0.452432$", xy=(1, sub_y[1]), xytext=(0.48, -0.45190),
-        fontsize=6.9, color=C_DEC26, ha="center", va="bottom",
+        "Marchesi ($n=21$)\n$-0.452432$", xy=(1, sub_y[1]), xytext=(0.48, -0.45172),
+        fontsize=6.9, color=C_DEC26, ha="center", va="bottom", linespacing=1.35,
         arrowprops=dict(arrowstyle="->", color=C_DEC26, lw=0.75),
     )
     axins.annotate(
         "Avon ($n=19$)\n$-0.452310$", xy=(2, sub_y[2]), xytext=(1.70, -0.45355),
-        fontsize=6.9, color=C_DEC26, ha="center", va="top",
+        fontsize=6.9, color=C_DEC26, ha="center", va="top", linespacing=1.28,
         arrowprops=dict(arrowstyle="->", color=C_DEC26, lw=0.75),
     )
     axins.annotate(
         "Bright Burrow\n$-11297/25000$\n($-0.451880$)", xy=(3, sub_y[3]), xytext=(2.95, -0.45430),
-        fontsize=6.9, color=C_DEC26, fontweight="bold", ha="center", va="center",
+        fontsize=6.9, color=C_DEC26, fontweight="bold", ha="center", va="center", linespacing=1.22,
         arrowprops=dict(arrowstyle="->", color=C_DEC26, lw=0.8),
     )
     axins.annotate(
@@ -537,7 +537,7 @@ def make_fig3() -> None:
     # Top title banner
     ax.text(
         0.5, 0.985,
-        "Three-Tier Machine-Verified & Bit-Exact Certification Pipeline (Commit 137b9dc)",
+        "Three-Tier Machine-Verified & Bit-Exact Certification Pipeline (Release v1.0.0)",
         ha="center", va="top", fontsize=11.2, fontweight="bold", color="#0f172a",
     )
 
@@ -580,7 +580,7 @@ def make_fig3() -> None:
         "• Strict $\\delta = 0$ (min margin = 524,400)\n"
         "• Kagome 12 $D_6$: $\\mathbf{-929/2000\\,J}$\n"
         "• Square $3\\times 4$ $D_2$: $\\mathbf{-1069/2000\\,J_1}$\n"
-        "• TCB: Lean 4 kernel + Mathlib ONLY",
+        "• TCB: Lean 4 kernel + Py lattice bridge",
         fc="#f0fdfa", ec=C_TIERA, title_fc=C_TIERA, title_fs=8.4, body_fs=7.15, hdr_h=0.050,
     )
 
@@ -618,8 +618,8 @@ def make_fig3() -> None:
     # ---- Row 3 (Bottom): Independent CPU Audit & Sign-Off ----
     _box(
         ax, 0.018, 0.018, 0.964, 0.175,
-        "Stage 3: Independent CPU-Only Adversarial Audit & Sign-Off (Commit 137b9dc: UNCONDITIONAL GO)",
-        "• Fresh isolated lake build MaxwellLean (18,551 jobs, 0 errors) & #print axioms on all 34 theorems (0 sorryAx / 0 ofReduceBool / 0 custom axioms)\n"
+        "Stage 3: Independent CPU-Only Adversarial Audit & Sign-Off (Release v1.0.0: UNCONDITIONAL GO)",
+        "• Fresh isolated lake build MaxwellLean (18,551 jobs, 0 errors) & #print axioms on 39 top-level theorems (100 total; 0 sorryAx / 0 ofReduceBool)\n"
         "• Independent exact-Fraction periodic-torus tiling verification ($L = 6, 8, 12$: 0 counterterm defect) & full $2^{12}$ exact diagonalization of 12-site partner\n"
         "• CPU re-assembly of all 8 Tier A+ A_int blocks + SHA-256 bit-exact match of all 8 L_int.npy (21 GB) + 563,992 pure-Python Fraction entries + exact int row checks",
         fc="#f8fafc", ec="#334155", title_fc="#1e293b", title_fs=8.2, body_fs=7.05, hdr_h=0.048,

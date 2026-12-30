@@ -48,7 +48,11 @@ fi
 
 # 2. Python Gate-0 exact-ED validation + Lean-extracted C*x = b + periodic torus tilings + 12-site Rumer
 echo ""
-echo "[2/3] Checking exact C*x = b, periodic-torus tilings (L=6,8), and 12-site 36-block zero-float Rumer..."
+echo "[2/3] Running Gate-0 exact-ED baseline validation (validate_gate0)..."
+"$PYTHON" -m spin_liquid_gpu.validate_gate0
+
+echo ""
+echo "[2b/3] Checking exact C*x = b, periodic-torus tilings (L=6,8), and 12-site 36-block zero-float Rumer..."
 if [[ -z "$ARCHIVE_DIR" ]]; then
   "$PYTHON" -m spin_liquid_gpu.verify_bitexact_cholesky --check-zero-sum --all
   echo ""

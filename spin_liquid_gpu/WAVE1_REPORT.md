@@ -71,7 +71,7 @@ Both 12-site clusters below are **100% verified inside the pure Lean 4.36.0 kern
 | **Ours: 19-site Double-Star ($D_2$, rich)** | **`-0.452239389`** | **Yes (0 defect)** | Exact $\mathbb{Q}$ $C\hat{x}=b$ + Full-$S^z$ CUDA Lanczos |
 | **Ours: 21-site Tri-Hexagon ($D_3$, rich)** | **`-0.452148047`** | **Yes (0 defect)** | Exact $\mathbb{Q}$ $C\hat{x}=b$ + Full-$S^z$ CUDA Lanczos |
 | Bright Burrow Labs (Dec 2026 record) | `-0.451880000` (`-11297/25000`) | — | Literature |
-| **Ours (Wave 2A): 24-site $D_6$ Extended Star** | **`-0.451140000` (`-22557/50000`)** | **Yes (0 defect, Lean 4)** | **See `WAVE2_WORLD_RECORD_REPORT.md`** |
+| **Ours (Wave 2A): 24-site $D_6$ Extended Star** | **`-0.451150000` (`-9023/20000`)** *(pre-polish Wave 2A: `-22557/50000`)* | **Yes (0 defect, Lean 4)** | **See `WAVE2_WORLD_RECORD_REPORT.md`** |
 
 ### 4.2 2D Square $J_1$–$J_2$ Heisenberg ($J_2/J_1 = 0.5$, $N \to \infty$)
 
@@ -86,4 +86,4 @@ Both 12-site clusters below are **100% verified inside the pure Lean 4.36.0 kern
 | `QMBCertify` (finite $10\times 10$ PBC) | `-0.510800` | — | Literature (finite $N=100$) |
 | **Ours (Wave 2A): 21-site $D_4$ Octagon** | **`-0.508700` (`-5087/10000`)** | **Yes (0 defect, Lean 4)** | **See `WAVE2_WORLD_RECORD_REPORT.md`** |
 
-> **Key Structural Discovery (Square $4\times 4$ Ceiling):** Any local cluster zero-sum / reduced-density-matrix relaxation supported on a $4\times 4$ patch is rigorously bounded above by the periodic $4\times 4$ torus ground-state energy per site, $E_0(\text{PBC } 4\times 4)/16 = -0.528620209462\, J_1$. Our $4\times 4$ bundle reached `-0.529043175 J_1` (within `0.000423 J_1` of the theoretical $4\times 4$ limit); breaking past `-0.515` and `-0.509 J_1` mathematically requires larger clusters (18-site diamond, 21-site $D_4$ octagon), which we unlocked in Wave 2A.
+> **Key Structural Discovery (Square $4\times 4$ Ceiling):** Any local cluster zero-sum / reduced-density-matrix relaxation supported on a $4\times 4$ patch is rigorously bounded above by the periodic $4\times 4$ torus ground-state energy per site, $E_0(\text{PBC } 4\times 4)/16 = -0.528620209462\, J_1$. Our $4\times 4$ bundle reached `-0.529043175 J_1` (within `0.000423 J_1` of the theoretical $4\times 4$ limit); breaking past `-0.52862 J_1` cannot be achieved by any relaxation supported on a $4\times 4$ patch, motivating the 18-site diamond and 21-site $D_4$ octagon unlocked in Wave 2A.

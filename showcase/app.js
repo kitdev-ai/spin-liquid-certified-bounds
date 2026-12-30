@@ -41,7 +41,7 @@
   });
 
   /* =========================================================================
-   * 2. GROUND-TRUTH DATA (100% matching commit 137b9dc & SIGNOFF_AUDIT_137B9DC)
+   * 2. GROUND-TRUTH DATA (100% matching Release v1.0.0 & SIGNOFF_AUDIT_137B9DC)
    * ========================================================================= */
   const KAGOME_DMRG = -0.43865;
   const SQUARE_DMRG = -0.4968;
@@ -228,22 +228,22 @@
       tier: "lit",
       tierLabel: "Structural Ceiling",
       inFrontier: true,
-      note: "Any local relaxation supported on a 4×4 patch cannot exceed E0(PBC 4×4)/16 = -0.528620 J1. Our 4×4 bundle hit -0.529043 J1 (99.92% of ceiling), proving 18- and 21-site clusters are mathematically required."
+      note: "Any local relaxation supported on a 4×4 patch cannot exceed E0(PBC 4×4)/16 = -0.528620 J1 (even with distance-3 counterterms, since every 4×4 translate bijects onto Z4×Z4). Our 4×4 bundle hit -0.529043 J1 (99.92% of ceiling), showing that breaking past -0.52862 J1 cannot be achieved by any 4×4-patch relaxation."
     },
     {
       id: "qmbcertify",
       shortLabel: "QMBCertify (10x10 finite)",
-      year: "PRX 2024",
-      title: "QMBCertify (Kull, Schuch, Clark — Finite 10×10 PBC)",
+      year: "PRX 2024 / SciPost 2026",
+      title: "QMBCertify (Wang, Surace/Jansen, Frérot, Renou, Magron, Acín — Finite 10×10 PBC)",
       fraction: "-0.510800 J1",
       decimal: -0.5108,
       decimalStr: "-0.510800 J1 (N = 100)",
       cluster: "Finite 10×10 PBC torus (N = 100)",
-      method: "Floating-point SDP relaxation",
+      method: "Floating-point noncommutative polynomial / SDP relaxation",
       tier: "lit",
-      tierLabel: "Finite-Size PRX 2024",
+      tierLabel: "Finite-Size SciPost 2026",
       inFrontier: true,
-      note: "Tightest published floating-point SDP lower bound on a finite 10×10 periodic torus (N = 100 sites)."
+      note: "Tightest published floating-point SDP lower bound on a finite 10×10 periodic torus (N = 100 sites) by Wang, Jansen, Frérot, Renou, Magron, and Acín (SciPost Phys. 21, 074, 2026; building on PRX 14, 031006, 2024). Separate from Kull, Schuch, Dive, and Navascués (PRX 14, 021008, 2024)."
     },
     {
       id: "ours_sq18",
@@ -1037,8 +1037,8 @@
     tierA: `
       <div class="panel-toolbar">
         <div>
-          <h3 class="panel-title">Tier A · Pure Lean 4.36.0 Kernel Proofs (Strict &delta; = 0)</h3>
-          <p class="panel-subtitle">End-to-end zero-sum equation, sector completeness, all Rumer block PSD certificates, and periodic Bravais tiling proved inside Lean 4.</p>
+          <h3 class="panel-title">Tier A · Pure Lean 4.36.0 Kernel Block-PSD &amp; Zero-Sum Proofs (Strict &delta; = 0)</h3>
+          <p class="panel-subtitle">Cleared-integer zero-sum equation, sector dimension identities, all 36/25 Rumer block PSD certificates, and the abstract periodic Bravais tiling theorem proved inside Lean 4 (Python lattice-to-matrix bridge explicitly scoped below).</p>
         </div>
         <span class="tier-badge tier-a">0 sorry · 0 custom axioms · 0 native_decide</span>
       </div>
@@ -1048,14 +1048,14 @@
           <ul>
             <li><strong>Kagome 12-Site D6 Star (<code>KagomeCert.lean</code>):</strong> <code>e0 &ge; -929/2000 = -0.464500 J</code>; all 36 <code>SU(2) &times; D6</code> Rumer blocks (max <code>d = 52</code>, sum <code>924</code>) proved PSD via <code>by decide</code> + <code>posSemidef_of_checkIntCholeskyRows</code> (strict <code>&delta; = 0</code>, min margin <code>524,400</code>).</li>
             <li><strong>Square 3&times;4 D2 (<code>SquareJ1J2Cert.lean</code>):</strong> <code>e0 &ge; -1069/2000 = -0.534500 J1</code>; all 25 <code>SU(2) &times; D2</code> Rumer blocks (max <code>d = 84</code>, sum <code>924</code>) proved PSD inside Lean 4 kernel (strict <code>&delta; = 0</code>, min margin <code>524,400</code>).</li>
-            <li><strong>Zero-Sum &amp; Tiling:</strong> <code>C*x = b</code> and sector completeness depend on <strong>0 axioms (&empty;)</strong>; Bravais tiling uses only standard Mathlib axioms.</li>
+            <li><strong>Zero-Sum &amp; Tiling:</strong> <code>CInt * xInt = bInt</code> and sector dimension sums depend on <strong>0 axioms (&empty;)</strong>; abstract Bravais tiling theorem uses only standard Mathlib axioms.</li>
           </ul>
         </div>
         <div class="tcb-box tcb-external">
           <h4>Transparent TCB Boundary</h4>
           <ul>
-            <li><strong>No external numerical trust:</strong> Neither floating-point arithmetic nor Krylov solvers are trusted for Tier A bounds.</li>
-            <li><strong>Trusted base:</strong> Only the Lean 4.36.0 kernel, standard Mathlib axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), and the mathematical specification mapping integer Rumer matrices to spin-1/2 Heisenberg operators (independently cross-checked against brute-force 2<sup>12</sup> ED to &lt; 4.3&times;10<sup>&minus;14</sup>).</li>
+            <li><strong>No external numerical trust:</strong> Neither floating-point arithmetic nor Krylov solvers are trusted for Tier A block PSD or zero-sum verification.</li>
+            <li><strong>Explicit Python-to-Lean bridge (all tiers):</strong> Lean verifies concrete integer <code>CInt</code>/<code>bInt</code> identities and Rumer block PSD matrices, taking <code>hDecomp</code>/<code>hZeroSum</code>/<code>hLoc</code> as explicit hypotheses. The bridge from physical lattice spin operators to <code>CInt</code>/<code>bInt</code> and Rumer blocks is audited externally in Python (<code>validate_gate0.py</code> vs. brute-force 2<sup>12</sup> ED to &lt; 4.3&times;10<sup>&minus;14</sup> + exact-<code>Fraction</code> torus tiling).</li>
           </ul>
         </div>
       </div>
@@ -1169,7 +1169,7 @@
           <h4>Transparent TCB Boundary (External Krylov)</h4>
           <ul>
             <li><strong>Local spectral floor:</strong> Dense Cholesky on <code>dim = 2,704,156</code> is infeasible (58 TB), so local cluster eigenvalues are verified via FP64 CUDA Thick-Restart Lanczos across <strong>every</strong> point-group irrep + 3 independent random seeds (<code>m_max = 120, max_restarts = 120, tol = 1e-13</code>).</li>
-            <li><strong>Safety cushions:</strong> Partition-of-unity error &le; <code>3.09&times;10<sup>&minus;16</sup></code>; Kagome cushion <code>+1.188&times;10<sup>&minus;5</sup> J</code> (<code>1.54&times;10<sup>9</sup>&times;</code> max res); Square cushion <code>+3.924&times;10<sup>&minus;5</sup> J1</code> (<code>1.32&times;10<sup>10</sup>&times;</code> max res).</li>
+            <li><strong>Safety cushions &amp; Bauer&ndash;Fike note:</strong> Partition-of-unity error &le; <code>2.18&times;10<sup>&minus;16</sup></code> (Kagome-24: <code>2.18e-16</code>; Square-21: <code>1.64e-16</code>); Kagome cushion <code>+1.188&times;10<sup>&minus;5</sup> J</code> (<code>1.54&times;10<sup>9</sup>&times;</code> max cluster res); Square cushion <code>+3.924&times;10<sup>&minus;5</sup> J1</code> (<code>1.32&times;10<sup>10</sup>&times;</code> max res). By Bauer&ndash;Fike, small residuals certify an eigenpair near &lambda;<sub>0</sub> rather than ruling out unvisited subspaces; mitigated by full-<em>S<sup>z</sup></em> all-irrep projection and 3 seeds.</li>
           </ul>
         </div>
       </div>
