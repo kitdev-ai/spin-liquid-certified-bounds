@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use these Lean 4 formalizations, verifiers, or certified bounds, please cite this release."
-title: "Certified Thermodynamic-Limit Ground-State Energy Lower Bounds for 2D Kagome and Square J1-J2 Quantum Spin Liquids via Lean 4 and Bit-Exact Integer Cholesky"
-version: "1.0.1"
-date-released: "2026-12-30"
+message: "If you use these Lean 4 formalizations, zero-float __int128 verifiers, certified bounds, or observable enclosures, please cite this release."
+title: "Thermodynamic Lower Bounds and Observable Enclosures for 2D Quantum Spin Liquids via Lean 4 Formalizations and Zero-Sqrt Dihedral __int128 Cholesky"
+version: "2.0.0"
+date-released: "2026-12-31"
 authors:
   - name: "Mohit (kitdev-ai)"
     affiliation: "Independent Research / Maxwell-Lean Formalization Project"
@@ -11,10 +11,12 @@ url: "https://spinliquid.pages.dev/"
 license: Apache-2.0
 keywords:
   - quantum spin liquid
+  - triangular J1-J2 Dirac spin liquid
   - kagome Heisenberg antiferromagnet
   - square J1-J2 model
+  - observable enclosures
   - certified lower bounds
   - Lean 4
   - formal verification
+  - zero-sqrt dihedral projection
   - bit-exact integer Cholesky
-  - zero-sum counterterms

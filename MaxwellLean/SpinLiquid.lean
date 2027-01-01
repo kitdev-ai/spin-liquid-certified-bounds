@@ -7,3 +7,12 @@ import MaxwellLean.SpinLiquid.Kagome19BitExactCert
 import MaxwellLean.SpinLiquid.Square18BitExactCert
 import MaxwellLean.SpinLiquid.KagomeWorldRecordCert
 import MaxwellLean.SpinLiquid.SquareJ1J2WorldRecordCert
+import MaxwellLean.SpinLiquid.Triangular13Cert
+import MaxwellLean.SpinLiquid.TriangularJ1J2Cert
+import MaxwellLean.SpinLiquid.ObservableEnclosure
+import MaxwellLean.SpinLiquid.FrustrationFreeGap
+import MaxwellLean.SpinLiquid.ObservableCert
+import MaxwellLean.SpinLiquid.Kagome21Cert
+import MaxwellLean.SpinLiquid.Square21Cert
+import MaxwellLean.SpinLiquid.Triangular21Cert
+import MaxwellLean.SpinLiquid.Kagome24Cert

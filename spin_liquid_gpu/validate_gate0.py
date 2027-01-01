@@ -65,6 +65,11 @@ def term_rumer_matrix(sector, term: LocalOpTerm, swap_cache: dict) -> sparse.csc
     if term.kind == "dimer3":
         (a, b), (c, d_), (e, f) = term.indices
         return get_bond(a, b) @ get_bond(c, d_) @ get_bond(e, f)
+    if term.kind == "chiral2":
+        t1, t2 = term.indices
+        C1 = sector.cycle_matrix(t1).astype(np.float64) - sector.cycle_matrix(tuple(reversed(t1))).astype(np.float64)
+        C2 = sector.cycle_matrix(t2).astype(np.float64) - sector.cycle_matrix(tuple(reversed(t2))).astype(np.float64)
+        return (-1.0 / 32.0) * (C1 @ C2 + C2 @ C1)
     raise ValueError(f"Unknown term kind: {term.kind}")
 
 
@@ -92,6 +97,16 @@ def term_sz_matrix(states: np.ndarray, n: int, term: LocalOpTerm, bond_cache: di
     if term.kind == "dimer3":
         (a, b), (c, d_), (e, f) = term.indices
         return get_bond(a, b) @ get_bond(c, d_) @ get_bond(e, f)
+    if term.kind == "chiral2":
+        t1, t2 = term.indices
+        def cyc_diff(t):
+            p1 = list(range(n)); p2 = list(range(n))
+            for q in range(3):
+                p1[t[q]] = t[(q + 1) % 3]
+                p2[t[(q + 1) % 3]] = t[q]
+            return sz_apply_perm(states, p1) - sz_apply_perm(states, p2)
+        C1, C2 = cyc_diff(t1), cyc_diff(t2)
+        return (-1.0 / 32.0) * (C1 @ C2 + C2 @ C1)
     raise ValueError(f"Unknown term kind: {term.kind}")
 
 

@@ -1,159 +1,122 @@
-# Certified Thermodynamic-Limit Lower Bounds for 2D Quantum Spin Liquids (Lean 4 + Bit-Exact `__int128` Cholesky)
+# Spin-Liquid v2.0.0 — Thermodynamic Lower Bounds & Observable Enclosures for 2D Quantum Spin Liquids (Lean 4.36.0 + Zero-Float `__int128` Cholesky)
 
-- **Live Interactive Showcase:** [https://spinliquid.pages.dev](https://spinliquid.pages.dev)
-- **Paper (7-page PDF):** [`paper/spin_liquid_certified_bounds.pdf`](paper/spin_liquid_certified_bounds.pdf) ([PDF direct view](https://spinliquid.pages.dev/spin_liquid_certified_bounds.pdf); arXiv source tarball in [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz))
-- **Release Tag:** `v1.0.1` (with independent CPU-only sign-off audit of commit `137b9dc` in [`release/SIGNOFF_AUDIT_137B9DC.md`](release/SIGNOFF_AUDIT_137B9DC.md), **UNCONDITIONAL GO**)
-- **Zenodo Bit-Exact Certificate Archive (`L_int.npy`, 3.57 GB `zstd -3`):** Zenodo archive pending upload *(SHA-256 checksums & manifest verified in [`release/SHA256SUMS.txt`](release/SHA256SUMS.txt) and [`release/ZENODO_MANIFEST.json`](release/ZENODO_MANIFEST.json))*
+- **Live Interactive Showcase:** [https://spinliquid.pages.dev/](https://spinliquid.pages.dev/)
+- **Paper (PDF):** [`paper/spin_liquid_certified_bounds.pdf`](paper/spin_liquid_certified_bounds.pdf) ([direct PDF](https://spinliquid.pages.dev/spin_liquid_certified_bounds.pdf); arXiv source in [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz))
+- **Release Tag:** `v2.0.0` (audited via `scripts/audit_spinliquid_axioms.lean` and `spin_liquid_gpu/audit_wave2_cpu.py`: **PASS**)
+- **Repository:** [https://github.com/kitdev-ai/spin-liquid-certified-bounds](https://github.com/kitdev-ai/spin-liquid-certified-bounds)
 
-Machine-checkable ground-state energy lower bounds in the **thermodynamic limit ($N \to \infty$)** for two canonical frustrated 2D spin-1/2 quantum magnets:
+Thermodynamic-limit ($N \to \infty$) ground-state energy lower bounds and **two-sided observable enclosures** for three canonical frustrated 2D spin-$1/2$ quantum magnets ($\mathbf{S}_i = \tfrac{1}{2}\boldsymbol{\sigma}_i$, single-counted undirected edges):
 
-- **2D Kagome Heisenberg Antiferromagnet (KHAF):**
-  $$H = \sum_{\langle i, j \rangle} \mathbf{S}_i \cdot \mathbf{S}_j, \qquad \mathbf{S}_i = \tfrac{1}{2}\boldsymbol{\sigma}_i \;\; (\text{single-counted edges},\; J = 1)$$
-- **2D Square $J_1$–$J_2$ Heisenberg Antiferromagnet at maximal frustration ($J_2 / J_1 = 1/2$):**
-  $$H = \sum_{\langle i, j \rangle} \mathbf{S}_i \cdot \mathbf{S}_j + \frac{1}{2} \sum_{\langle\!\langle i, j \rangle\!\rangle} \mathbf{S}_i \cdot \mathbf{S}_j, \qquad \mathbf{S}_i = \tfrac{1}{2}\boldsymbol{\sigma}_i \;\; (\text{single-counted edges},\; J_1 = 1)$$
-
-Every certificate combines **exact rational multi-body zero-sum counterterm decompositions** ($C \hat{x} = b$ with identically zero defect over $\mathbb{Q}$, checked inside the Lean 4.36.0 kernel) with **positive-semidefiniteness certificates** structured into three transparent verification tiers (**Tier A**, **Tier A+**, and **Tier B**).
+- **2D Triangular $J_1$–$J_2$ Dirac Spin Liquid:** $H = \sum_{\langle i,j\rangle} \mathbf{S}_i\cdot\mathbf{S}_j + J_2 \sum_{\langle\!\langle i,j\rangle\!\rangle} \mathbf{S}_i\cdot\mathbf{S}_j$ ($J_1 = 1$, $m_{\text{uc}} = 1$)
+- **2D Square $J_1$–$J_2$ ($J_2/J_1 = 1/2$):** $H = \sum_{\langle i,j\rangle} \mathbf{S}_i\cdot\mathbf{S}_j + \tfrac{1}{2} \sum_{\langle\!\langle i,j\rangle\!\rangle} \mathbf{S}_i\cdot\mathbf{S}_j$ ($J_1 = 1$, $m_{\text{uc}} = 1$)
+- **2D Kagome Heisenberg Antiferromagnet (KHAF):** $H = \sum_{\langle i,j\rangle} \mathbf{S}_i\cdot\mathbf{S}_j$ ($J = 1$, $m_{\text{uc}} = 3$)
 
 ---
 
-## 1. Three-Tier Verification Hierarchy ($N \to \infty$)
+## 1. Headline Contributions in Release `v2.0.0`
 
-| Tier | System ($N \to \infty$) | Cluster Decomposition | Exact Rational Bound | Decimal | Local Positivity Certification | Lean 4.36.0 Module & `#print axioms` |
-| :--- | :--- | :--- | :---: | ---: | :--- | :--- |
-| **Tier A** *(Pure Lean 4 Kernel)* | **Kagome KHAF** | 12-site Star ($D_6$, 36 Rumer blocks, $\sum = 924$) | **`-929 / 2000 J`** | `-0.464500 J` | Pure Lean 4 kernel (`by decide`, strict $\delta = 0$, `min_margin = 524,400`) + zero-float Python | `KagomeCert.lean` (`0` axioms for `C*x=b` & dims; standard for PSD/tiling) |
-| **Tier A** *(Pure Lean 4 Kernel)* | **Square $J_1$–$J_2$** ($J_2 = 1/2$) | $3\times 4$ ($D_2$, 25 Rumer blocks, $\sum = 924$, max $d = 84$) | **`-1069 / 2000 J_1`** | `-0.534500 J_1` | Pure Lean 4 kernel (`by decide`, strict $\delta = 0$, `min_margin = 524,400`) + zero-float Python | `SquareJ1J2Cert.lean` (`0` axioms for `C*x=b` & dims; standard for PSD/tiling) |
-| **Tier A+** *(Bit-Exact Zero-Float `__int128` Cholesky)* | **Kagome KHAF** | Coupled 19-site $D_2$ (`dim = 92,378`, 4 diagonal-Gram blocks) + 12-site $D_6$ (36 Rumer blocks) | **`-847 / 1875 J`** ($\mu_{19} = -6769/5000$, $\mu_{12} = -7/5000$) | `-0.451733333... J` | **100% zero-float exact `__int128` Cholesky–Gershgorin** (strict $\delta = 0$, 35–39 bits headroom, pure-Python `int` cross-checked bit-for-bit, **zero Krylov trust**) | `Kagome19BitExactCert.lean` (`[propext]` only for `567×312` `C*x=b`; `0` axioms for dims; standard for `K=2` & `K=4` tilings) |
-| **Tier A+** *(Bit-Exact Zero-Float `__int128` Cholesky)* | **Square $J_1$–$J_2$** ($J_2 = 1/2$) | 18-site Diamond ($D_2$, `dim = 48,620`, 4 diagonal-Gram blocks) | **`-1277 / 2500 J_1`** | `-0.510800 J_1` | **100% zero-float exact `__int128` Cholesky–Gershgorin** (strict $\delta = 0$, 43–47 bits headroom, pure-Python `int` cross-checked bit-for-bit, **zero Krylov trust**) | `Square18BitExactCert.lean` (`[propext]` only for `122×185` `C*x=b`; `0` axioms for dims; standard for `K=1` & `K=2` tilings) |
-| **Tier B** *(0-Axiom Lean `C*x=b` + `< 8e-15` All-Irrep Lanczos)* | **Kagome KHAF** | 24-site $D_6$ Extended Star (`dim(S^z = 0) = 2,704,156`) | **`-9023 / 20000 J`** ($\mu = -27069/20000$) | `-0.451150 J` | Full-$S^z$ CUDA Thick-Restart Lanczos across **all 6 $D_6$ irreps + 3 seeds** (`λ_min/3 = -0.451138116155 J`, `max_irrep_res0 = 7.729e-15`, cushion `+1.188e-5 J`) | `KagomeWorldRecordCert.lean` (`0` axioms for `69×27` `C*x=b`; standard for tiling) |
-| **Tier B** *(0-Axiom Lean `C*x=b` + `< 3e-15` All-Irrep Lanczos)* | **Square $J_1$–$J_2$** ($J_2 = 1/2$) | 21-site $D_4$ Octagon (`dim(S^z = 1/2) = 352,716`) | **`-5087 / 10000 J_1`** | `-0.508700 J_1` | Full-$S^z$ CUDA Thick-Restart Lanczos across **all 5 $D_4$ irreps + 3 seeds** (`λ_min = -0.508660758689 J_1`, `max_irrep_res0 = 2.964e-15`, cushion `+3.924e-5 J_1`) | `SquareJ1J2WorldRecordCert.lean` (`0` axioms for `122×128` `C*x=b`; standard for tiling) |
-
-Zero `sorry`, zero custom `axiom`, and zero `native_decide` across all 9 Lean 4 modules in `MaxwellLean/SpinLiquid/` (**39 top-level audited theorems**, **100 theorem declarations total** including the 61 individual Tier A Rumer block PSD theorems).
-
----
-
-## 2. Benchmark Progression & Contemporaneous Community Context
-
-### 2.1 2D Kagome Heisenberg Antiferromagnet (KHAF, $N \to \infty$)
-
-Our coupled 19+12 bit-exact bound (`-847/1875 = -0.451733333... J`) and 24-site $D_6$ Lanczos bound (`-9023/20000 = -0.451150 J`) beat peer-reviewed **Misguich & Bernu (PRB 2005, `-0.454976 J`)** and **Bright Burrow Labs (Dec 14, 2026, `lefttosolve2/open-math-agents` PR `#290556`, `-11297/25000 = -0.451880 J`)** with the **first Lean 4.36.0 formally verified thermodynamic-limit certificate framework** and bit-exact `__int128` Cholesky pipeline. Contemporaneous **open (unmerged)** community PRs on [`lefttosolve2/open-math-agents`](https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy) (Dec 2026) push Kagome lower bounds further via thousands of multi-swap operator orbits, ground-state commutator constraints $[H, O_k] = 0$, and entropy/RDM methods; they are listed transparently below alongside published and cluster-gauge benchmarks.
-
-| Year / Source | Cluster / Method | Lower Bound ($e_0 / J$) | Exact $\mathbb{Q}$ Zero-Sum | Verification Tier / Status |
-| :--- | :--- | ---: | :---: | :--- |
-| Anderson (1951) | 3-site triangle | `-0.500000` (`-1/2`) | Yes | Analytic (published) |
-| Classic 12-site bond reweight | 12-site Star (1-param) | `-0.471758` | Yes | Exact diagonalization |
-| **This work (Tier A)** | **12-site Star ($D_6$, 2+4+6-body)** | **`-0.464500` (`-929/2000`)** | **Yes (Lean 4)** | **Pure Lean 4 kernel (36/36 Rumer blocks)** |
-| Misguich & Bernu (2005) | Cluster decomposition (PRB 71, 014417) | `-0.454976` | — | Peer-reviewed benchmark (stood 21 yr) |
-| Marchesi (Dec 16, 2026) | 21-site cluster (`marcomarchesi/kagome-bounds`) | `-0.452432` | Yes | Zenodo release (`10.5281/zenodo.25262293`) |
-| Patel / Avon Labs (Dec 9, 2026) | 19-site cluster | `-0.452310` (`-7588503/16777216`) | Yes | Technical report (`10.5281/zenodo.25025685`) |
-| Bright Burrow Labs (Dec 14, 2026) | 19-site bit-exact cluster (`lefttosolve` PR `#290556`) | `-0.451880` (`-11297/25000`) | Yes | Open benchmark PR (bit-exact) |
-| **This work (Tier A+)** | **Coupled 19-site $D_2$ + 12-site $D_6$** | **`-0.451733333...` (`-847/1875`)** | **Yes (Lean 4)** | **First Lean 4 + bit-exact `__int128` Cholesky (`+11/75000 J` over Bright Burrow PR `#290556`, zero Krylov trust)** |
-| **This work (Tier B)** | **24-site $D_6$ Extended Star** | **`-0.451150` (`-9023/20000`)** | **Yes (Lean 4)** | **0-axiom Lean `C*x=b` + `< 8e-15` all-irrep Lanczos (`+73/100000 J` over Bright Burrow PR `#290556`)** |
-| *`dicksonsam` (Dec 13, 2026, open PR `#236033`)* | *18-site, 13,213 multi-swap words* | *`-0.450250` (`-1801/4000`)* | *Yes* | *Contemporaneous open (unmerged) `lefttosolve` PR; independently checked in PR comments* |
-| *`hrishikeshio` (Dec 9–18, 2026, open PR `#241386`)* | *18-site, 5,030 1- to 4-swap $D_3$ orbits* | *`-0.450225` (`-18009/40000`)* | *Yes* | *Contemporaneous open (unmerged) `lefttosolve` PR (+ exact integer upper bound `-81/200 = -0.405 J`)* |
-| *`treybeathard-jpg` (Dec 15–23, 2026, open PR `#300432`)* | *18+16+16 clusters, 11,965 multi-swap orbits + 522 $[H, O_k] = 0$ commutators* | *`-0.449033` (`-1796130471/4000000000`)* | *Yes* | *Contemporaneous open (unmerged) `lefttosolve` PR; independently checked in PR comments* |
-| *`retiredrats` (Dec 27, 2026, open PR `#382474`, building on `#359114`)* | *Entropy / RDM bound* | *`-0.446080`* | *—* | *Contemporaneous open (unmerged) `lefttosolve` PR; awaiting container replay & math review* |
-| *Variational / DMRG upper bound (context)* | *Yan–Huse–White / Depenbrock et al.* | *$\approx -0.4386$* | — | *Upper bound (not a lower bound)* |
-
-> **Distinct headline contributions of this package:** (1) the **first Lean 4.36.0 formally verified thermodynamic-limit certificate framework** combined with strict $\delta = 0$ zero-float `__int128` Cholesky–Gershgorin certification, beating published Misguich–Bernu (`-0.454976 J`) and Bright Burrow Labs (`-0.451880 J`, PR `#290556`) on Kagome; and (2) rigorous infinite-lattice ($N \to \infty$) **Square $J_1$–$J_2$ ($J_2/J_1 = 0.5$)** lower bounds (`-1277/2500 = -0.510800 J_1` bit-exact and `-5087/10000 = -0.508700 J_1` Lanczos), which are not covered by the Kagome-only `lefttosolve` PRs.
-
-### 2.2 2D Square $J_1$–$J_2$ Heisenberg Model ($J_2 / J_1 = 1/2$, $N \to \infty$)
-
-| Year / Source | Cluster / Method | Lower Bound ($e_0 / J_1$) | Exact $\mathbb{Q}$ Zero-Sum | Verification Tier |
-| :--- | :--- | ---: | :---: | :--- |
-| Anderson (1951) | $2 \times 2$ plaquette | `-0.750000` (`-3/4`) | Yes | Analytic |
-| $3 \times 3$ Uniform | $3 \times 3$ patch | `-0.613530` | Yes | Exact diagonalization |
-| $3 \times 3$ 1-parameter | $3 \times 3$ bond-reweighted | `-0.548588` | Yes | Exact diagonalization |
-| **This work (Tier A)** | **$3 \times 4$ ($D_2$, 2+4-body)** | **`-0.534500` (`-1069/2000`)** | **Yes (Lean 4)** | **Pure Lean 4 kernel (25/25 Rumer blocks)** |
-| **This work (Wave 1)** | **$4 \times 4$ ($D_4$, 2+4+6-body)** | **`-0.529043`** | **Yes (0 defect)** | **99.92% of the PBC $4 \times 4$ ceiling (`-0.528620 J_1`)** |
-| `QMBCertify` (Wang et al., PRX 2024 / SciPost Phys. 2026; finite $10\times 10$ PBC) | Floating-point RDM SDP ($N = 100$) | `-0.510800` | — | Literature (finite $N = 100$, floating-point SDP) |
-| **This work (Tier A+)** | **18-site Diamond ($D_2$, 4 blocks)** | **`-0.510800` (`-1277/2500`)** | **Yes (Lean 4)** | **Bit-exact zero-float `__int128` Cholesky (matches finite $10\times 10$ `QMBCertify` in $N \to \infty$)** |
-| **This work (Tier B)** | **21-site $D_4$ Octagon** | **`-0.508700` (`-5087/10000`)** | **Yes (Lean 4)** | **0-axiom Lean `C*x=b` + `< 3e-15` all-irrep Lanczos (`+21/10000 J_1` over finite `QMBCertify`)** |
-| *Variational / DMRG / VMC upper bound (context)* | *Literature consensus* | *$\approx -0.4968$* | — | *Upper bound (not a lower bound)* |
+1. **Zero-Float Thermodynamic Lower-Bound Curve on 2D Triangular $J_1$–$J_2$ (Dirac Spin Liquid):**
+   - **Tier A Lean 4 Rumer-Block PSD (`Triangular13Cert.lean`, $J_2/J_1 = 1/8$ only):** all 36 exported integer $\mathrm{SU}(2)\times D_6$ Rumer blocks of `tri_13_star` (up to $96\times 96$, strict $\delta = 0$) are checked `PosSemidef` inside Lean 4 (`tri13_J2_125_all_blocks_posSemidef`), giving **`e_0 >= -1121/2000 = -0.560500 J_1`** (Python establishes the Heisenberg-to-matrix correspondence). Companion `tri_13_star` points at $J_2=0$ (`-239/400`) and $J_2=0.10$ (`-1127/2000`) are Python exact-integer Cholesky checks recorded in `spin_liquid_gpu/v2/triangular_v2_certs.json` (not formalized in Lean).
+   - **Tier A+ Bit-Exact `__int128` (`TriangularJ1J2Cert.lean`):** `tri_19_hex` ($D_6$, 6 blocks up to $d=15{,}414$, `0.44 GiB` packed `int32`, 41–49 bits headroom) certifies all 6 physical points across $J_2/J_1 \in \{0, 0.08, 0.10, 0.12, 0.125, 0.14\}$ plus the $J_2=7/40$ tilt, reaching **`-2667/5000 = -0.533400 J_1`** at $J_2/J_1 = 1/8$ (within `0.0208 J_1` of Iqbal et al.'s $-0.5126(5) J_1$ infinite-size VMC estimate), complemented by 21-site `tri_21_tri` (`Triangular21Cert.lean`, $d_{\max} = 117{,}572$).
+2. **Parametric $N \to \infty$ Two-Sided Observable Enclosures (`ObservableEnclosure.lean`, `ObservableCert.lean`):**
+   - **Tight Triangular $C_1, C_2$ Enclosures:** At $J_2/J_1 = 1/8$ and heuristic DMRG $e_{\text{UB}} = -0.5126\,J_1$, $C_1 \in [-0.19873, -0.15737]$ eliminates **95.9%** and $C_2 \in [-0.10800, +0.16747]$ eliminates **72.5%** of the exact trivial spectrum `[-0.75, +0.25]`.
+   - **19-Site Kagome Proof-of-Concept Demo:** All four Kagome observables are evaluated alongside their exact trivial spectral ranges below, explicitly marking vacuous endpoints at open PR `#414827` (`-0.43433 J`) and Avon Labs' exact rational MPS bound (`-4266797/10000000 = -0.4266797 J`, Zenodo `10.5281/zenodo.25025685`).
+3. **Bit-Exact $N \to \infty$ Bound on 2D Square $J_1$–$J_2$ ($J_2/J_1 = 1/2$):**
+   - **`Square21Cert.lean` (`square_21_octagon`, $D_4$, 5 blocks up to $d = 88{,}116$, `int64`):** promoted to zero-float bit-exact `__int128` at **`-5087/10000 = -0.508700 J_1`**, improving on v1 `square_18` (`-0.510800 J_1`) by **`+0.002100 J_1`** in the infinite-lattice ($N \to \infty$) limit. *(Note: finite $10\times 10$ PBC `QMBCertify` at `-0.5108 J_1` [Wang et al. 2026] bounds the finite $N=100$ torus, which is a distinct physical quantity.)*
+4. **Zero-Sqrt Strictly-Diagonal-Gram Dihedral + Packed `int32` `__int128` Engine (`int128_cholesky_v2.cu`, `verify_bitexact_cholesky_v2.py`):**
+   - Generalizes diagonal-Gram integer projection to all 1D and 2D irreps of $D_2, D_3, D_4, D_6$ and $D_m \times \mathbb{Z}_2^{\text{flip}}$ (`non_orth_2d = 0`, $\kappa(G) \le 6$ on 2D irreps), delivering **`185×` kernel speedup** (`0.596s` on $d=23{,}224$), **`8.5×` VRAM cut** (`1.01 GiB` vs `8.6 GiB`), 4-slice 10-bit TF32 Ozaki proposals, and NVMe out-of-core scaling to **`225,757 × 225,757`** (`51` billion entries per block).
+5. **Flagship 24-Site Kagome KHAF Crossing `-0.450 J` Bit-Exactly (`Kagome24Cert.lean`):**
+   - **`kagome_24_d6` (`v2_rich`):** certified across all 12 $D_6 \times \mathbb{Z}_2^{\text{flip}}$ blocks (`2,704,156`-dim full $S^z = 0$ space, `sb = 13`, packed `int32`, strict $\delta = 0$, $\ge 30$-bit signed `__int128` headroom) at **`-1799/4000 = -0.449750 J`** (`+0.000250 J` past `-0.450 J` and **`+0.002130 J`** above Bright Burrow `-0.451880 J`, i.e., **`14.5×`** our v1 margin `+0.000147 J`), plus `kagome_21 + 12` (`Kagome21Cert.lean`) at **`-6769/15000 = -0.451267 J`**.
 
 ---
 
-## 3. Transparent Trusted Computing Base (TCB)
+## 2. Pillar C Observable Enclosures vs Exact Trivial Spectral Ranges
 
-We separate what is checked inside the Lean 4 kernel from what is verified by external exact-integer or floating-point checkers:
+DMRG values are **heuristic benchmarks** (not rigorous upper bounds), and a thermodynamic-limit upper bound on $e_0$ does not by itself supply the single-torus energy condition `hEnergyUB` assumed on a finite torus. Endpoints weaker than the exact operator trivial spectrum are marked `(vac.)`:
 
-1. **Inside the Pure Lean 4.36.0 Kernel (Zero `sorry`, Zero Custom Axioms, Zero `native_decide`; 39 Top-Level Theorems / 100 Declarations Total):**
-   - `PosDefCert.lean`: proves diagonal-dominance PSD, exact rational $LDL^\top$ PSD, and strict $\delta = 0$ integer Cholesky–Gershgorin PSD (`posSemidef_of_checkIntCholeskyRows`).
-   - `SpinAlgebra.lean` & `TilingZeroSum.lean`: prove `embedOp_posSemidef`, `operator_lower_bound_of_tiling_zero_sum`, `rayleigh_lower_bound_complex`, and the general $K$-orientation thermodynamic-limit theorem `periodic_bravais_tiling_lower_bound`.
-   - **Tier A (`KagomeCert.lean`, `SquareJ1J2Cert.lean`):** kernel-verifies every symmetry-reduced Rumer block (`36/36` and `25/25`, strict $\delta = 0$, `by decide`), exact cleared-integer `CInt * xInt = bInt` (`0` axioms), sector dimension arithmetic identities (`0` axioms), and the abstract Bravais tiling reduction.
-   - **Tier A+ (`Kagome19BitExactCert.lean`, `Square18BitExactCert.lean`):** kernel-verifies exact cleared-integer `CInt * xInt = bInt` (`[propext]` only via `List.getD`/`List.foldl`), exact $D_2$ dimension identities (`0` axioms), rational bound-margin comparisons, and both the lumped and explicit physical-orientation tiling theorems (`Fin 4`, $w = [1/3, 1/3, 1/3, 1]$ for Kagome 19+12; `Fin 2`, $w = [1/2, 1/2]$ for Square 18).
-   - **Tier B (`KagomeWorldRecordCert.lean`, `SquareJ1J2WorldRecordCert.lean`):** kernel-verifies exact cleared-integer `CInt * xInt = bInt` (`0` axioms), rational bound-margin comparisons, and the abstract Bravais tiling theorem.
-   - **Explicit Lean-to-Physics Bridge (Applies to All Tiers A, A+, B):** In Lean, the cleared-integer `CInt`/`bInt` matrices, sector dimension sums, and (for Tier A) Rumer block matrices are verified as concrete integer identities/matrices, while the thermodynamic theorems take `H_N`, `H_loc`, `hLoc`, `hDecomp`, and `hZeroSum` as explicit hypotheses rather than instantiating `heisenbergBond` directly inside Lean. The physical bridge from lattice spin operators to `CInt`/`bInt` and Tier A Rumer blocks is verified externally in Python (`spin_liquid_gpu/validate_gate0.py` to `< 4.3e-14` against brute-force $2^{12}$ ED, plus exact-`Fraction` periodic-torus tiling on $L = 6, 8, 12$ with `0` defect).
-2. **Tier A+ External Bit-Exact Zero-Float Verifier (Zero Floating-Point Arithmetic, Zero Krylov Trust):**
-   - Orthogonal diagonal-Gram $S^z \times D_2$ block assembly (`verify_bitexact_cholesky.py`) constructs exact symmetric `int64` matrices $A_{\text{int}}$ using integer bit operations only (`0` floats).
-   - Each block is certified by `int128_cholesky_check.cu` (`0` floating-point instructions) proving $S \cdot A_{\text{int}} - L_{\text{int}} L_{\text{int}}^\top = E$ with $E_{ii} \ge \sum_{j \ne i} |E_{ij}|$ for **every** row $i \in \{0, \dots, d-1\}$ (strict $\delta = 0$) and $\ge 35$ bits of signed `__int128` overflow headroom, cross-checked bit-for-bit in pure-Python arbitrary-precision `int` on the minimum-margin row and random audit rows.
-   - All 8 saved `L_int.npy` certificate factors (21.80 GB uncompressed / 3.57 GB `zstd -3` compressed) are indexed with full SHA-256 checksums in `release/SHA256SUMS.txt` and `release/ZENODO_MANIFEST.json`.
-3. **Tier B External Numerical Verifier (High-Precision Krylov, NOT Zero-Float):**
-   - Uses double-precision CUDA Thick-Restart Lanczos (`verify_tier_b_lanczos.py`) across all point-group irreps ($D_6$ / $D_4$) and 3 independent random seeds on the full $S^z$ sector, achieving `< 8e-15` cluster eigenvector residuals (`partition_of_unity_err <= 2.18e-16`) with conservative safety cushions (`> 1.5 × 10^9 ×` residual). By Bauer–Fike, a small residual certifies an eigenvalue near $\lambda_0$ rather than ruling out an unvisited lower eigenpair in an orthogonal invariant subspace; this is mitigated by full-$S^z$ all-irrep projection and 3 seeds, and Tier B bounds are kept strictly separate from our zero-float Tier A and Tier A+ certificates.
+| System & Observable | Tilt $\lambda$ | Trivial Spectral Range | DMRG (heuristic) | Open PR `#414827` (`-0.43433`, unmerged) | Avon Labs MPS (`-4266797/10^7`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Triangular $J_2=1/8$: NN $C_1$ | $0 / 7/40$ | `[-0.7500, +0.2500]` | **`[-0.1987, -0.1574]`** (95.9% cut) | *(parametric in $e_{\text{UB}}$)* | *(parametric in $e_{\text{UB}}$)* |
+| Triangular $J_2=1/8$: NNN $C_2$ | $0 / 7/40$ | `[-0.7500, +0.2500]` | **`[-0.1080, +0.1675]`** (72.5% cut) | *(parametric in $e_{\text{UB}}$)* | *(parametric in $e_{\text{UB}}$)* |
+| Kagome 2nd-NN $C_2$ | $\pm 1/10$ | `[-0.7500, +0.2500]` | `[-0.1207, +0.1830]` | `[-0.1420, +0.2044]` | `[-0.1803, +0.2426]` |
+| Kagome VBS Dimer–Dimer | $\pm 1/5$ | `[-0.1875, +0.5625]` | `[-0.1957 (vac.), +0.1977]` | `[-0.2170 (vac.), +0.2190]` | `[-0.2553 (vac.), +0.2573]` |
+| Kagome Hex $\langle R_6\rangle$ | $\pm 1/20$ | `[-2.0000, +2.0000]` | `[-1.8560, +1.9080]` | `[-2.112, +2.164]` (vac.) | `[-2.571, +2.623]` (vac.) |
+| Kagome 6-Body $\langle\chi_1\chi_2\rangle$ | $\pm 1/5$ | `[-0.1083, +0.1083]` | `[-0.0893, +0.0987]` | `[-0.1107, +0.1200]` (vac.) | `[-0.1489, +0.1583]` (vac.) |
 
 ---
 
-## 4. One-Command Offline Verification
+## 3. Transparent Method-Class Comparison on 2D Kagome KHAF
 
-### Prerequisites
-- **Lean 4:** `elan` with toolchain `leanprover/lean4:v4.36.0` (automatically selected by `lean-toolchain`).
-- **Python (CPU-only, no GPU needed):** Python $\ge 3.10$ with `pip install -r requirements.txt` (`numpy`, `numba`, `scipy`, `matplotlib`; plus `zstd` if verifying `.npy.zst` files directly).
+We explicitly separate **Method Class I** (pure finite-cluster bounds certified in zero-float `__int128` + Lean 4 algebraic reductions) from **Method Class II** (open, unmerged commutator & conditional-entropy dual pull requests on [`lefttosolve2/open-math-agents`](https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy), which include floating-point error analyses without Lean 4 formalizations):
 
-### Step 1 — Verify Lean 4 Certificates + Gate-0 Exact ED + Exact $C\hat{x} = b$ + Periodic Torus Tilings + 12-Site Zero-Float Rumer
+| Method Class | Source / Target | Bound ($e_0 / J$) | Exact $\mathbb{Q}$ / Notes |
+| :--- | :--- | ---: | :--- |
+| Class I (Cluster) | Anderson (1951) | `-0.500000` | `-1/2` (analytic) |
+| Class I (Cluster) | Ours Tier A `kagome_12_star` (`KagomeCert.lean`) | `-0.464500` | `-929/2000` (36 Rumer blks PSD in Lean; Py bridge) |
+| Class I (Cluster) | Misguich & Bernu (PRB 2005, fn. 29) | `-0.454976` | `-0.909952 / 2` (24-site open cluster) |
+| Class I (Cluster) | Marchesi (`10.5281/zenodo.25262293`) / Avon Labs (`25025685`) | `-0.452432` / `-0.452310` | Rational cluster bounds |
+| Class I (Cluster) | Bright Burrow Labs (open PR `#290556`) | `-0.451880` | `-11297/25000` (bit-exact cluster) |
+| Class I (Cluster) | Ours v1 `kagome_19 + 12` (`Kagome19BitExactCert.lean`) | `-0.451733` | `-847/1875` (Lean 4 + `__int128`) |
+| Class I (Cluster) | Ours v2 `kagome_21 + 12` (`Kagome21Cert.lean`) | `-0.451267` | `-6769/15000` (Lean 4 + `__int128`) |
+| Class I (Cluster) | Open, unmerged cluster PRs `#236033` / `#241386` | `-0.450250` / `-0.450225` | 18-site multi-swap (no Lean 4) |
+| **Class I (Cluster)** | **Ours v2 FLAGSHIP `kagome_24_d6` (`Kagome24Cert.lean`)** | **`-0.449750`** | **`-1799/4000` (`+0.002130 J` above Bright Burrow; Lean 4 + `__int128`)** |
+| Class II (Commutator) | Open, unmerged PR `#300432` (`treybeathard-jpg`, +522 $[H,O_k]=0$) | `-0.449033` | Clusters + commutators (no Lean 4) |
+| Class II (FP Entropy) | Open, unmerged PR `#382474` (`retiredrats`) | `-0.446080` | FP conditional-entropy dual (with FP err. analysis, no Lean) |
+| Class II (FP Entropy) | Open, unmerged PR `#414826` (ours, building on `#382474`/`#359114`) | `-0.446055` | FP conditional-entropy dual (Apache-2.0 lineage, no Lean) |
+| Class II (FP Entropy) | Open, unmerged PR `#417466` | `-0.4460508` | FP conditional-entropy dual (no Lean) |
+| Upper (Open PR) | Open, unmerged PR `#414827` (ours, building on `#399403`/`#401942`) | `-0.43433` | Variational upper bound (unmerged) |
+| Upper (Certified) | Avon Labs MPS (`10.5281/zenodo.25025685`) | `-0.4266797` | Exact rational `-4266797/10000000` |
+| Upper (Heuristic) | Yan–Huse–White / Depenbrock DMRG | `~ -0.43865` | Heuristic variational estimate (not a rigorous upper bound) |
+
+---
+
+## 4. Surgical Lean 4.36.0 Trusted Computing Base (TCB) & Axiom Audit
+
+- **Build:** `lake build MaxwellLean` on standalone upstream Mathlib `v4.36.0` (18 SpinLiquid modules, **0 errors**, **0 `sorry`**, **0 `native_decide`**, **0 custom axioms**).
+- **v2 Mechanical Axiom Audit (`scripts/audit_spinliquid_axioms.lean`):** **64 top-level / 100 total v2 theorems**:
+  - **8** zero-axiom (`∅`) theorems (all 7 sector-dimension completeness theorems + `tri13_J2_125_zeroSum_exact`)
+  - **20** `[propext]`-only sparse cleared-integer `*_zeroSum_exact` proofs
+  - **36** standard `[propext, Classical.choice, Quot.sound]` theorems (abstract Bravais tiling & observable-enclosure reductions, frustration-free gap lemmas, rational comparison identities, and `tri13_J2_125_all_blocks_posSemidef`)
+- **Exact Boundary Between Lean 4 and External Code:**
+  - **Checked inside Lean 4.36.0:** (a) exact sector-dimension completeness (`∅`), (b) cleared-integer `CInt * xInt = bInt` (`∅` or `[propext]`), (c) for Tier A (`Triangular13Cert.lean` at $J_2=1/8$, plus v1 `KagomeCert`/`SquareJ1J2Cert`), positive-semidefiniteness of all 36 / 36 / 25 exported integer Rumer block matrices (`by decide`, strict $\delta=0$), and (d) the abstract Bravais tiling and observable-enclosure reductions taking **abstract** matrix hypotheses `hLoc` and `hDecomp`/`hZeroSum`.
+  - **Established externally in Python:** The correspondence between the concrete spin-$1/2$ Heisenberg Hamiltonian and those exported integer matrices (`CInt`, `bInt`, and block matrices) is established in Python and audited via $2^{12}$ exact diagonalization (`validate_gate0_v2.py`) and exact-`Fraction` $L \in \{6, 8, 12\}$ periodic torus tilings across all Wave 1, Pillar C, and Wave 2 targets (`audit_wave2_cpu.py`).
+  - **Certified externally in zero-float `__int128` CUDA + Python `int`:** For Tier A+, local positivity `hLoc` is verified by `int128_cholesky_v2.cu` (strict $\delta=0$, $\ge 30$-bit headroom, zero Krylov/FP trust) cross-checked on `min_margin_row` + random rows in pure-Python `int`, with every 64-char `sha256_A_csr` and `sha256_L_packed` digest locked in JSON and Lean.
+  - **Standalone `FrustrationFreeGap.lean`:** scoped strictly to frustration-free parent Hamiltonians (Knabe / Gosset–Mozgunov) only; never applied to frustrated spin liquids.
+
+---
+
+## 5. CPU Verification Suite & GPU Re-Certification Scope
+
+On an ordinary Linux/macOS CPU machine (using the standalone `lakefile.toml` pinned to upstream Mathlib `v4.36.0` by git):
+
 ```bash
+# 1. Install Python dependencies (numpy, scipy, numba)
+pip install -r requirements.txt
+
+# 2. Fetch prebuilt Mathlib oleans (avoids compiling Mathlib from scratch)
+lake exe cache get
+
+# 3. Run the CPU verification suite
 bash release/verify_all.sh
 ```
-Or run Gate-0 exact-diagonalization baseline validation directly on CPU:
-```bash
-python3 -m spin_liquid_gpu.validate_gate0
-```
-*(Set `PYTHON=/path/to/venv/bin/python` if using a virtual environment, or `SKIP_LEAN=1` to run only the Python checks.)*
 
-### Step 2 — Verify All 8 Tier A+ Zenodo Bit-Exact `L_int.npy` Blocks (CPU-Only)
-Download the 8 certificate files from the companion Zenodo archive (`.npy` or `.npy.zst`, ~3.57 GB compressed / ~21.80 GB raw) into a local folder `<zenodo_dir>`, then run:
-```bash
-bash release/verify_all.sh <zenodo_dir>
-```
-Or invoke the standalone Python verifier directly:
-```bash
-python3 -m spin_liquid_gpu.verify_bitexact_cholesky \
-  --verify-archive <zenodo_dir> \
-  --all \
-  --random-rows 4
-```
-This parses `x_hat` directly from `Kagome19BitExactCert.lean` and `Square18BitExactCert.lean`, checks $C\hat{x} = b$ (`0` defect), verifies periodic-torus tilings ($L = 6, 8$), verifies all 36 Rumer blocks of the 12-site Kagome partner (`strict δ = 0`), re-assembles all 8 `A_int` blocks on CPU with zero floats, verifies every `sha256_file`, `sha256_A_int`, and `sha256_L_int` digest bit-for-bit, checks strict lower-triangularity and `__int128` overflow bounds, and verifies `min_margin_row` (matching the exact 128-bit margin bit-for-bit) plus fresh random rows in pure-Python arbitrary-precision `int`.
+`release/verify_all.sh` verifies on CPU:
+1. `lake build MaxwellLean` + static forbidden-token scan (`sorry`, `axiom`, `native_decide`, `admit`, `unsafe`)
+2. `lake env lean scripts/audit_spinliquid_axioms.lean` (all 64 top-level v2 theorems)
+3. `spin_liquid_gpu/audit_wave2_cpu.py`: exact-`Fraction` $C\hat{x} = b$ and $L = 6, 8, 12$ periodic torus tilings for **all** Wave 1 (`tri_13_star`, all 7 `tri_19_hex` points), Pillar C (all 8 tilted Kagome Hamiltonians + small-support ED trivial spectra + Avon/PR/DMRG enclosures), and Wave 2 targets, plus bit-for-bit JSON $\leftrightarrow$ Lean $\leftrightarrow$ report SHA-256 parity
+4. `spin_liquid_gpu/validate_gate0_v2.py --cpu-only` (exact Pauli `chiral2`, exact $S^z$ ED spectrum match across $D_4, D_6, D_6 \times \mathbb{Z}_2^{\text{flip}}$, and `kagome_21_trihex` $D_3$ basis audit)
 
-If a CUDA GPU is available, compile the `__int128` verification kernel with `nvcc -O3 -shared -Xcompiler -fPIC -arch=native spin_liquid_gpu/int128_cholesky_check.cu -o spin_liquid_gpu/libint128_cholesky.so` (or `-arch=sm_120` on Blackwell) and pass `--full-gpu` (or `FULL_GPU=1 bash release/verify_all.sh <zenodo_dir>`) to additionally re-run the zero-float `__int128` kernel across 100% of all rows of all 8 blocks.
+**Explicit GPU limitation:** `verify_all.sh` does **not** re-run Tier A+ `__int128` Cholesky positivity on large clusters (block dimensions up to $d = 225{,}757$), because raw multi-hundred-GB packed `L` factors are not stored in Git. Re-generating and re-verifying those `L` factors requires an NVIDIA GPU (`spin_liquid_gpu/run_wave2_certify.py`).
 
-> **Script guide (`spin_liquid_gpu/`):** Offline CPU verifiers that run directly on a fresh clone are `validate_gate0.py` and `verify_bitexact_cholesky.py` (invoked automatically by `bash release/verify_all.sh`). The `run_*.py` and `polish_and_verify_wave2.py` / `verify_tier_b_lanczos.py` scripts are GPU discovery/polishing drivers archived for provenance that expect local optimizer checkpoint JSONs and compiled CUDA `.so` libraries (`spin_kernels.cu`).
+To stage a clean standalone public release directory from a development checkout:
+```bash
+bash release/stage_public_release.sh /path/to/staging_dir
+```
 
 ---
 
-## 5. Repository Layout
+## 6. Licenses & Citation
 
-- `MaxwellLean/SpinLiquid/` — All 9 Lean 4.36.0 formalization and certificate modules (`PosDefCert.lean`, `SpinAlgebra.lean`, `TilingZeroSum.lean`, `KagomeCert.lean`, `SquareJ1J2Cert.lean`, `Kagome19BitExactCert.lean`, `Square18BitExactCert.lean`, `KagomeWorldRecordCert.lean`, `SquareJ1J2WorldRecordCert.lean`).
-- `spin_liquid_gpu/` — Exact rational zero-sum nullspace engine (`lattices.py`), exact integer Rumer-$SU(2) \times D_m$ engine (`rumer.py`), strict $\delta = 0$ certifier (`certify.py`), bit-exact `__int128` Cholesky verifier (`verify_bitexact_cholesky.py`, `int128_cholesky_check.cu`), all-irrep Lanczos verifier (`verify_tier_b_lanczos.py`), and persisted JSON verification reports (`spin_liquid_gpu/wave2/`).
-- `paper/` — 7-page paper PDF (`spin_liquid_certified_bounds.pdf`), LaTeX/Typst sources (`main.tex`, `main.typ`, `references.bib`), reproducible figure generator (`generate_figures.py`, `figures/`), and `arxiv_source.tar.gz`.
-- `showcase/` — Zero-dependency static web showcase deployed at [https://spinliquid.pages.dev](https://spinliquid.pages.dev).
-- `release/` — Independent sign-off audit (`SIGNOFF_AUDIT_137B9DC.md`), Zenodo manifest (`ZENODO_MANIFEST.json`), file checksums (`SHA256SUMS.txt`), Zenodo record metadata (`ZENODO_METADATA.json`), one-command offline verifier (`verify_all.sh`), and licenses (`LICENSE-APACHE`, `LICENSE-CC-BY-4.0`).
-
----
-
-## 6. Licenses
-
-- **Source code** (`MaxwellLean/`, `spin_liquid_gpu/`, `release/verify_all.sh`): [Apache License 2.0](LICENSE) (also mirrored at [`release/LICENSE-APACHE`](release/LICENSE-APACHE)).
-- **Reports, manuscripts, and certificate datasets** (`*.md`, `*.json`, Zenodo `L_int.npy` archive): [Creative Commons Attribution 4.0 International (CC BY 4.0)](release/LICENSE-CC-BY-4.0).
-
----
-
-## 7. Citation
-
-```bibtex
-@misc{kitdev2026spinliquidcerts,
-  title        = {Certified Thermodynamic-Limit Ground-State Energy Lower Bounds for 2D Kagome and Square $J_1$--$J_2$ Quantum Spin Liquids via Lean 4 and Bit-Exact Integer Cholesky},
-  author       = {{kitdev-ai Contributors}},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://github.com/kitdev-ai/spin-liquid-certified-bounds}},
-  note         = {Lean 4.36.0 formalization and Zenodo bit-exact \texttt{\_\_int128} Cholesky certificate archive (Kagome KHAF: $e_0 \ge -847/1875\,J$ bit-exact, $-9023/20000\,J$ Lanczos; Square $J_1$--$J_2$ at $J_2/J_1=1/2$: $e_0 \ge -1277/2500\,J_1$ bit-exact, $-5087/10000\,J_1$ Lanczos)}
-}
-```
+- **Code** (`MaxwellLean/`, `spin_liquid_gpu/`, `scripts/`, `release/verify_all.sh`): [Apache License 2.0](LICENSE) (`LICENSE-APACHE`).
+- **Paper, Reports & Certificate Datasets** (`paper/`, `spin_liquid_gpu/v2/*.json`, `release/ZENODO_MANIFEST.json`): [CC BY 4.0](LICENSE-CC-BY-4.0).
+- See [`CITATION.cff`](CITATION.cff) for BibTeX / CFF citation metadata (`version: 2.0.0`).

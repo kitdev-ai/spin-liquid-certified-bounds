@@ -92,6 +92,11 @@ def _exact_term_scaled_int_matrix(
     if term.kind == "dimer3":
         (a, b), (c, d_), (e, f) = term.indices
         return 64, get_4bond(a, b) @ get_4bond(c, d_) @ get_4bond(e, f)
+    if term.kind == "chiral2":
+        t1, t2 = term.indices
+        C1 = sector.cycle_matrix(t1) - sector.cycle_matrix(tuple(reversed(t1)))
+        C2 = sector.cycle_matrix(t2) - sector.cycle_matrix(tuple(reversed(t2)))
+        return 32, -(C1 @ C2 + C2 @ C1)
     raise ValueError(f"Unknown term kind: {term.kind}")
 
 
@@ -115,7 +120,7 @@ def assemble_exact_sector_blocks(
         if coeff == 0:
             continue
         kind = orb[0].kind
-        term_den = {"bond": 4, "dimer2": 16, "ring4": 1, "ring6": 1, "dimer3": 64}[kind]
+        term_den = {"bond": 4, "dimer2": 16, "ring4": 1, "ring6": 1, "dimer3": 64, "chiral2": 32}[kind]
         denoms.append((coeff / term_den).denominator)
     Q0 = 1
     for dn in denoms:

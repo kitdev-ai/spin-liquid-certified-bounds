@@ -51,6 +51,7 @@ def _get_lib():
     lib.gpu_launch_dimer2.argtypes = [c_vp, c_vp, c_i, c_i, c_i, c_vp, c_vp, c_vp, c_vp, c_vp, c_i, c_vp, c_vp]
     lib.gpu_launch_ring.argtypes = [c_vp, c_vp, c_i, c_i, c_i, c_vp, c_vp, c_i, c_i, c_vp, c_vp]
     lib.gpu_launch_dimer3.argtypes = [c_vp, c_vp, c_i, c_i, c_i, c_vp, c_vp, c_i, c_vp, c_vp]
+    lib.gpu_launch_chiral2.argtypes = [c_vp, c_vp, c_i, c_i, c_i, c_vp, c_vp, c_i, c_vp, c_vp]
 
     lib.gpu_cublas_create.argtypes = []
     lib.gpu_cublas_create.restype = c_vp
@@ -156,6 +157,7 @@ class CudaSzCluster:
         r4_c, r4_p = [], []
         r6_c, r6_p = [], []
         d3_c, d3_p = [], []
+        ch_c, ch_p = [], []
 
         for p_idx, orb in enumerate(param_orbits):
             for t in orb:
@@ -163,7 +165,7 @@ class CudaSzCluster:
                     b_i.append(t.indices[0]); b_j.append(t.indices[1]); b_p.append(p_idx)
                 elif t.kind == "dimer2":
                     (i, j), (k, l) = t.indices
-                    d2_i.append(i); d2_j.append(j); d2_k.append(k); d2_l.append(l); d2_p.append(p_idx)
+                    d2_i.append(i); d2_j.append(j); d2k_v = k; d2_k.append(d2k_v); d2_l.append(l); d2_p.append(p_idx)
                 elif t.kind == "ring4":
                     r4_c.append(list(t.indices)); r4_p.append(p_idx)
                 elif t.kind == "ring6":
@@ -171,6 +173,9 @@ class CudaSzCluster:
                 elif t.kind == "dimer3":
                     (a, b), (c, d_), (e, f) = t.indices
                     d3_c.append([a, b, c, d_, e, f]); d3_p.append(p_idx)
+                elif t.kind == "chiral2":
+                    (i0, j0, k0), (l0, m0, n0) = t.indices
+                    ch_c.append([i0, j0, k0, l0, m0, n0]); ch_p.append(p_idx)
 
         self.nb = len(b_i)
         self.b_p = np.array(b_p, dtype=np.int32)
@@ -201,6 +206,11 @@ class CudaSzCluster:
         self.d_d3c = _GpuBuf.from_numpy(np.array(d3_c, dtype=np.int32).ravel() if d3_c else np.zeros(6, dtype=np.int32))
         self.d_d3w = _GpuBuf(max(1, self.nd3) * 8)
 
+        self.nch = len(ch_p)
+        self.ch_p = np.array(ch_p, dtype=np.int32)
+        self.d_chc = _GpuBuf.from_numpy(np.array(ch_c, dtype=np.int32).ravel() if ch_c else np.zeros(6, dtype=np.int32))
+        self.d_chw = _GpuBuf(max(1, self.nch) * 8)
+
         # Pre-upload per-parameter orbit buffers for ultra-fast GPU bundle projection!
         self.per_param_gpu = []
         for orb in param_orbits:
@@ -230,6 +240,15 @@ class CudaSzCluster:
                     ).ravel()
                 )
                 self.per_param_gpu.append((kind, m, (prs, w_ones)))
+            elif kind == "chiral2":
+                trs = _GpuBuf.from_numpy(
+                    np.array(
+                        [[t.indices[0][0], t.indices[0][1], t.indices[0][2], t.indices[1][0], t.indices[1][1], t.indices[1][2]]
+                         for t in orb],
+                        dtype=np.int32,
+                    ).ravel()
+                )
+                self.per_param_gpu.append((kind, m, (trs, w_ones)))
 
         # Reusable GPU work buffers for single-vector / batch ops
         self._d_X = None
@@ -261,6 +280,8 @@ class CudaSzCluster:
             self.d_r6w.copy_from_numpy(np.ascontiguousarray(x[self.r6_p], dtype=np.float64))
         if self.nd3 > 0:
             self.d_d3w.copy_from_numpy(np.ascontiguousarray(x[self.d3_p], dtype=np.float64))
+        if self.nch > 0:
+            self.d_chw.copy_from_numpy(np.ascontiguousarray(x[self.ch_p], dtype=np.float64))
 
     def _apply_current_weights_dev(self, d_X_ptr: int, d_Y_ptr: int, ncols: int) -> None:
         self.lib.gpu_memset_zero(d_Y_ptr, self.dim * ncols * 8)
@@ -289,6 +310,11 @@ class CudaSzCluster:
             self.lib.gpu_launch_dimer3(
                 self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, ncols,
                 self.d_d3c.ptr, self.d_d3w.ptr, self.nd3, d_X_ptr, d_Y_ptr
+            )
+        if self.nch > 0:
+            self.lib.gpu_launch_chiral2(
+                self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, ncols,
+                self.d_chc.ptr, self.d_chw.ptr, self.nch, d_X_ptr, d_Y_ptr
             )
 
     def matmat(self, x: np.ndarray, X: np.ndarray) -> np.ndarray:
@@ -327,6 +353,11 @@ class CudaSzCluster:
             )
         elif kind == "dimer3":
             self.lib.gpu_launch_dimer3(
+                self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, ncols,
+                bufs[0].ptr, bufs[1].ptr, m, self._d_X.ptr, self._d_Y.ptr
+            )
+        elif kind == "chiral2":
+            self.lib.gpu_launch_chiral2(
                 self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, ncols,
                 bufs[0].ptr, bufs[1].ptr, m, self._d_X.ptr, self._d_Y.ptr
             )
@@ -378,6 +409,11 @@ class CudaSzCluster:
                 )
             elif kind == "dimer3":
                 self.lib.gpu_launch_dimer3(
+                    self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, r_new,
+                    bufs[0].ptr, bufs[1].ptr, m, d_Q.ptr, d_OQ.ptr
+                )
+            elif kind == "chiral2":
+                self.lib.gpu_launch_chiral2(
                     self.d_states.ptr, self.lut_ptr, self.dim, self.use_lut, r_new,
                     bufs[0].ptr, bufs[1].ptr, m, d_Q.ptr, d_OQ.ptr
                 )

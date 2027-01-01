@@ -118,6 +118,153 @@ def square_reflect_x(site: Site) -> Site:
 
 
 # ==============================================================================
+# Triangular Bravais Lattice (m_uc = 1, D6 point group, zero-float 2x coords)
+# ==============================================================================
+
+def tri_pos_exact_2x(site: Site) -> Tuple[int, int]:
+    """Exact 2x integer Euclidean coordinates (X, Y) for triangular site (u1, u2, 0).
+    a1 = (1, 0), a2 = (1/2, sqrt(3)/2) => 2*x = 2*u1 + u2, 2*y/sqrt(3) = u2.
+    4 * ||r_i - r_j||^2 = (X_i - X_j)^2 + 3 * (Y_i - Y_j)^2.
+      - NN bonds:     dist2_4x == 4
+      - NNN bonds:    dist2_4x == 12
+      - 3rd-NN bonds: dist2_4x == 16
+    """
+    u1, u2, _ = site
+    return (2 * u1 + u2, u2)
+
+
+def tri_dist2_4x(s1: Site, s2: Site) -> int:
+    x1, y1 = tri_pos_exact_2x(s1)
+    x2, y2 = tri_pos_exact_2x(s2)
+    dx = x1 - x2
+    dy = y1 - y2
+    return dx * dx + 3 * dy * dy
+
+
+def tri_rotate60(site: Site) -> Site:
+    """Exact 60-degree CCW rotation on the triangular lattice: (u1, u2) -> (-u2, u1 + u2)."""
+    u1, u2, _ = site
+    return (-u2, u1 + u2, 0)
+
+
+def tri_reflect_x(site: Site) -> Site:
+    """Exact reflection across the horizontal axis (Y -> -Y): (u1, u2) -> (u1 + u2, -u2)."""
+    u1, u2, _ = site
+    return (u1 + u2, -u2, 0)
+
+
+def _tri_d6_elements():
+    def apply_r(k: int):
+        def fn(s: Site) -> Site:
+            cur = s
+            for _ in range(k):
+                cur = tri_rotate60(cur)
+            return cur
+        return fn
+
+    def apply_sr(k: int):
+        rfn = apply_r(k)
+        def fn(s: Site) -> Site:
+            return tri_reflect_x(rfn(s))
+        return fn
+
+    elems = {}
+    for k in range(6):
+        elems[f"r{k}"] = apply_r(k)
+        elems[f"sr{k}"] = apply_sr(k)
+    return elems
+
+
+def _build_tri_point_group(sites: List[Site]) -> Tuple[str, Dict[str, List[int]], List[List[Site]]]:
+    """Automatically detect maximal dihedral point group (D6, D3, D2) of a triangular cluster
+    and construct its exact coset orientations under D6."""
+    d6 = _tri_d6_elements()
+    n = len(sites)
+    e = list(range(n))
+
+    stabilizer: Dict[str, List[int]] = {}
+    for name, fn in d6.items():
+        perm = _match_perm(sites, [fn(s) for s in sites])
+        if perm is not None:
+            stabilizer[name] = perm
+
+    order = len(stabilizer)
+    orientations: List[List[Site]] = []
+    seen_canonical: Set[Tuple[Site, ...]] = set()
+    for name in ["r0", "r1", "r2", "r3", "r4", "r5", "sr0", "sr1", "sr2", "sr3", "sr4", "sr5"]:
+        img = [d6[name](s) for s in sites]
+        min_u1 = min(s[0] for s in img)
+        min_u2 = min(s[1] for s in img)
+        canon = tuple(sorted((s[0] - min_u1, s[1] - min_u2, s[2]) for s in img))
+        if canon not in seen_canonical:
+            seen_canonical.add(canon)
+            orientations.append(img)
+
+    if order == 12:
+        r = stabilizer["r1"]
+        s = stabilizer["sr0"]
+        r2 = _compose_perm(r, r)
+        r3 = _compose_perm(r2, r)
+        r4 = _compose_perm(r3, r)
+        r5 = _compose_perm(r4, r)
+        perms = {
+            "e": e, "r": r, "r2": r2, "r3": r3, "r4": r4, "r5": r5,
+            "s": s,
+            "sr": _compose_perm(s, r),
+            "sr2": _compose_perm(s, r2),
+            "sr3": _compose_perm(s, r3),
+            "sr4": _compose_perm(s, r4),
+            "sr5": _compose_perm(s, r5),
+        }
+        assert _compose_perm(s, _compose_perm(r, s)) == r5
+        assert len(orientations) == 1
+        return ("D6", perms, orientations)
+
+    if order == 6 and "r2" in stabilizer:
+        r = stabilizer["r2"]
+        ref_key = next(k for k in stabilizer if k.startswith("sr"))
+        s = stabilizer[ref_key]
+        r2 = _compose_perm(r, r)
+        perms = {
+            "e": e, "r": r, "r2": r2,
+            "s": s,
+            "sr": _compose_perm(s, r),
+            "sr2": _compose_perm(s, r2),
+        }
+        assert _compose_perm(s, _compose_perm(r, s)) == r2
+        assert len(orientations) == 2
+        return ("D3", perms, orientations)
+
+    if order == 4 and "r3" in stabilizer:
+        ab = stabilizer["r3"]
+        refs = [k for k in stabilizer if k.startswith("sr")]
+        assert len(refs) == 2
+        a = stabilizer[refs[0]]
+        b = stabilizer[refs[1]]
+        assert _compose_perm(a, b) == ab and _compose_perm(b, a) == ab
+        perms = {"e": e, "a": a, "b": b, "ab": ab}
+        assert len(orientations) == 3
+        return ("D2", perms, orientations)
+
+    return ("trivial", {"e": e}, orientations)
+
+
+def _tri_bare_couplings(J2: Fraction = Fraction(0)) -> Dict[Tuple, Fraction]:
+    """The 3 NN (J1=1) and 3 NNN (J2) undirected bond translation orbits per triangular site."""
+    nn = [((0, 0, 0), (1, 0, 0)), ((0, 0, 0), (0, 1, 0)), ((0, 0, 0), (1, -1, 0))]
+    nnn = [((0, 0, 0), (1, 1, 0)), ((0, 0, 0), (2, -1, 0)), ((0, 0, 0), (1, -2, 0))]
+    out: Dict[Tuple, Fraction] = {}
+    for a, b in nn:
+        assert tri_dist2_4x(a, b) == 4
+        out[canonical_bond_orbit(a, b)] = Fraction(1)
+    if J2 != 0:
+        for a, b in nnn:
+            assert tri_dist2_4x(a, b) == 12
+            out[canonical_bond_orbit(a, b)] = Fraction(J2)
+    return out
+
+
+# ==============================================================================
 # Cluster Definitions
 # ==============================================================================
 
@@ -362,6 +509,33 @@ def canonical_dimer3_orbit(
             for a, b in pairs
         ),
     )
+
+
+def _canon_3cyc_tuple(t: Tuple) -> Tuple:
+    """Smallest cyclic rotation of a 3-tuple (preserves orientation!)."""
+    a, b, c = t
+    return min((a, b, c), (b, c, a), (c, a, b))
+
+
+def canonical_chiral2_orbit(
+    t1: Tuple[Site, Site, Site], t2: Tuple[Site, Site, Site]
+) -> Tuple:
+    """Canonical translation orbit of Hermitian chiral-chiral operator
+    1/2 * (chi_{t1} chi_{t2} + chi_{t2} chi_{t1}).
+    Invariant under: cyclic shifts of t1 or t2, swapping t1 <-> t2,
+    AND simultaneous orientation reversal of BOTH t1 and t2!
+    """
+    r1 = (t1[0], t1[2], t1[1])
+    r2 = (t2[0], t2[2], t2[1])
+    cands = []
+    for a, b in ((t1, t2), (t2, t1), (r1, r2), (r2, r1)):
+        ca = _canon_3cyc_tuple(a)
+        cb = _canon_3cyc_tuple(b)
+        u1, u2 = ca[0][0], ca[0][1]
+        sa = tuple((s[0] - u1, s[1] - u2, s[2]) for s in ca)
+        sb = tuple((s[0] - u1, s[1] - u2, s[2]) for s in cb)
+        cands.append((sa, sb))
+    return ("chiral2", min(cands))
 
 
 # ==============================================================================
@@ -662,6 +836,111 @@ def make_kagome_trihex21() -> ClusterSpec:
     )
 
 
+def _tri_site_centered_shell(max_dist2_4x: int) -> List[Site]:
+    sites: List[Site] = []
+    for u1 in range(-5, 6):
+        for u2 in range(-5, 6):
+            s = (u1, u2, 0)
+            if tri_dist2_4x(s, (0, 0, 0)) <= max_dist2_4x:
+                sites.append(s)
+    return sorted(sites)
+
+
+def _tri_triangle_centered_shell(target_n: int) -> List[Site]:
+    """Closed D3-symmetric shell of `target_n` sites around up-triangle {(0,0),(1,0),(0,1)}.
+    3 * centroid in exact 2x coords is (3, 1); 36*||r - c||^2 = (3X - 3)^2 + 3*(3Y - 1)^2.
+    """
+    cands: List[Tuple[int, Site]] = []
+    for u1 in range(-5, 6):
+        for u2 in range(-5, 6):
+            s = (u1, u2, 0)
+            X, Y = tri_pos_exact_2x(s)
+            dx = 3 * X - 3
+            dy = 3 * Y - 1
+            d2 = dx * dx + 3 * dy * dy
+            cands.append((d2, s))
+    cands.sort(key=lambda x: (x[0], x[1]))
+    assert cands[target_n][0] > cands[target_n - 1][0], (
+        f"Non-closed shell at n={target_n}: {cands[target_n-1][0]} vs {cands[target_n][0]}"
+    )
+    return sorted(s for _, s in cands[:target_n])
+
+
+def make_tri_hex7(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """7-site D6-symmetric elementary hexagon (1 + 6, 1 orientation, 12 NN / 6 NNN)."""
+    sites = _tri_site_centered_shell(4)
+    assert len(sites) == 7
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D6" and len(orients) == 1
+    return ClusterSpec(
+        name="tri_7_hex", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
+def make_tri_tri12(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """12-site D3-symmetric closed shell around triangle center (2 orientations, 24 NN / 15 NNN)."""
+    sites = _tri_triangle_centered_shell(12)
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D3" and len(orients) == 2
+    return ClusterSpec(
+        name="tri_12_tri", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
+def make_tri_star13(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """13-site D6-symmetric Star of David (1 + 6 + 6, 1 orientation, 24 NN / 18 NNN)."""
+    sites = _tri_site_centered_shell(12)
+    assert len(sites) == 13
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D6" and len(orients) == 1
+    return ClusterSpec(
+        name="tri_13_star", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
+def make_tri_tri18(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """18-site D3-symmetric closed shell around triangle center (2 orientations, 39 NN / 27 NNN)."""
+    sites = _tri_triangle_centered_shell(18)
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D3" and len(orients) == 2
+    return ClusterSpec(
+        name="tri_18_tri", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
+def make_tri_hex19(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """19-site D6-symmetric 3-shell regular hexagon (1 + 6 + 6 + 6, 1 orientation, 42 NN / 30 NNN)."""
+    sites = _tri_site_centered_shell(16)
+    assert len(sites) == 19
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D6" and len(orients) == 1
+    return ClusterSpec(
+        name="tri_19_hex", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
+def make_tri_tri21(J2: Fraction = Fraction(0)) -> ClusterSpec:
+    """21-site D3-symmetric closed shell around triangle center (2 orientations, 45 NN / 36 NNN)."""
+    sites = _tri_triangle_centered_shell(21)
+    gname, gperms, orients = _build_tri_point_group(sites)
+    assert gname == "D3" and len(orients) == 2
+    return ClusterSpec(
+        name="tri_21_tri", lattice="triangular", m_uc=1, sites=sites,
+        group_name=gname, group_perms=gperms, orientations=orients,
+        bare_couplings=_tri_bare_couplings(J2),
+    )
+
+
 # ==============================================================================
 # Local Operator Dictionary & Exact Rational Zero-Sum Nullspace (C x = b)
 # ==============================================================================
@@ -733,6 +1012,13 @@ def _canonical_term_in_cluster(term: LocalOpTerm) -> Tuple:
     if kind == "dimer3":
         pairs = sorted((a, b) if a < b else (b, a) for a, b in idx)
         return ("dimer3", tuple(pairs))
+    if kind == "chiral2":
+        t1, t2 = idx
+        r1 = (t1[0], t1[2], t1[1])
+        r2 = (t2[0], t2[2], t2[1])
+        c1 = tuple(sorted((_canon_3cyc_tuple(t1), _canon_3cyc_tuple(t2))))
+        c2 = tuple(sorted((_canon_3cyc_tuple(r1), _canon_3cyc_tuple(r2))))
+        return ("chiral2", min(c1, c2))
     raise ValueError(f"Unknown kind: {kind}")
 
 
@@ -755,6 +1041,12 @@ def _apply_perm_to_term(term: LocalOpTerm, perm: List[int]) -> LocalOpTerm:
             LocalOpTerm("dimer3", tuple((perm[a], perm[b]) for a, b in idx))
         )
         return LocalOpTerm(c[0], c[1])
+    if kind == "chiral2":
+        t1, t2 = idx
+        c = _canonical_term_in_cluster(
+            LocalOpTerm("chiral2", (tuple(perm[x] for x in t1), tuple(perm[x] for x in t2)))
+        )
+        return LocalOpTerm(c[0], c[1])
     raise ValueError(f"Unknown kind: {kind}")
 
 
@@ -775,6 +1067,12 @@ def _term_trans_orbit(term: LocalOpTerm, site_coords: List[Site]) -> Tuple:
             (site_coords[idx[0][0]], site_coords[idx[0][1]]),
             (site_coords[idx[1][0]], site_coords[idx[1][1]]),
             (site_coords[idx[2][0]], site_coords[idx[2][1]]),
+        )
+    if kind == "chiral2":
+        t1, t2 = idx
+        return canonical_chiral2_orbit(
+            (site_coords[t1[0]], site_coords[t1[1]], site_coords[t1[2]]),
+            (site_coords[t2[0]], site_coords[t2[1]], site_coords[t2[2]]),
         )
     raise ValueError(f"Unknown kind: {kind}")
 
@@ -845,6 +1143,7 @@ def generate_cluster_operators(
     include_ring4: bool = False,
     include_ring6: bool = False,
     include_dimer3_hex: bool = False,
+    include_chiral2: bool = False,
     bare_only: bool = False,
 ) -> List[LocalOpTerm]:
     """Generate a rich dictionary of SU(2)-invariant local operators inside `cluster`."""
@@ -855,7 +1154,14 @@ def generate_cluster_operators(
     def dist2(i: int, j: int) -> int:
         if cluster.lattice == "square":
             return square_dist2(sites[i], sites[j])
+        if cluster.lattice == "triangular":
+            return tri_dist2_4x(sites[i], sites[j])
         return kagome_dist2_4x(sites[i], sites[j])
+
+    def pos_2x(s: Site) -> Tuple[int, int]:
+        if cluster.lattice == "triangular":
+            return tri_pos_exact_2x(s)
+        return kagome_pos_exact_2x(s)
 
     nn_d2 = 1 if cluster.lattice == "square" else 4
     nnn_d2 = 2 if cluster.lattice == "square" else 12
@@ -923,10 +1229,24 @@ def generate_cluster_operators(
                             if i in adj[l]:
                                 t = _canonical_term_in_cluster(LocalOpTerm("ring4", (i, j, k, l)))
                                 terms_set.add(t)
+        elif cluster.lattice == "triangular":
+            # Elementary 4-site diamond/rhombus plaquettes (two edge-sharing NN triangles):
+            # 4-cycle (a, b, c, d) in NN graph with one diagonal NN (dist2=4) and other diagonal NNN (dist2=12)!
+            for a in range(n):
+                for b in adj[a]:
+                    for c in adj[b]:
+                        if c == a:
+                            continue
+                        for d in adj[c]:
+                            if d in (a, b) or a not in adj[d]:
+                                continue
+                            da = dist2(a, c)
+                            db = dist2(b, d)
+                            if (da == 4 and db == 12) or (da == 12 and db == 4):
+                                t = _canonical_term_in_cluster(LocalOpTerm("ring4", (a, b, c, d)))
+                                terms_set.add(t)
         else:
             # On Kagome: 4-site paths along NN bonds around a shared triangle/hexagon corner
-            # Specifically, any 4 sites forming a 4-cycle of NN + NNN bonds (e.g. a 2-triangle bowtie minus center, or diamond)
-            # Wait: 4 sites of two adjacent NN bonds around a hexagon: a-b-c-d along a hexagon!
             # Check all 4-paths a-b-c-d in NN graph where dist2(a,d) <= 12 (NNN)
             for a in range(n):
                 for b in adj[a]:
@@ -940,40 +1260,49 @@ def generate_cluster_operators(
                                 t = _canonical_term_in_cluster(LocalOpTerm("ring4", (a, b, c, d)))
                                 terms_set.add(t)
 
-    # 4. 6-body hexagon ring exchange & 3-dimer (for Kagome hexagons)
+    # 4. 6-body hexagon ring exchange & 3-dimer (for Kagome & Triangular hexagons)
     if include_ring6 or include_dimer3_hex:
         adj = {i: set() for i in range(n)}
         for i, j in nn_edges:
             adj[i].add(j)
             adj[j].add(i)
-        # Find all elementary 6-cycles (hexagons: opposite vertices have dist2_4x == 16 on Kagome)
         hexagons: Set[Tuple[int, ...]] = set()
-        for v0 in range(n):
-            for v1 in adj[v0]:
-                for v2 in adj[v1]:
-                    if v2 == v0 or v2 in adj[v0]:
-                        continue
-                    for v3 in adj[v2]:
-                        if v3 in (v0, v1) or v3 in adj[v1]:
+        if cluster.lattice == "triangular":
+            # Elementary 6-site hexagons = 6 NN neighbors in cyclic order around any center site c!
+            site_to_idx = {s: idx for idx, s in enumerate(sites)}
+            ccw_deltas = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
+            for c_idx, cs in enumerate(sites):
+                ring = [site_to_idx.get((cs[0] + d1, cs[1] + d2, 0)) for d1, d2 in ccw_deltas]
+                if all(r is not None for r in ring):
+                    c = _canonical_term_in_cluster(LocalOpTerm("ring6", tuple(ring)))
+                    hexagons.add(c[1])
+        else:
+            # Kagome hexagons: opposite vertices have dist2_4x == 16
+            for v0 in range(n):
+                for v1 in adj[v0]:
+                    for v2 in adj[v1]:
+                        if v2 == v0 or v2 in adj[v0]:
                             continue
-                        if cluster.lattice == "kagome" and dist2(v0, v3) != 16:
-                            continue
-                        for v4 in adj[v3]:
-                            if v4 in (v0, v1, v2) or v4 in adj[v2]:
+                        for v3 in adj[v2]:
+                            if v3 in (v0, v1) or v3 in adj[v1]:
                                 continue
-                            for v5 in adj[v4]:
-                                if v5 in (v0, v1, v2, v3) or v5 in adj[v3]:
+                            if cluster.lattice == "kagome" and dist2(v0, v3) != 16:
+                                continue
+                            for v4 in adj[v3]:
+                                if v4 in (v0, v1, v2) or v4 in adj[v2]:
                                     continue
-                                if v0 in adj[v5] and v1 not in adj[v5] and v4 not in adj[v0]:
-                                    c = _canonical_term_in_cluster(
-                                        LocalOpTerm("ring6", (v0, v1, v2, v3, v4, v5))
-                                    )
-                                    hexagons.add(c[1])
+                                for v5 in adj[v4]:
+                                    if v5 in (v0, v1, v2, v3) or v5 in adj[v3]:
+                                        continue
+                                    if v0 in adj[v5] and v1 not in adj[v5] and v4 not in adj[v0]:
+                                        c = _canonical_term_in_cluster(
+                                            LocalOpTerm("ring6", (v0, v1, v2, v3, v4, v5))
+                                        )
+                                        hexagons.add(c[1])
         for hx in sorted(hexagons):
             if include_ring6:
                 terms_set.add(("ring6", hx))
             if include_dimer3_hex:
-                # Two Kekule 3-dimer coverings of the hexagon
                 t1 = _canonical_term_in_cluster(
                     LocalOpTerm("dimer3", ((hx[0], hx[1]), (hx[2], hx[3]), (hx[4], hx[5])))
                 )
@@ -982,6 +1311,43 @@ def generate_cluster_operators(
                 )
                 terms_set.add(t1)
                 terms_set.add(t2)
+
+    # 5. Adjacent-triangle scalar chirality-chirality correlator chi_{t1} chi_{t2} (oriented CCW!)
+    if include_chiral2 and cluster.lattice in ("kagome", "triangular"):
+        adj = {i: set() for i in range(n)}
+        for i, j in nn_edges:
+            adj[i].add(j)
+            adj[j].add(i)
+        # Enumerate all elementary NN triangles oriented strictly CCW in 2D exact coords!
+        ccw_tris: List[Tuple[int, int, int]] = []
+        for i in range(n):
+            for j in adj[i]:
+                if j <= i:
+                    continue
+                for k in adj[i] & adj[j]:
+                    if k <= j:
+                        continue
+                    xi, yi = pos_2x(sites[i])
+                    xj, yj = pos_2x(sites[j])
+                    xk, yk = pos_2x(sites[k])
+                    # Signed area proportional to (xj - xi)*(yk - yi) - (yj - yi)*(xk - xi)
+                    cross = (xj - xi) * (yk - yi) - (yj - yi) * (xk - xi)
+                    assert cross != 0
+                    tri = (i, j, k) if cross > 0 else (i, k, j)
+                    ccw_tris.append(tri)
+        for a_i in range(len(ccw_tris)):
+            t1 = ccw_tris[a_i]
+            s1 = set(t1)
+            for b_i in range(a_i + 1, len(ccw_tris)):
+                t2 = ccw_tris[b_i]
+                s2 = set(t2)
+                shared = len(s1 & s2)
+                # Adjacent triangles: share 1 vertex on Kagome, or share 1 edge (2 vertices) on Triangular!
+                if (cluster.lattice == "kagome" and shared == 1) or (
+                    cluster.lattice == "triangular" and shared == 2
+                ):
+                    c = _canonical_term_in_cluster(LocalOpTerm("chiral2", (t1, t2)))
+                    terms_set.add(c)
 
     return [LocalOpTerm(k, idx) for k, idx in sorted(terms_set)]
 

@@ -1,15 +1,16 @@
 name = "MaxwellLean"
-version = "0.1.0"
-keywords = ["math", "physics", "spin-liquid"]
+version = "2.0.0"
+keywords = ["math", "physics", "quantum-spin-liquid"]
 defaultTargets = ["MaxwellLean"]
 
 [leanOptions]
-pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
+# Standalone upstream Mathlib v4.36.0 (no local paths; Mathlib-only build).
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

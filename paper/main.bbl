@@ -1,133 +1,170 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Yan et~al.(2011)Yan, Huse, and White]{YanHuseWhite2011}
-Simeng Yan, David~A. Huse, and Steven~R. White.
+\bibitem[Yan et~al.(2011)]{YanHuseWhite2011}
+S.~Yan, D.~A. Huse, and S.~R. White.
 \newblock Spin-liquid ground state of the {$S = 1/2$} kagome {H}eisenberg antiferromagnet.
-\newblock \emph{Science}, 332:\penalty0 1173--1176, 2011.
+\newblock \emph{Science}, 332:1173--1176, 2011.
 \newblock \doi{10.1126/science.1201080}.
-\newblock arXiv:1011.6114.
 
-\bibitem[Depenbrock et~al.(2012)Depenbrock, McCulloch, and Schollw{\"o}ck]{Depenbrock2012}
-Stefan Depenbrock, Ian~P. McCulloch, and Ulrich Schollw{\"o}ck.
+\bibitem[Depenbrock et~al.(2012)]{Depenbrock2012}
+S.~Depenbrock, I.~P. McCulloch, and U.~Schollw{\"o}ck.
 \newblock Nature of the spin-liquid ground state of the {$S = 1/2$} {H}eisenberg model on the kagome lattice.
-\newblock \emph{Phys. Rev. Lett.}, 109:\penalty0 067201, 2012.
+\newblock \emph{Phys. Rev. Lett.}, 109:067201, 2012.
 \newblock \doi{10.1103/PhysRevLett.109.067201}.
-\newblock arXiv:1205.4858.
 
-\bibitem[Gong et~al.(2014)Gong, Zhu, Sheng, Motrunich, and Fisher]{Gong2014}
-Shou-Shu Gong, Wei Zhu, D.~N. Sheng, Olexei~I. Motrunich, and Matthew~P.~A. Fisher.
+\bibitem[Gong et~al.(2014)]{Gong2014}
+S.-S. Gong, W.~Zhu, D.~N. Sheng, O.~I. Motrunich, and M.~P.~A. Fisher.
 \newblock Plaquette ordered phase and quantum phase diagram in the spin-{$1/2$} {$J_1$--$J_2$} square {H}eisenberg model.
-\newblock \emph{Phys. Rev. Lett.}, 113:\penalty0 027201, 2014.
+\newblock \emph{Phys. Rev. Lett.}, 113:027201, 2014.
 \newblock \doi{10.1103/PhysRevLett.113.027201}.
-\newblock arXiv:1311.5962.
 
-\bibitem[Liao et~al.(2017)Liao, Xie, Chen, Liu, Xie, Huang, Normand, and Xiang]{Liao2017}
+\bibitem[Zhu and White(2015)]{ZhuWhite2015}
+Z.~Zhu and S.~R. White.
+\newblock Spin liquid phase of the {$S = 1/2$} {$J_1$--$J_2$} {H}eisenberg model on the triangular lattice.
+\newblock \emph{Phys. Rev. B}, 92:041105(R), 2015.
+\newblock \doi{10.1103/PhysRevB.92.041105}.
+
+\bibitem[Hu et~al.(2015)]{HuGong2015}
+W.-J. Hu, S.-S. Gong, W.~Zhu, and D.~N. Sheng.
+\newblock Competing spin-liquid states in the spin-{$1/2$} {H}eisenberg model on the triangular lattice.
+\newblock \emph{Phys. Rev. B}, 92:140403(R), 2015.
+\newblock \doi{10.1103/PhysRevB.92.140403}.
+
+\bibitem[Iqbal et~al.(2016)]{Iqbal2016}
+Y.~Iqbal, W.-J. Hu, R.~Thomale, D.~Poilblanc, and F.~Becca.
+\newblock Spin liquid nature in the {H}eisenberg {$J_1$--$J_2$} triangular antiferromagnet.
+\newblock \emph{Phys. Rev. B}, 93:144411, 2016.
+\newblock \doi{10.1103/PhysRevB.93.144411}.
+
+\bibitem[Liao et~al.(2017)]{Liao2017}
 H.~J. Liao, Z.~Y. Xie, J.~Chen, Z.~Y. Liu, H.~D. Xie, R.~Z. Huang, B.~Normand, and T.~Xiang.
 \newblock Gapless spin-liquid ground state in the {$S = 1/2$} kagome antiferromagnet.
-\newblock \emph{Phys. Rev. Lett.}, 118:\penalty0 137202, 2017.
+\newblock \emph{Phys. Rev. Lett.}, 118:137202, 2017.
 \newblock \doi{10.1103/PhysRevLett.118.137202}.
-\newblock arXiv:1610.04727.
 
 \bibitem[Nomura and Imada(2021)]{NomuraImada2021}
-Yusuke Nomura and Masatoshi Imada.
+Y.~Nomura and M.~Imada.
 \newblock Dirac-type nodal spin liquid revealed by refined quantum many-body solver using neural-network wave function, correlation ratio, and level spectroscopy.
-\newblock \emph{Phys. Rev. X}, 11:\penalty0 031034, 2021.
+\newblock \emph{Phys. Rev. X}, 11:031034, 2021.
 \newblock \doi{10.1103/PhysRevX.11.031034}.
-\newblock arXiv:2005.14142.
 
 \bibitem[Chen and Heyl(2024)]{ChenHeyl2024}
-Ao~Chen and Markus Heyl.
+A.~Chen and M.~Heyl.
 \newblock Empowering deep neural quantum states through efficient optimization.
-\newblock \emph{Nature Physics}, 20:\penalty0 1476--1481, 2024.
+\newblock \emph{Nature Physics}, 20:1476--1481, 2024.
 \newblock \doi{10.1038/s41567-024-02566-1}.
-\newblock arXiv:2302.01941.
 
 \bibitem[Anderson(1951)]{Anderson1951}
 P.~W. Anderson.
 \newblock Limits on the energy of the antiferromagnetic ground state.
-\newblock \emph{Phys. Rev.}, 83:\penalty0 1260, 1951.
+\newblock \emph{Phys. Rev.}, 83:1260, 1951.
 \newblock \doi{10.1103/PhysRev.83.1260}.
 
 \bibitem[Misguich and Bernu(2005)]{MisguichBernu2005}
-Gr{\'e}goire Misguich and Bernard Bernu.
+G.~Misguich and B.~Bernu.
 \newblock Specific heat of the {H}eisenberg model on the kagome lattice: High-temperature series expansion analysis.
-\newblock \emph{Phys. Rev. B}, 71:\penalty0 014417, 2005.
+\newblock \emph{Phys. Rev. B}, 71:014417, 2005.
 \newblock \doi{10.1103/PhysRevB.71.014417}.
-\newblock arXiv:cond-mat/0407277.
 
 \bibitem[Barthel and H{\"u}bener(2012)]{BarthelHubener2012}
-Thomas Barthel and Robert H{\"u}bener.
+T.~Barthel and R.~H{\"u}bener.
 \newblock Solving condensed-matter ground-state problems by semidefinite relaxations.
-\newblock \emph{Phys. Rev. Lett.}, 108:\penalty0 200404, 2012.
+\newblock \emph{Phys. Rev. Lett.}, 108:200404, 2012.
 \newblock \doi{10.1103/PhysRevLett.108.200404}.
-\newblock arXiv:1106.4966.
 
-\bibitem[Kull et~al.(2024)Kull, Schuch, Dive, and Navascu{\'e}s]{Kull2024}
-Ilya Kull, Norbert Schuch, Ben Dive, and Miguel Navascu{\'e}s.
+\bibitem[Kull et~al.(2024)]{Kull2024}
+I.~Kull, N.~Schuch, B.~Dive, and M.~Navascu{\'e}s.
 \newblock Lower bounds on ground-state energies of local {H}amiltonians through the renormalization group.
-\newblock \emph{Phys. Rev. X}, 14:\penalty0 021008, 2024.
+\newblock \emph{Phys. Rev. X}, 14:021008, 2024.
 \newblock \doi{10.1103/PhysRevX.14.021008}.
-\newblock arXiv:2212.03014.
 
-\bibitem[Wang et~al.(2024)Wang, Surace, Fr{\'e}rot, Legat, Renou, Magron, and Ac{\'i}n]{Wang2024QMBCertify}
-Jie Wang, Jacopo Surace, Ir{\'e}n{\'e}e Fr{\'e}rot, Beno{\^i}t Legat, Marc-Olivier Renou, Victor Magron, and Antonio Ac{\'i}n.
+\bibitem[Wang et~al.(2024)]{Wang2024QMBCertify}
+J.~Wang, J.~Surace, I.~Fr{\'e}rot, B.~Legat, M.-O. Renou, V.~Magron, and A.~Ac{\'i}n.
 \newblock Certifying ground-state properties of many-body systems.
-\newblock \emph{Phys. Rev. X}, 14:\penalty0 031006, 2024.
+\newblock \emph{Phys. Rev. X}, 14:031006, 2024.
 \newblock \doi{10.1103/PhysRevX.14.031006}.
-\newblock arXiv:2310.05844.
 
-\bibitem[Wang et~al.(2026)Wang, Jansen, Fr{\'e}rot, Renou, Magron, and Ac{\'i}n]{Wang2026SciPost}
-Jie Wang, David Jansen, Ir{\'e}n{\'e}e Fr{\'e}rot, Marc-Olivier Renou, Victor Magron, and Antonio Ac{\'i}n.
+\bibitem[Wang et~al.(2026)]{Wang2026SciPost}
+J.~Wang, D.~Jansen, I.~Fr{\'e}rot, M.-O. Renou, V.~Magron, and A.~Ac{\'i}n.
 \newblock Scalable ground-state certification of quantum spin systems via structured noncommutative polynomial optimization.
-\newblock \emph{SciPost Phys.}, 21:\penalty0 074, 2026.
-\newblock \doi{10.21468/SciPostPhys.21.2.074}.
-\newblock arXiv:2604.01555.
+\newblock \emph{SciPost Phys.}, 21:074, 2026.
+\newblock \doi{10.21468/SciPostPhys.21.3.074}.
 
 \bibitem[Marchesi(2026)]{Marchesi2026}
-Marco Marchesi.
-\newblock Certified lower bounds for the spin-$1/2$ kagome {H}eisenberg antiferromagnet via multi-body zero-sum counterterms.
+M.~Marchesi.
+\newblock Breaking the 24-site barrier on the kagome antiferromagnet: Certified lower bounds via three-center multi-body counterterms.
 \newblock Zenodo dataset and software archive (\texttt{marcomarchesi/kagome-bounds}), December 2026.
 \newblock \doi{10.5281/zenodo.25262293}.
 
 \bibitem[Patel(2026)]{AvonLabs2026}
-Ronak Patel.
-\newblock Two-sided ground-state energy enclosure for the spin-$1/2$ kagome {H}eisenberg antiferromagnet.
-\newblock Avon Labs technical report (December 9, 2026), December 2026.
+R.~Patel.
+\newblock A two-sided certified ground-state energy enclosure for the spin-$1/2$ kagome {H}eisenberg antiferromagnet.
+\newblock Zenodo technical report and certificate archive (Avon Labs, December 9, 2026; exact upper bound $-4266797/10000000$).
 \newblock \doi{10.5281/zenodo.25025685}.
 
 \bibitem[{Bright Burrow Labs}(2026)]{BrightBurrow2026}
 {Bright Burrow Labs}.
-\newblock Certified thermodynamic lower bound $-11297/25000 J$ for the 2D spin-$1/2$ kagome {H}eisenberg antiferromagnet.
-\newblock \texttt{lefttosolve2/open-math-agents} PR \#290556 (December 14, 2026), December 2026.
-\newblock URL \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
+\newblock Certified thermodynamic lower bound $-11297/25000\,J$ for the 2D spin-$1/2$ kagome {H}eisenberg antiferromagnet.
+\newblock \texttt{lefttosolve2/open-math-agents} open PR \#290556, December 2026.
+\newblock \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
 
 \bibitem[{Left to Solve Community Contributors}(2026)]{LeftToSolveOpenPRs2026}
 {Left to Solve Community Contributors}.
-\newblock Contemporaneous open (unmerged) {D}ecember 2026 kagome lower-bound pull requests: PR \#236033 (dicksonsam, $-1801/4000\,J$), PR \#241386 (hrishikeshio, $-18009/40000\,J$), PR \#300432 (treybeathard-jpg, $-1796130471/4000000000\,J$), and PR \#382474 (retiredrats, $-0.446080\,J$).
-\newblock \texttt{lefttosolve2/open-math-agents} benchmark repository (December 9--27, 2026), December 2026.
-\newblock URL \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
+\newblock Open, unmerged {D}ecember 2026 kagome benchmark pull requests on \texttt{lefttosolve2/open-math-agents}: cluster PRs \#236033 (\texttt{dicksonsam}, $-0.450250\,J$) and \#241386 (\texttt{hrishikeshio}, $-0.450225\,J$); commutator PR \#300432 (\texttt{treybeathard-jpg}, $-0.449033\,J$); conditional-entropy dual PRs \#382474 (\texttt{retiredrats}, $-0.446080\,J$), \#414826 ($-0.446055\,J$, building on \#382474 and \#359114), and \#417466 ($-0.4460508\,J$); and variational upper-bound PR \#414827 ($-0.43433\,J$, building on \#399403 and \#401942).
+\newblock Open pull requests, December 2026.
+\newblock \url{https://lefttosolve.com/physics/p/kagome-heisenberg-ground-state-energy}.
+
+\bibitem[Lieb and Ruskai(1973)]{LiebRuskai1973}
+E.~H. Lieb and M.~B. Ruskai.
+\newblock Proof of the strong subadditivity of quantum-mechanical entropy.
+\newblock \emph{J. Math. Phys.}, 14:1938--1941, 1973.
+\newblock \doi{10.1063/1.1666274}.
+
+\bibitem[Poulin and Hastings(2011)]{PoulinHastings2011}
+D.~Poulin and M.~B. Hastings.
+\newblock Markov entropy decomposition: A variational dual for quantum belief propagation.
+\newblock \emph{Phys. Rev. Lett.}, 106:080403, 2011.
+\newblock \doi{10.1103/PhysRevLett.106.080403}.
 
 \bibitem[Helmberg and Rendl(2000)]{HelmbergRendl2000}
-Christoph Helmberg and Franz Rendl.
+C.~Helmberg and F.~Rendl.
 \newblock A spectral bundle method for semidefinite programming.
-\newblock \emph{SIAM J. Optim.}, 10\penalty0 (3):\penalty0 673--696, 2000.
+\newblock \emph{SIAM J. Optim.}, 10(3):673--696, 2000.
 \newblock \doi{10.1137/S1052623497328987}.
 
+\bibitem[Knabe(1988)]{Knabe1988}
+S.~Knabe.
+\newblock Energy gaps and elementary excitations for certain {VBS}-quantum antiferromagnets.
+\newblock \emph{J. Stat. Phys.}, 52:627--638, 1988.
+\newblock \doi{10.1007/BF01019721}.
+
+\bibitem[Gosset and Mozgunov(2016)]{GossetMozgunov2016}
+D.~Gosset and E.~Mozgunov.
+\newblock Local gap threshold for frustration-free spin systems.
+\newblock \emph{J. Math. Phys.}, 57:091901, 2016.
+\newblock \doi{10.1063/1.4962337}.
+
 \bibitem[Rump(2006)]{Rump2006}
-Siegfried~M. Rump.
+S.~M. Rump.
 \newblock Verification of positive definiteness.
-\newblock \emph{BIT Numer. Math.}, 46:\penalty0 433--452, 2006.
+\newblock \emph{BIT Numer. Math.}, 46:433--452, 2006.
 \newblock \doi{10.1007/s10543-006-0056-1}.
 
+\bibitem[Ozaki et~al.(2012)]{Ozaki2012}
+K.~Ozaki, T.~Ogita, S.~Oishi, and S.~M. Rump.
+\newblock Error-free transformations of matrix multiplication by using fast routines of matrix multiplication and its applications.
+\newblock \emph{Numer. Algorithms}, 59:95--118, 2012.
+\newblock \doi{10.1007/s11075-011-9478-1}.
+
 \bibitem[de~Moura and Ullrich(2021)]{deMouraUllrich2021}
-Leonardo de~Moura and Sebastian Ullrich.
+L.~de~Moura and S.~Ullrich.
 \newblock The {L}ean 4 theorem prover and programming language.
-\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of \emph{LNCS}, pages 625--635. Springer, 2021.
 \newblock \doi{10.1007/978-3-030-79876-5_37}.
 
 \end{thebibliography}

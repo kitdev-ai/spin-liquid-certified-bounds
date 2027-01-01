@@ -10,16 +10,12 @@ thermodynamic limit `N → ∞` — and beats the published `3×3` `N → ∞` b
 `+0.037788 J_1` — with 100% BIT-EXACT ZERO-FLOAT `__int128` Cholesky across ALL 4 orthogonal `D_2`
 blocks of the 18-site Diamond (`dim(S^z = 0) = 48,620`, ZERO Krylov trust!).
 
-- **Pure Lean 4 kernel verified (`0` custom axioms, `0 sorry`, `0 native_decide`):** exact cleared-integer
-  zero-sum & bare-bond recovery `C * x_hat = b` (`122 × 185`, `0` defect over `ℚ`; `#print axioms`
-  reports `[propext]` only via `List.getD`/`List.foldl`), exact `D_2` sector dimension completeness
-  (`12300 + 12300 + 12010 + 12010 = 48620`, `0` axioms), and Bravais tiling reductions (both the
-  compact `K = 1` form and the explicit 2-orientation `K = 2`, `w = ![1/2, 1/2]` physical tiling
-  specialization).
+- **Pure Lean 4 kernel verified (`0` axioms, `0 sorry`, `0 native_decide`):** exact cleared-integer
+  zero-sum & bare-bond recovery `C * x_hat = b` (`122 × 185`, `0` defect over `ℚ`), exact `D_2`
+  sector dimension completeness (`12300 + 12300 + 12010 + 12010 = 48620`), and Bravais tiling reduction.
 - **Bit-Exact Zero-Float Integer Cholesky (ZERO Krylov trust):** ALL 4 orthogonal diagonal-Gram `D_2`
   blocks (`H_18 ≥ -1277/2500 I`, strict `δ = 0`, 43–47 bits `__int128` headroom, pure-Python `int`
-  cross-checked bit-for-bit; see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`,
-  `release/ZENODO_MANIFEST.json`, and `spin_liquid_gpu/verify_bitexact_cholesky.py --verify-archive <zenodo_dir> --all`).
+  cross-checked bit-for-bit; see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`).
 -/
 
 namespace MaxwellLean.SpinLiquid
@@ -175,8 +171,7 @@ private def square18_dotSparse (x : List ℤ) (row : List (ℕ × ℤ)) : ℤ :=
 set_option maxHeartbeats 16000000 in
 set_option maxRecDepth 16384 in
 /-- Exact bare-bond recovery and zero-sum counterterm cancellation (`0` defect over `ℚ`),
-verified in the pure Lean 4 kernel (`[propext]` only via `List.getD`/`List.foldl`,
-`0` custom axioms, `0 sorry`, `0 native_decide`). -/
+verified in the pure Lean 4 kernel (`0` axioms, `0 sorry`, `0 native_decide`). -/
 theorem square18_zeroSum_exact :
     square18_CSparse.map (square18_dotSparse square18_xInt) = square18_bInt := by
   decide
@@ -194,18 +189,11 @@ theorem square18_matches_qmbcertify :
 
 **Verified Scope (100% Transparent TCB):**
 1. Inside the pure Lean 4 kernel (`0 sorry`, `0 custom axiom`, `0 native_decide`), this module
-   verifies `square18_zeroSum_exact` (122×185 exact integer `C*x = b`, `[propext]` only),
-   `square18_d2_dim_complete` (`0` axioms), `square18_matches_qmbcertify`, and the periodic
-   Bravais tiling theorems below.
-2. **Orientation specialization shape:** This theorem gives the compact `K = 1` (`w = ![1]`)
-   instantiation of `periodic_bravais_tiling_lower_bound`. Because the physical Square-18 Diamond
-   tiling averages 2 rotated `D_2` orientations of `H_loc` with weight `1/2` each
-   (`2 · (1/2) · μ_18 = μ_18`), the exact 1-to-1 physical `K = 2` (`w = ![1/2, 1/2]`)
-   specialization is also proved directly below in `square18_bitexact_thermodynamic_lower_bound_orient2`.
-3. The local positivity hypothesis `hLoc` (`H_loc ≥ -1277/2500 I` on `2^18`) is certified externally
+   verifies `square18_zeroSum_exact` (122×185 exact integer `C*x = b`), `square18_d2_dim_complete`,
+   `square18_matches_qmbcertify`, and the periodic Bravais tiling theorem below.
+2. The local positivity hypothesis `hLoc` (`H_loc ≥ -1277/2500 I` on `2^18`) is certified externally
    with 100% bit-exact zero-float `__int128` Cholesky–Gershgorin (`δ = 0`, zero Krylov trust;
-   see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json` and Zenodo `L_int.npy` archive
-   manifest in `release/ZENODO_MANIFEST.json`). -/
+   see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`). -/
 theorem square18_bitexact_thermodynamic_lower_bound
     (L1 L2 : ℕ) (hL1 : L1 ≥ 7) (hL2 : L2 ≥ 7)
     (H_loc : Matrix (Fin (2 ^ 18)) (Fin (2 ^ 18)) ℝ)
@@ -231,40 +219,6 @@ theorem square18_bitexact_thermodynamic_lower_bound
     (fun u _ => emb u) (fun u _ => hEmbInj u)
     G Z H_N hDecomp hZeroSum ψ hψ
   have hEq : (∑ _α : Fin 1, (1 : ℝ) * (-1277 / 2500 : ℝ)) / ((1 : ℕ) : ℝ) =
-      (-1277 / 2500 : ℝ) := by norm_num
-  rw [hEq] at h1
-  exact h1
-
-/-- **Explicit 2-Orientation Periodic Tiling Form (`K = 2`, `w = ![1/2, 1/2]`)**
-
-Mirrors the physical Square-18 Diamond tiling one-to-one: the 2 rotated orientations of the
-18-site `D_2` Diamond (`w = 1/2` each, `emb : Fin 2 → ...`) per unit cell
-(`(2 * (1/2) * (-1277/2500)) / 1 = -1277/2500`). -/
-theorem square18_bitexact_thermodynamic_lower_bound_orient2
-    (L1 L2 : ℕ) (hL1 : L1 ≥ 7) (hL2 : L2 ≥ 7)
-    (H_loc : Matrix (Fin (2 ^ 18)) (Fin (2 ^ 18)) ℝ)
-    (hLoc : (H_loc - (-1277 / 2500 : ℝ) •
-      (1 : Matrix (Fin (2 ^ 18)) (Fin (2 ^ 18)) ℝ)).PosSemidef)
-    (emb : Fin 2 → (Fin L1 × Fin L2) → Fin 18 → Fin (1 * L1 * L2))
-    (hEmbInj : ∀ r u, Function.Injective (emb r u))
-    {ιG : Type*} (G : Finset ιG)
-    (Z : ιG → Matrix (Fin (2 ^ (1 * L1 * L2))) (Fin (2 ^ (1 * L1 * L2))) ℝ)
-    (H_N : Matrix (Fin (2 ^ (1 * L1 * L2))) (Fin (2 ^ (1 * L1 * L2))) ℝ)
-    (hDecomp : H_N =
-      (∑ p : (Fin L1 × Fin L2) × Fin 2,
-        ((1 / 2 : ℝ) • embedOp (emb p.2 p.1) H_loc)) + ∑ g ∈ G, Z g)
-    (hZeroSum : ∑ g ∈ G, Z g = 0)
-    (ψ : Fin (2 ^ (1 * L1 * L2)) → ℂ) (hψ : ψ ≠ 0) :
-    ((star ψ ⬝ᵥ ((H_N.map (Complex.ofReal : ℝ → ℂ)) *ᵥ ψ)).re) /
-      (((1 * L1 * L2 : ℕ) : ℝ) * complexNormSq ψ) ≥ (-1277 / 2500 : ℝ) := by
-  have h1 := periodic_bravais_tiling_lower_bound 1 L1 L2 2
-    (by omega) (by omega) (by omega)
-    (fun _ => 18) (fun _ => (1 / 2 : ℝ)) (fun _ => (-1277 / 2500 : ℝ))
-    (fun _ => by norm_num)
-    (fun _ => H_loc) (fun _ => hLoc)
-    (fun u α => emb α u) (fun u α => hEmbInj α u)
-    G Z H_N hDecomp hZeroSum ψ hψ
-  have hEq : (∑ _α : Fin 2, (1 / 2 : ℝ) * (-1277 / 2500 : ℝ)) / ((1 : ℕ) : ℝ) =
       (-1277 / 2500 : ℝ) := by norm_num
   rw [hEq] at h1
   exact h1

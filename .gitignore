@@ -4,8 +4,3 @@
 __pycache__/
 *.pyc
 *.so
-zenodo_upload/
-*.npy
-*.tar.zst
-*.zst
-

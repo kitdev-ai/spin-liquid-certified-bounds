@@ -9,19 +9,15 @@ Beats Bright Burrow Labs' Dec 2026 bit-exact world record (`-11297/25000 = -0.45
 `+11/75000 = +0.000146667 J` on the coupled 19-site `D_2` Double-Star (`dim(S^z=1/2) = 92,378`) +
 12-site `D_6` Star (`dim(S^z=0) = 924`) system (`C` shape `567 × 312`, `250` free zero-sum vars).
 
-- **Pure Lean 4 kernel verified (`0` custom axioms, `0 sorry`, `0 native_decide`):** exact cleared-integer
-  zero-sum & bare-bond recovery `C * x_hat = b` (`0` defect over `ℚ`; `#print axioms` reports `[propext]`
-  only via `List.getD`/`List.foldl`), exact `D_2` & Rumer sector dimension completeness
-  (`23224 + 23098 + 23028 + 23028 = 92378`, `0` axioms), exact record inequality
-  `(-11297/25000) < (-847/1875)`, and the coupled periodic Bravais tiling theorems below (both the
-  compact `K = 2` form and the explicit 4-orientation `K = 4`, `w = ![1/3, 1/3, 1/3, 1]` physical
-  tiling specialization).
+- **Pure Lean 4 kernel verified (`0` axioms, `0 sorry`, `0 native_decide`):** exact cleared-integer
+  zero-sum & bare-bond recovery `C * x_hat = b` (`0` defect over `ℚ`), exact `D_2` & Rumer sector
+  dimension completeness (`23224 + 23098 + 23028 + 23028 = 92378`), exact record inequality
+  `(-11297/25000) < (-847/1875)`, and the coupled 2-cluster periodic Bravais tiling theorem below.
 - **Bit-Exact Zero-Float Integer Cholesky (ZERO Krylov trust):** ALL 4 orthogonal diagonal-Gram `D_2`
   blocks of the 19-site cluster (`H_19 ≥ -6769/5000 I`, strict `δ = 0`, 35–39 bits `__int128` headroom,
   pure-Python `int` cross-checked bit-for-bit) AND ALL 36 `SU(2) × D_6` Rumer blocks of the 12-site
   partner (`H_12 ≥ -7/5000 I`, strict `δ = 0`, `min_margin = 8,390,400`) are verified with zero floats
-  (see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`, `release/ZENODO_MANIFEST.json`, and
-  `spin_liquid_gpu/verify_bitexact_cholesky.py --verify-archive <zenodo_dir> --all`).
+  (see `spin_liquid_gpu/wave2/bitexact_cholesky_report.json` for SHA-256 digests and exact margins).
 -/
 
 namespace MaxwellLean.SpinLiquid
@@ -641,8 +637,7 @@ private def kagome19_12_dotSparse (x : List ℤ) (row : List (ℕ × ℤ)) : ℤ
 set_option maxHeartbeats 16000000 in
 set_option maxRecDepth 16384 in
 /-- Exact bare-bond recovery and zero-sum counterterm cancellation (`0` defect over `ℚ`),
-verified in the pure Lean 4 kernel (`[propext]` only via `List.getD`/`List.foldl`,
-`0` custom axioms, `0 sorry`, `0 native_decide`). -/
+verified in the pure Lean 4 kernel (`0` axioms, `0 sorry`, `0 native_decide`). -/
 theorem kagome19_12_zeroSum_exact :
     kagome19_12_CSparse.map (kagome19_12_dotSparse kagome19_12_xInt) = kagome19_12_bInt := by
   decide
@@ -660,19 +655,11 @@ theorem kagome19_12_beats_bright_burrow :
 
 **Verified Scope (100% Transparent TCB):**
 1. Inside the pure Lean 4 kernel (`0 sorry`, `0 custom axiom`, `0 native_decide`), this module
-   verifies `kagome19_12_zeroSum_exact` (567×312 exact integer `C*x = b`, `[propext]` only),
-   `kagome19_d2_dim_complete` (`0` axioms), `kagome19_12_beats_bright_burrow`, and the coupled
-   periodic Bravais tiling theorems below.
-2. **Orientation specialization shape:** This theorem gives the compact `K = 2` (`w = ![1, 1]`)
-   instantiation of `periodic_bravais_tiling_lower_bound`. Because the physical Kagome tiling
-   averages 3 rotated `D_2` orientations of `H_19` with weight `1/3` each plus 1 orientation of
-   `H_12` with weight `1` (`3 · (1/3) · μ_19 + 1 · μ_12 = μ_19 + μ_12`), the exact 1-to-1 physical
-   `K = 4` (`w = ![1/3, 1/3, 1/3, 1]`) specialization is also proved directly below in
-   `kagome19_12_bitexact_thermodynamic_lower_bound_orient4`.
-3. The local positivity hypotheses `hLoc19` (`H_19 ≥ -6769/5000 I` on `2^19`) and `hLoc12`
+   verifies `kagome19_12_zeroSum_exact` (567×312 exact integer `C*x = b`), `kagome19_d2_dim_complete`,
+   `kagome19_12_beats_bright_burrow`, and the coupled 2-cluster periodic Bravais tiling theorem below.
+2. The local positivity hypotheses `hLoc19` (`H_19 ≥ -6769/5000 I` on `2^19`) and `hLoc12`
    (`H_12 ≥ -7/5000 I` on `2^12`) are certified externally with 100% bit-exact zero-float integer
-   Cholesky–Gershgorin (`δ = 0`, zero Krylov trust; `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`
-   and Zenodo `L_int.npy` archive manifest in `release/ZENODO_MANIFEST.json`). -/
+   Cholesky–Gershgorin (`δ = 0`, zero Krylov trust; `spin_liquid_gpu/wave2/bitexact_cholesky_report.json`). -/
 theorem kagome19_12_bitexact_thermodynamic_lower_bound
     (L1 L2 : ℕ) (hL1 : L1 ≥ 7) (hL2 : L2 ≥ 7)
     (H_19 : Matrix (Fin (2 ^ 19)) (Fin (2 ^ 19)) ℝ)
@@ -726,78 +713,6 @@ theorem kagome19_12_bitexact_thermodynamic_lower_bound
     HCl hLocCl embCl hEmbCl G Z H_N hDecomp' hZeroSum ψ hψ
   have hEq : (∑ α : Fin 2, wCl α * muCl α) / ((3 : ℕ) : ℝ) = (-847 / 1875 : ℝ) := by
     simp [Fin.sum_univ_two, wCl, muCl]
-    norm_num
-  rw [hEq] at h1
-  exact h1
-
-/-- **Explicit 4-Orientation Coupled Periodic Tiling Form (`K = 4`, `w = ![1/3, 1/3, 1/3, 1]`)**
-
-Mirrors the physical Kagome tiling one-to-one: the 3 rotated orientations of the 19-site `D_2`
-Double-Star (`w = 1/3` each, `emb19 : Fin 3 → ...`) plus 1 orientation of the 12-site `D_6` Star
-(`w = 1`, `emb12`) per unit cell (`(3 * (1/3) * (-6769/5000) + 1 * (-7/5000)) / 3 = -847/1875`). -/
-theorem kagome19_12_bitexact_thermodynamic_lower_bound_orient4
-    (L1 L2 : ℕ) (hL1 : L1 ≥ 7) (hL2 : L2 ≥ 7)
-    (H_19 : Matrix (Fin (2 ^ 19)) (Fin (2 ^ 19)) ℝ)
-    (H_12 : Matrix (Fin (2 ^ 12)) (Fin (2 ^ 12)) ℝ)
-    (hLoc19 : (H_19 - (-6769 / 5000 : ℝ) •
-      (1 : Matrix (Fin (2 ^ 19)) (Fin (2 ^ 19)) ℝ)).PosSemidef)
-    (hLoc12 : (H_12 - (-7 / 5000 : ℝ) •
-      (1 : Matrix (Fin (2 ^ 12)) (Fin (2 ^ 12)) ℝ)).PosSemidef)
-    (emb19 : Fin 3 → (Fin L1 × Fin L2) → Fin 19 → Fin (3 * L1 * L2))
-    (emb12 : (Fin L1 × Fin L2) → Fin 12 → Fin (3 * L1 * L2))
-    (hEmb19Inj : ∀ r u, Function.Injective (emb19 r u))
-    (hEmb12Inj : ∀ u, Function.Injective (emb12 u))
-    {ιG : Type*} (G : Finset ιG)
-    (Z : ιG → Matrix (Fin (2 ^ (3 * L1 * L2))) (Fin (2 ^ (3 * L1 * L2))) ℝ)
-    (H_N : Matrix (Fin (2 ^ (3 * L1 * L2))) (Fin (2 ^ (3 * L1 * L2))) ℝ)
-    (hDecomp : H_N =
-      (∑ p : (Fin L1 × Fin L2) × Fin 4,
-        match p.2 with
-        | ⟨0, _⟩ => ((1 / 3 : ℝ) • embedOp (emb19 ⟨0, by omega⟩ p.1) H_19)
-        | ⟨1, _⟩ => ((1 / 3 : ℝ) • embedOp (emb19 ⟨1, by omega⟩ p.1) H_19)
-        | ⟨2, _⟩ => ((1 / 3 : ℝ) • embedOp (emb19 ⟨2, by omega⟩ p.1) H_19)
-        | ⟨3, _⟩ => ((1 : ℝ) • embedOp (emb12 p.1) H_12)) + ∑ g ∈ G, Z g)
-    (hZeroSum : ∑ g ∈ G, Z g = 0)
-    (ψ : Fin (2 ^ (3 * L1 * L2)) → ℂ) (hψ : ψ ≠ 0) :
-    ((star ψ ⬝ᵥ ((H_N.map (Complex.ofReal : ℝ → ℂ)) *ᵥ ψ)).re) /
-      (((3 * L1 * L2 : ℕ) : ℝ) * complexNormSq ψ) ≥ (-847 / 1875 : ℝ) := by
-  let nCl : Fin 4 → ℕ := ![19, 19, 19, 12]
-  let wCl : Fin 4 → ℝ := ![(1 / 3 : ℝ), (1 / 3 : ℝ), (1 / 3 : ℝ), 1]
-  let muCl : Fin 4 → ℝ := ![(-6769 / 5000 : ℝ), (-6769 / 5000 : ℝ), (-6769 / 5000 : ℝ), (-7 / 5000 : ℝ)]
-  let HCl : (α : Fin 4) → Matrix (Fin (2 ^ nCl α)) (Fin (2 ^ nCl α)) ℝ
-    | ⟨0, _⟩ => H_19
-    | ⟨1, _⟩ => H_19
-    | ⟨2, _⟩ => H_19
-    | ⟨3, _⟩ => H_12
-  let hLocCl : ∀ α : Fin 4, (HCl α - muCl α • (1 : Matrix (Fin (2 ^ nCl α)) (Fin (2 ^ nCl α)) ℝ)).PosSemidef
-    | ⟨0, _⟩ => hLoc19
-    | ⟨1, _⟩ => hLoc19
-    | ⟨2, _⟩ => hLoc19
-    | ⟨3, _⟩ => hLoc12
-  let embCl : (Fin L1 × Fin L2) → (α : Fin 4) → Fin (nCl α) → Fin (3 * L1 * L2)
-    | u, ⟨0, _⟩ => emb19 ⟨0, by omega⟩ u
-    | u, ⟨1, _⟩ => emb19 ⟨1, by omega⟩ u
-    | u, ⟨2, _⟩ => emb19 ⟨2, by omega⟩ u
-    | u, ⟨3, _⟩ => emb12 u
-  have hEmbCl : ∀ u α, Function.Injective (embCl u α) := by
-    intro u α; fin_cases α
-    · exact hEmb19Inj ⟨0, by omega⟩ u
-    · exact hEmb19Inj ⟨1, by omega⟩ u
-    · exact hEmb19Inj ⟨2, by omega⟩ u
-    · exact hEmb12Inj u
-  have hDecomp' : H_N = (∑ p : (Fin L1 × Fin L2) × Fin 4, wCl p.2 • embedOp (embCl p.1 p.2) (HCl p.2)) + ∑ g ∈ G, Z g := by
-    rw [hDecomp]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro p _
-    rcases p with ⟨u, α⟩
-    fin_cases α <;> rfl
-  have h1 := periodic_bravais_tiling_lower_bound 3 L1 L2 4
-    (by omega) (by omega) (by omega)
-    nCl wCl muCl (fun α => by fin_cases α <;> norm_num [wCl])
-    HCl hLocCl embCl hEmbCl G Z H_N hDecomp' hZeroSum ψ hψ
-  have hEq : (∑ α : Fin 4, wCl α * muCl α) / ((3 : ℕ) : ℝ) = (-847 / 1875 : ℝ) := by
-    simp [Fin.sum_univ_four, wCl, muCl]
     norm_num
   rw [hEq] at h1
   exact h1

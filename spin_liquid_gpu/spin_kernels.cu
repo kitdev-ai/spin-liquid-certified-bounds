@@ -213,6 +213,54 @@ __global__ void k_apply_dimer3(
     }
 }
 
+__device__ __forceinline__ uint32_t apply_3cyc_dev(uint32_t s, int c0, int c1, int c2) {
+    uint32_t b0 = (s >> c0) & 1u;
+    uint32_t b1 = (s >> c1) & 1u;
+    uint32_t b2 = (s >> c2) & 1u;
+    uint32_t cm = ~((1u << c0) | (1u << c1) | (1u << c2));
+    return (s & cm) | (b0 << c1) | (b1 << c2) | (b2 << c0);
+}
+
+__global__ void k_apply_chiral2(
+    const uint32_t* __restrict__ states,
+    const int32_t* __restrict__ lut,
+    int dim, int use_lut, int ncols,
+    const int32_t* __restrict__ tris,  // (nterms, 6): i0,j0,k0, l0,m0,n0
+    const double* __restrict__ w,
+    int nterms,
+    const double* __restrict__ X,
+    double* __restrict__ Y
+) {
+    int r = blockIdx.x * blockDim.x + threadIdx.x;
+    if (r >= dim) return;
+    uint32_t s = states[r];
+    for (int m = 0; m < nterms; ++m) {
+        double wm = w[m];
+        if (wm == 0.0) continue;
+        const int32_t* tm = tris + m * 6;
+        int i0 = tm[0], j0 = tm[1], k0 = tm[2];
+        int l0 = tm[3], m0 = tm[4], n0 = tm[5];
+        double c = -wm * (1.0 / 32.0);
+        uint32_t sf1 = apply_3cyc_dev(s, i0, j0, k0);
+        uint32_t sb1 = apply_3cyc_dev(s, i0, k0, j0);
+        int q0 = lookup_state(apply_3cyc_dev(sf1, l0, m0, n0), states, lut, dim, use_lut);
+        int q1 = lookup_state(apply_3cyc_dev(sf1, l0, n0, m0), states, lut, dim, use_lut);
+        int q2 = lookup_state(apply_3cyc_dev(sb1, l0, m0, n0), states, lut, dim, use_lut);
+        int q3 = lookup_state(apply_3cyc_dev(sb1, l0, n0, m0), states, lut, dim, use_lut);
+        uint32_t sf2 = apply_3cyc_dev(s, l0, m0, n0);
+        uint32_t sb2 = apply_3cyc_dev(s, l0, n0, m0);
+        int q4 = lookup_state(apply_3cyc_dev(sf2, i0, j0, k0), states, lut, dim, use_lut);
+        int q5 = lookup_state(apply_3cyc_dev(sf2, i0, k0, j0), states, lut, dim, use_lut);
+        int q6 = lookup_state(apply_3cyc_dev(sb2, i0, j0, k0), states, lut, dim, use_lut);
+        int q7 = lookup_state(apply_3cyc_dev(sb2, i0, k0, j0), states, lut, dim, use_lut);
+        for (int col = 0; col < ncols; ++col) {
+            double v = (X[q0 * ncols + col] - X[q1 * ncols + col] - X[q2 * ncols + col] + X[q3 * ncols + col])
+                     + (X[q4 * ncols + col] - X[q5 * ncols + col] - X[q6 * ncols + col] + X[q7 * ncols + col]);
+            Y[r * ncols + col] += c * v;
+        }
+    }
+}
+
 extern "C" {
 
 void* gpu_alloc(size_t nbytes) {
@@ -287,6 +335,17 @@ void gpu_launch_dimer3(
     int threads = 256;
     int blocks = (dim + threads - 1) / threads;
     k_apply_dimer3<<<blocks, threads>>>(states, lut, dim, use_lut, ncols, pairs, w, nterms, X, Y);
+}
+
+void gpu_launch_chiral2(
+    const uint32_t* states, const int32_t* lut, int dim, int use_lut, int ncols,
+    const int32_t* tris, const double* w, int nterms,
+    const double* X, double* Y
+) {
+    if (nterms <= 0) return;
+    int threads = 256;
+    int blocks = (dim + threads - 1) / threads;
+    k_apply_chiral2<<<blocks, threads>>>(states, lut, dim, use_lut, ncols, tris, w, nterms, X, Y);
 }
 
 // Fast GPU cuBLAS handle + dot/gemm/axpy helpers for zero-PCIe Lanczos & bundle projection!
